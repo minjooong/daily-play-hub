@@ -1,0 +1,152 @@
+# 하루놀이터 (daily-play-hub)
+
+하루 1분, 가볍게 즐기는 **테스트 & 미니게임**을 매일 하나씩 올리는 100% 정적 웹사이트예요.
+빌드 도구나 프레임워크 없이 순수 HTML/CSS/JS만으로 동작해서 **Cloudflare Pages**와 **GitHub Pages** 어디에나 설정 없이 그대로 배포됩니다.
+
+- 라이브 주소(Cloudflare Pages 연결 후): `https://daily-play-hub.pages.dev/` (예시 주소 — 실제 프로젝트 이름에 따라 달라질 수 있음)
+- GitHub 저장소: <https://github.com/minjooong/daily-play-hub>
+
+## 폴더 구조
+
+```text
+daily-play-hub/
+├── index.html                     # 허브 메인 (games.json을 읽어 카드 목록 표시)
+├── about.html                     # 사이트 소개 · 문의 안내
+├── privacy.html                   # 개인정보처리방침 (로컬스토리지 · 향후 애드센스 대비)
+├── robots.txt                     # 검색엔진 크롤링 안내 (+ sitemap 주소)
+├── sitemap.xml                    # 사이트맵 (도메인 자리표시자 포함)
+├── games.json                     # 놀이 목록 데이터 (새 콘텐츠는 여기에 1개 추가)
+├── .nojekyll                      # GitHub Pages에서 Jekyll 처리 생략
+├── assets/
+│   ├── style.css                  # 공통 스타일 (모바일 퍼스트 · 라이트 테마)
+│   ├── hub.js                     # 허브 카드 렌더링 · 카테고리 필터
+│   ├── favicon.svg                # 파비콘
+│   └── og-*.png                   # 공유용 OG 이미지 (1200x630)
+├── tests/
+│   └── spending-mbti/index.html   # 1호 테스트: 내 소비 성향 테스트 (1분 컷)
+└── games/
+    └── reaction-speed/index.html  # 1호 미니게임: 순간 반응속도 테스트
+```
+
+## 로컬 미리보기
+
+`fetch('games.json')`을 쓰기 때문에 파일을 더블클릭(`file://`)해서 열면 목록이 비어 보여요. 로컬 서버로 열어 주세요.
+
+```bash
+cd daily-play-hub
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000 열기
+```
+
+## 새 테스트 / 게임 추가하기 (매일 1개 자동화용)
+
+새 콘텐츠를 올리는 방법은 **① 폴더에 페이지 1개 추가 + ② `games.json`에 항목 1개 추가**뿐이에요. 허브 카드와 카테고리 필터는 자동으로 반영됩니다.
+
+### 1) 페이지 만들기
+
+- 테스트: `tests/<영문-슬러그>/index.html` (예: `tests/love-language/index.html`)
+- 미니게임: `games/<영문-슬러그>/index.html` (예: `games/memory-match/index.html`)
+
+기존 페이지(`tests/spending-mbti/index.html` 또는 `games/reaction-speed/index.html`)를 복사해서 제목·문구·스크립트를 바꾸는 게 제일 빠릅니다. 복사할 때 아래를 지켜 주세요.
+
+- 공통 스타일은 상대 경로 `../../assets/style.css`, 파비콘은 `../../assets/favicon.svg`, 허브로 돌아가는 링크는 `../../index.html`을 사용합니다.
+- `<title>`, `<meta name="description">`, `og:title`, `og:description`, `og:image`를 새 콘텐츠에 맞게 바꿉니다.
+- 광고 자리를 넣고 싶으면 `<!-- AD_SLOT_TOP -->`, `<!-- AD_SLOT_BOTTOM -->` 주석이 있던 자리를 유지합니다.
+- 아래쪽 `info-section`에 "무엇인지 · 어떻게 하는지 · 팁" 같은 짧은 안내 글을 2~3문단 넣으면 검색 노출과 애드센스 심사에 도움이 됩니다.
+- 외부 라이브러리·외부 폰트·빌드 단계는 쓰지 않습니다. (파일만 올리면 바로 배포)
+
+### 2) `games.json`에 항목 추가
+
+`items` 배열에 항목을 하나 추가합니다. **날짜가 최신인 항목이 허브 맨 앞에 표시**됩니다.
+
+```json
+{
+  "id": "memory-match",
+  "title": "기억력 카드 매칭",
+  "subtitle": "한 줄 소개 (카드에 표시됨, 30자 내외)",
+  "category": "game",
+  "categoryLabel": "미니게임",
+  "emoji": "🃏",
+  "path": "games/memory-match/index.html",
+  "minutes": 1,
+  "date": "2026-12-23",
+  "isNew": true,
+  "tags": ["기억력", "집중력"]
+}
+```
+
+| 필드 | 설명 |
+| --- | --- |
+| `id` | 고유 영문 슬러그 |
+| `title` | 카드 제목 (페이지 `<h1>`과 맞추기) |
+| `subtitle` | 카드에 보이는 한 줄 설명 |
+| `category` | `"test"` 또는 `"game"` (탭 필터에 사용) |
+| `categoryLabel` | 카드에 표시할 카테고리 이름 (`테스트` / `미니게임`) |
+| `emoji` | 카드 아이콘 이모지 1개 |
+| `path` | 허브 기준 상대 경로 (`tests/.../index.html` 또는 `games/.../index.html`) |
+| `minutes` | 예상 소요 시간(분) — 카드에 `⏱ N분`으로 표시 |
+| `date` | 공개일 `YYYY-MM-DD` — 최신순 정렬 기준 |
+| `isNew` | `true`면 카드에 **신작** 배지 표시 (보통 최신 1~2개만 `true`) |
+| `tags` | 검색·관리에 쓰는 키워드 배열 |
+
+새 항목을 올릴 때 이전 항목들의 `isNew`는 `false`로 바꿔 주세요.
+`updatedAt`도 새 날짜로 갱신합니다.
+
+### 3) 사이트맵 갱신 (권장)
+
+`sitemap.xml`에 새 페이지의 `<url>` 항목을 하나 추가합니다. (도메인 자리표시자는 아래 "도메인 바꾸기" 참고)
+
+### 4) 커밋 → 푸시
+
+```bash
+git add .
+git commit -m "feat: add memory-match game"
+git push
+```
+
+GitHub에 푸시하면 연결된 Cloudflare Pages(또는 GitHub Pages)가 1~2분 안에 자동으로 다시 배포합니다.
+
+## 광고 슬롯 (Google AdSense)
+
+지금은 심사 전이라 **가짜 광고 박스 없이 주석만 비워 두었습니다.** 승인 후 아래 주석 자리에 애드센스 광고 코드를 넣으면 됩니다.
+
+- `index.html`: `<!-- AD_SLOT_TOP -->` (헤더 아래), `<!-- AD_SLOT_BOTTOM -->` (목록 아래 · 푸터 위)
+- `tests/spending-mbti/index.html`, `games/reaction-speed/index.html`: 상단 · 하단 각 1개
+
+`<head>` 안에 애드센스 확인 스크립트를 추가하고, 각 주석 자리에 `<ins class="adsbygoogle" ...>` 코드를 붙여 넣으세요.
+
+## 배포
+
+### Cloudflare Pages (추천)
+
+1. [Cloudflare 대시보드](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**에서 `minjooong/daily-play-hub` 저장소를 선택합니다.
+2. 빌드 설정에서 Framework preset은 **None**, Build command는 **비움**, Build output directory는 **`/`** 로 둡니다.
+3. **Save and Deploy**를 누르면 `https://daily-play-hub.pages.dev` 형태의 주소로 바로 열립니다. (이후 `main`에 푸시할 때마다 자동 배포)
+
+### GitHub Pages (선택)
+
+저장소 **Settings → Pages → Build and deployment**에서 Source를 **Deploy from a branch**, Branch를 **`main` / `/ (root)`**로 저장하면
+`https://minjooong.github.io/daily-play-hub/` 에서 열립니다. (모든 링크가 상대 경로라서 두 배포 방식 모두에서 루트 `/` 링크를 쓰지 않고 동작합니다.)
+
+### 도메인 바꾸기 (커스텀 도메인 연결 시)
+
+지금 `robots.txt`와 `sitemap.xml`에는 예시 주소 `https://daily-play-hub.pages.dev`가 들어 있어요. 커스텀 도메인을 연결하면 아래처럼 한 번에 바꿀 수 있습니다.
+
+```bash
+grep -rl "https://daily-play-hub.pages.dev" . --include="*.txt" --include="*.xml" \
+  | xargs sed -i 's|https://daily-play-hub.pages.dev|https://내도메인.com|g'
+```
+
+- `og:image`는 지금 상대 경로(`assets/og-*.png`, `../../assets/og-*.png`)예요. 공유 미리보기가 좋아지려면 도메인 연결 후 각 페이지 `<head>`의 `og:image`를 `https://내도메인.com/assets/og-....png` 같은 절대 주소로 바꿔 주세요.
+- 도메인을 연결한 뒤에는 `<head>`에 `og:url`과 `<link rel="canonical">`을 추가하는 것도 좋습니다.
+- 애드센스는 무료 기본 주소(`*.pages.dev`)보다 **커스텀 도메인**에서 승인이 수월합니다.
+
+## 현재 콘텐츠
+
+| 구분 | 제목 | 경로 |
+| --- | --- | --- |
+| 테스트 | 내 소비 성향 테스트 (1분 컷) | `tests/spending-mbti/index.html` |
+| 미니게임 | 순간 반응속도 테스트 | `games/reaction-speed/index.html` |
+
+- 소비 성향 테스트: 8문항, 3개 축(충동↔계획 · 경험↔실속 · 혼자↔함께) 조합으로 8가지 캐릭터 도출. 결과 복사·공유 링크(`?type=코드`) 지원.
+- 반응속도 테스트: 3라운드 평균(ms), 티어(치타급/게이머급/평균/여유파/느긋파), 최고 기록 로컬스토리지 저장, 성급한 클릭 시 경고 후 재도전.

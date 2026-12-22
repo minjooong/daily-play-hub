@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>순간 반응속도 테스트 — 하루놀이터</title>
+  <meta name="description" content="빨간불이 초록불로 바뀌는 순간 눌러서 재는 3라운드 반응속도 미니게임. 평균 ms와 나의 티어(치타급·게이머급·평균·여유파)를 확인하고 최고 기록에 도전해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="순간 반응속도 테스트">
+  <meta property="og:description" content="3라운드 평균으로 알아보는 나의 반응속도 티어! 빨간불이 초록불로 바뀌면 바로 누르세요.">
+  <meta property="og:image" content="../../assets/og-reaction-speed.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-game">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip brand-chip--game">⚡ 미니게임</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="game-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="game-title">
+          <div class="tool-hero">
+            <span class="tool-emoji" aria-hidden="true">⚡</span>
+            <h1 id="game-title">순간 반응속도 테스트</h1>
+            <p class="tool-sub">빨간불이 초록불로 바뀌는 순간, 최대한 빨리 누르세요! 3라운드 평균으로 내 반응속도 티어를 알려 줘요.</p>
+            <ol class="how-list">
+              <li>시작하면 화면이 <b>빨간불</b>이 돼요. 그때는 참고 기다려요.</li>
+              <li><b>초록불</b>이 되는 순간 화면을 톡! 누르세요. (1.5~4초 사이에 바뀌어요)</li>
+              <li>너무 빨리 누르면 '성급함' 경고와 함께 그 라운드를 다시 시작해요.</li>
+              <li>3라운드 기록의 평균으로 티어를 정하고, 최고 기록은 이 기기에 저장돼요.</li>
+            </ol>
+            <p class="best-line" id="best-line" hidden>🏆 내 최고 기록 <b id="best-start">-</b>ms</p>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">시작하기</button>
+          </div>
+        </section>
+
+        <!-- 플레이 화면 -->
+        <section class="screen" id="screen-stage" aria-label="반응속도 게임" hidden>
+          <div class="screen-stage">
+            <div class="stage stage--wait" id="stage" role="button" tabindex="0" aria-label="반응속도 게임 화면. 초록불이 되면 누르세요.">
+              <div class="stage-inner">
+                <p class="stage-round" id="stage-round">1 / 3 라운드</p>
+                <p class="stage-big" id="stage-big">빨간불</p>
+                <p class="stage-msg" id="stage-msg" aria-live="assertive">초록불이 되면 바로 누르세요! 참으세요…</p>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-small" id="quit-btn" type="button">그만하기</button>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-tier" hidden>
+          <div class="result-card">
+            <p class="result-kicker">3라운드 평균 반응속도</p>
+            <p class="result-metric"><span id="result-avg">0</span><small>ms</small></p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-tier" tabindex="-1"></h2>
+            <p class="result-roast" id="result-desc"></p>
+            <span class="new-best" id="new-best" hidden>🏆 새 최고 기록!</span>
+            <p class="result-inline-note" id="result-extra" hidden></p>
+
+            <div class="result-section">
+              <h3 class="result-h">라운드별 기록</h3>
+              <ul class="round-list" id="round-list" aria-label="라운드별 반응속도"></ul>
+            </div>
+
+            <p class="best-line" id="best-result-line">🏆 내 최고 기록 <b id="best-result">-</b>ms</p>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">기록 복사하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 도전</button>
+              <a class="btn btn-ghost" href="../../index.html">허브로 돌아가기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-game-title">
+        <h2 id="about-game-title">반응속도 테스트는?</h2>
+        <p>빛이 바뀌는 순간 손가락이 얼마나 빨리 반응하는지 재는 미니게임이에요. 화면이 빨간불에서 초록불로 바뀌면 그 순간부터 누를 때까지의 시간을 밀리초(ms) 단위로 측정해요. 3라운드 기록을 평균 내어 티어로 보여 주고, 최고 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+        <h3>등급 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">티어</th>
+                <th scope="col">평균 반응속도</th>
+                <th scope="col">한 줄 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🐆 치타급</td>
+                <td>200ms 미만</td>
+                <td>빛을 본 순간 이미 눌렀다</td>
+              </tr>
+              <tr>
+                <td>🎮 게이머급</td>
+                <td>200~249ms</td>
+                <td>게임도 잘할 것 같은 반응속도</td>
+              </tr>
+              <tr>
+                <td>🙂 평균</td>
+                <td>250~299ms</td>
+                <td>성인 평균 수준, 충분히 준수</td>
+              </tr>
+              <tr>
+                <td>🍵 여유파</td>
+                <td>300~399ms</td>
+                <td>차분하게 여유를 즐기는 타입</td>
+              </tr>
+              <tr>
+                <td>🐢 느긋파</td>
+                <td>400ms 이상</td>
+                <td>여유가 먼저 도착해도 괜찮아요</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>기록이 잘 나오는 팁</h3>
+        <ul>
+          <li>빨간불일 때 미리 누르면 그 라운드는 처음부터 다시 시작해요. 초록불이 된 걸 확인하고 누르세요.</li>
+          <li>스마트폰은 한 손으로 화면 가까이 두고, 엄지보다 검지를 쓰면 조금 더 빨라지는 경우가 많아요.</li>
+          <li>평균 반응속도는 사람마다 다르고 컨디션·화면 밝기·기기 성능에도 영향을 받아요. 재미로만 봐 주세요.</li>
+          <li>최고 기록은 이 브라우저에만 저장되고 다른 곳으로 전송되지 않아요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 기록이에요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var ROUNDS = 3;
+    var MIN_DELAY = 1500;
+    var MAX_DELAY = 4000;
+    var STORE_KEY = 'daily-play-hub:reaction-best:v1';
+
+    var TIERS = [
+      { max: 199, emoji: '🐆', name: '치타급', desc: '빛을 본 순간 이미 눌렀어요! 주변에서 놀랄 만한 반사신경이에요.' },
+      { max: 249, emoji: '🎮', name: '게이머급', desc: '게임도 잘할 것 같은 반응속도! 평균보다 확실히 빠릅니다.' },
+      { max: 299, emoji: '🙂', name: '평균', desc: '성인 평균 수준의 반응속도예요. 충분히 준수한 기록이에요!' },
+      { max: 399, emoji: '🍵', name: '여유파', desc: '급할 필요 없죠. 차분하고 여유롭게 즐기는 타입이에요.' },
+      { max: Infinity, emoji: '🐢', name: '느긋파', desc: '빛보다 여유가 먼저 도착했어요. 그래도 그 여유, 꽤 멋져요.' }
+    ];
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenStage = document.getElementById('screen-stage');
+    var screenResult = document.getElementById('screen-result');
+
+    var startBtn = document.getElementById('start-btn');
+    var quitBtn = document.getElementById('quit-btn');
+    var stage = document.getElementById('stage');
+    var stageRound = document.getElementById('stage-round');
+    var stageBig = document.getElementById('stage-big');
+    var stageMsg = document.getElementById('stage-msg');
+
+    var bestLine = document.getElementById('best-line');
+    var bestStart = document.getElementById('best-start');
+
+    var resultAvg = document.getElementById('result-avg');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultTier = document.getElementById('result-tier');
+    var resultDesc = document.getElementById('result-desc');
+    var resultExtra = document.getElementById('result-extra');
+    var newBest = document.getElementById('new-best');
+    var roundList = document.getElementById('round-list');
+    var bestResultLine = document.getElementById('best-result-line');
+    var bestResult = document.getElementById('best-result');
+
+    var copyBtn = document.getElementById('copy-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var toastEl = document.getElementById('toast');
+
+    /* ---------- 상태 ---------- */
+    var state = 'idle'; /* idle | waiting | go | early | roundResult | paused | done */
+    var roundIndex = 0;
+    var times = [];
+    var falseStarts = 0;
+    var waitTimer = null;
+    var nextTimer = null;
+    var earlyTimer = null;
+    var goAt = 0;
+    var lastResult = null;
+    var pausedByVisibility = false;
+    var toastTimer = null;
+
+    function now() {
+      return (window.performance && typeof window.performance.now === 'function')
+        ? window.performance.now()
+        : Date.now();
+    }
+
+    function clearTimers() {
+      if (waitTimer) { window.clearTimeout(waitTimer); waitTimer = null; }
+      if (nextTimer) { window.clearTimeout(nextTimer); nextTimer = null; }
+      if (earlyTimer) { window.clearTimeout(earlyTimer); earlyTimer = null; }
+    }
+
+    /* ---------- 최고 기록 저장 (localStorage) ---------- */
+    function loadBest() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return null;
+        var value = Math.round(Number(raw));
+        if (!isFinite(value) || value <= 0) return null;
+        return value;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBest(ms) {
+      try {
+        window.localStorage.setItem(STORE_KEY, String(ms));
+      } catch (e) { /* 시크릿 모드 등 저장 불가 시 무시 */ }
+    }
+
+    function refreshStartBest() {
+      var best = loadBest();
+      if (best === null) {
+        bestLine.hidden = true;
+      } else {
+        bestStart.textContent = String(best);
+        bestLine.hidden = false;
+      }
+    }
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenStage, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 게임 진행 ---------- */
+    function startGame() {
+      clearTimers();
+      roundIndex = 0;
+      times = [];
+      falseStarts = 0;
+      pausedByVisibility = false;
+      showScreen(screenStage);
+      try { stage.focus({ preventScroll: true }); } catch (e) { stage.focus(); }
+      startRound();
+    }
+
+    function startRound() {
+      clearTimers();
+      state = 'waiting';
+      goAt = 0;
+      stage.className = 'stage stage--wait';
+      stageRound.textContent = (roundIndex + 1) + ' / ' + ROUNDS + ' 라운드';
+      stageBig.textContent = '빨간불';
+      stageMsg.textContent = '초록불이 되면 바로 누르세요! 참으세요…';
+
+      var delay = MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY);
+      waitTimer = window.setTimeout(goGreen, delay);
+    }
+
+    function goGreen() {
+      waitTimer = null;
+      if (state !== 'waiting') return;
+      state = 'go';
+      goAt = now();
+      stage.className = 'stage stage--go';
+      stageBig.textContent = '지금!';
+      stageMsg.textContent = '바로 누르세요!';
+    }
+
+    function handlePress() {
+      if (state === 'waiting') {
+        /* 너무 빨리 눌렀을 때: 경고 후 같은 라운드 재도전 */
+        clearTimers();
+        falseStarts += 1;
+        state = 'early';
+        stage.className = 'stage stage--early';
+        stageBig.textContent = '너무 성급!';
+        stageMsg.textContent = '아직 빨간불이었어요. 잠시 후 이 라운드를 다시 시작할게요.';
+        earlyTimer = window.setTimeout(startRound, 1500);
+        return;
+      }
+
+      if (state === 'go') {
+        var ms = Math.max(1, Math.round(now() - goAt));
+        times.push(ms);
+        state = 'roundResult';
+
+        var isLast = roundIndex >= ROUNDS - 1;
+        stage.className = 'stage stage--result';
+        stageBig.textContent = ms + 'ms';
+        stageMsg.textContent = isLast
+          ? ROUNDS + '라운드 완료! 결과를 정리하고 있어요…'
+          : (roundIndex + 1) + '라운드 기록! 곧 다음 라운드가 시작돼요…';
+        roundIndex += 1;
+        nextTimer = window.setTimeout(isLast ? showResult : startRound, isLast ? 1000 : 1300);
+      }
+      /* early / roundResult / paused / idle 상태의 입력은 무시 */
+    }
+
+    function getTier(ms) {
+      for (var i = 0; i < TIERS.length; i++) {
+        if (ms <= TIERS[i].max) return TIERS[i];
+      }
+      return TIERS[TIERS.length - 1];
+    }
+
+    function showResult() {
+      clearTimers();
+      state = 'done';
+
+      var total = 0;
+      for (var i = 0; i < times.length; i++) total += times[i];
+      var avg = Math.round(total / times.length);
+      var tier = getTier(avg);
+
+      var bestBefore = loadBest();
+      var isNewBest = bestBefore === null || avg < bestBefore;
+      var bestNow = isNewBest ? avg : bestBefore;
+      if (isNewBest) saveBest(avg);
+
+      resultAvg.textContent = String(avg);
+      resultEmoji.textContent = tier.emoji;
+      resultTier.textContent = tier.name;
+      resultDesc.textContent = tier.desc;
+
+      if (falseStarts > 0) {
+        resultExtra.textContent = '성급한 클릭 ' + falseStarts + '회 · 다음엔 초록불을 기다려요!';
+        resultExtra.hidden = false;
+      } else {
+        resultExtra.textContent = '';
+        resultExtra.hidden = true;
+      }
+
+      newBest.textContent = bestBefore === null ? '🏆 첫 기록 등록!' : '🏆 새 최고 기록!';
+      newBest.hidden = !isNewBest;
+
+      roundList.textContent = '';
+      times.forEach(function (ms, idx) {
+        var li = document.createElement('li');
+        var label = document.createElement('span');
+        label.className = 'round-label';
+        label.textContent = (idx + 1) + '라운드';
+        var value = document.createElement('span');
+        value.className = 'round-ms';
+        value.textContent = ms + 'ms';
+        li.appendChild(label);
+        li.appendChild(value);
+        roundList.appendChild(li);
+      });
+
+      bestResult.textContent = String(bestNow);
+      bestResultLine.hidden = false;
+
+      lastResult = {
+        avg: avg,
+        tier: tier,
+        times: times.slice(),
+        best: bestNow,
+        isNewBest: isNewBest
+      };
+
+      showScreen(screenResult);
+      try { resultTier.focus({ preventScroll: true }); } catch (e) { resultTier.focus(); }
+    }
+
+    /* ---------- 입력 처리 (pointerdown으로 터치 지연 없음) ---------- */
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (ev.cancelable) ev.preventDefault();
+      handlePress();
+    });
+
+    stage.addEventListener('contextmenu', function (ev) {
+      ev.preventDefault();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (screenStage.hidden) return;
+      if (ev.target === quitBtn) return;
+      var key = ev.key;
+      if (key === ' ' || key === 'Spacebar' || key === 'Enter') {
+        ev.preventDefault();
+        if (!ev.repeat) handlePress();
+      }
+    });
+
+    /* 화면을 벗어났다 돌아오면 현재 라운드를 다시 시작 */
+    document.addEventListener('visibilitychange', function () {
+      if (screenStage.hidden) return;
+      if (document.hidden) {
+        if (state === 'waiting' || state === 'go') {
+          clearTimers();
+          state = 'paused';
+          pausedByVisibility = true;
+          stage.className = 'stage stage--early';
+          stageBig.textContent = '잠시 멈춤';
+          stageMsg.textContent = '화면으로 돌아오면 이 라운드를 다시 시작할게요.';
+        }
+      } else if (pausedByVisibility) {
+        pausedByVisibility = false;
+        startRound();
+      }
+    });
+
+    window.addEventListener('pagehide', clearTimers);
+
+    /* ---------- 버튼 ---------- */
+    startBtn.addEventListener('click', startGame);
+    retryBtn.addEventListener('click', startGame);
+
+    quitBtn.addEventListener('click', function () {
+      clearTimers();
+      state = 'idle';
+      pausedByVisibility = false;
+      refreshStartBest();
+      showScreen(screenStart);
+      try { startBtn.focus({ preventScroll: true }); } catch (e) { startBtn.focus(); }
+    });
+
+    /* ---------- 복사 / 토스트 ---------- */
+    function buildRecordText(res) {
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var rounds = res.times.map(function (ms, idx) {
+        return (idx + 1) + '라운드 ' + ms + 'ms';
+      }).join(' / ');
+      return [
+        '⚡ 순간 반응속도 테스트 결과',
+        '평균 ' + res.avg + 'ms · ' + res.tier.name + ' ' + res.tier.emoji,
+        '라운드 기록: ' + rounds,
+        '내 최고 기록: ' + res.best + 'ms' + (res.isNewBest ? ' (NEW!)' : ''),
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + base
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      copyText(buildRecordText(lastResult), function (ok) {
+        showToast(ok
+          ? '기록을 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 기록 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 초기화 ---------- */
+    refreshStartBest();
+  })();
+  </script>
+</body>
+</html>

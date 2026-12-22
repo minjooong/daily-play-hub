@@ -1,0 +1,7 @@
+# 하루놀이터 (daily-play-hub) robots.txt
+User-agent: *
+Allow: /
+
+# 사이트 주소를 바꾸면(커스텀 도메인 연결 등) 아래 Sitemap 주소도 함께 바꿔 주세요.
+# 예: Sitemap: https://내도메인.com/sitemap.xml
+Sitemap: https://daily-play-hub.pages.dev/sitemap.xml

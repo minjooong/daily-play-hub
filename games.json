@@ -1,0 +1,31 @@
+{
+  "updatedAt": "2026-12-22",
+  "items": [
+    {
+      "id": "spending-mbti",
+      "title": "내 소비 성향 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 소비 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "💸",
+      "path": "tests/spending-mbti/index.html",
+      "minutes": 1,
+      "date": "2026-12-22",
+      "isNew": true,
+      "tags": ["소비", "성향", "MBTI", "심리"]
+    },
+    {
+      "id": "reaction-speed",
+      "title": "순간 반응속도 테스트",
+      "subtitle": "3라운드 평균 반응속도로 찾아보는 나의 티어",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "⚡",
+      "path": "games/reaction-speed/index.html",
+      "minutes": 1,
+      "date": "2026-12-22",
+      "isNew": true,
+      "tags": ["반응속도", "순발력", "기록", "티어"]
+    }
+  ]
+}

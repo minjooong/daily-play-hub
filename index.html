@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>하루놀이터 — 하루 1분, 가볍게 즐기는 테스트 &amp; 미니게임</title>
+  <meta name="description" content="매일 하나씩 올라오는 짧고 재미있는 심리·소비 테스트와 미니게임 모음. 로그인 없이 1분이면 끝나요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="하루놀이터 — 하루 1분, 가볍게 즐기는 테스트 &amp; 미니게임">
+  <meta property="og:description" content="매일 하나씩 올라오는 짧고 재미있는 테스트와 미니게임. 오늘은 어떤 놀이를 해볼까요?">
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-hub">
+  <div class="shell">
+    <header class="hub-header">
+      <a class="logo" href="./" aria-label="하루놀이터 홈">
+        <span class="logo-mark" aria-hidden="true">🎪</span>
+        <span class="logo-text">하루놀이터</span>
+      </a>
+      <p class="tagline">하루 1분, 가볍게 즐기는 테스트 &amp; 미니게임</p>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero-kicker">오늘의 놀이</p>
+        <h1 id="hero-title">오늘은 어떤 놀이를<br>해볼까요?</h1>
+        <p class="hero-sub">매일 하나씩, 부담 없이 즐기는 테스트와 미니게임이 모여요. 로그인 없이 1분이면 끝!</p>
+      </section>
+
+      <nav class="tabs" aria-label="카테고리 선택">
+        <button class="tab is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="tab" type="button" data-filter="test" aria-pressed="false">테스트</button>
+        <button class="tab" type="button" data-filter="game" aria-pressed="false">미니게임</button>
+      </nav>
+
+      <section aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">놀이 목록</h2>
+          <span class="count" id="item-count" aria-live="polite"></span>
+        </div>
+
+        <div class="card-grid" id="card-grid" aria-live="polite">
+          <!-- games.json을 읽어 assets/hub.js가 카드로 렌더링합니다 -->
+        </div>
+
+        <div class="load-error" id="load-error" hidden>
+          <p>놀이 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+          <button class="btn btn-soft" id="retry-btn" type="button">다시 불러오기</button>
+        </div>
+
+        <noscript>
+          <p class="noscript">
+            놀이 목록을 보려면 JavaScript를 켜 주세요. 바로 가기:
+            <a href="tests/spending-mbti/index.html">내 소비 성향 테스트</a> ·
+            <a href="games/reaction-speed/index.html">순간 반응속도 테스트</a>
+          </p>
+        </noscript>
+      </section>
+    </main>
+
+    <!-- AD_SLOT_BOTTOM -->
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 하루 1분, 가볍게 즐겨요.</p>
+    </footer>
+  </div>
+
+  <script src="assets/hub.js"></script>
+</body>
+</html>

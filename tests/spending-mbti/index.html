@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 소비 성향 테스트 (1분 컷) — 하루놀이터</title>
+  <meta name="description" content="8문항 1분 컷! 충동↔계획, 경험↔실속, 혼자↔함께 3개 축으로 알아보는 나의 소비 캐릭터. 8가지 재미있는 유형으로 소비 습관을 확인해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 소비 성향 테스트 (1분 컷)">
+  <meta property="og:description" content="8문항 1분 컷! 나의 소비 캐릭터는 8가지 중 무엇일까요? 바로 해보고 결과를 공유해 보세요.">
+  <meta property="og:image" content="../../assets/og-spending-mbti.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-quiz">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip">💸 테스트</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="quiz-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="quiz-title">
+          <div class="tool-hero">
+            <span class="tool-emoji tool-emoji--quiz" aria-hidden="true">💸</span>
+            <h1 id="quiz-title">내 소비 성향 테스트</h1>
+            <p class="tool-sub">8문항 · 1분 컷! 질문에 더 끌리는 쪽을 고르면 나의 소비 캐릭터가 나와요.</p>
+            <ul class="start-points">
+              <li>정답은 없어요. '내 이야기 같다' 싶은 쪽을 고르면 돼요.</li>
+              <li>충동↔계획 · 경험↔실속 · 혼자↔함께, 3개 축으로 결과가 나와요.</li>
+              <li>결과 화면에서 복사해서 친구에게 바로 공유할 수 있어요.</li>
+            </ul>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">테스트 시작하기</button>
+          </div>
+        </section>
+
+        <!-- 질문 화면 -->
+        <section class="screen" id="screen-quiz" aria-label="질문" hidden>
+          <div class="quiz-top">
+            <button class="icon-btn" id="prev-btn" type="button" disabled>← 이전</button>
+            <span class="quiz-step" id="quiz-step">Q1 / 8</span>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="quiz-body" id="quiz-body">
+            <h2 class="question" id="question-text" tabindex="-1"></h2>
+            <div class="options" id="options"></div>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-name" hidden>
+          <div class="result-card">
+            <p class="result-kicker" id="result-kicker">나의 소비 캐릭터는</p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-name" tabindex="-1"></h2>
+            <p class="result-roast" id="result-roast"></p>
+            <ul class="result-axes" id="result-axes" aria-label="세 가지 축 결과"></ul>
+
+            <div class="result-section">
+              <h3 class="result-h">나의 소비 특징 3가지</h3>
+              <ul class="result-traits" id="result-traits"></ul>
+            </div>
+
+            <div class="result-boxes">
+              <div class="result-box">
+                <h3>잘 맞는 소비 유형</h3>
+                <p id="result-match"></p>
+              </div>
+              <div class="result-box result-box--warn">
+                <h3>주의할 지출 습관</h3>
+                <p id="result-caution"></p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 복사해서 공유하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 해보기</button>
+              <a class="btn btn-ghost" href="../../index.html">다른 테스트·게임 보기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-test-title">
+        <h2 id="about-test-title">내 소비 성향 테스트는?</h2>
+        <p>돈을 쓸 때 나도 모르게 반복하는 선택에는 나름의 패턴이 있어요. 이 테스트는 일상적인 8가지 상황을 통해 <strong>충동↔계획</strong>, <strong>경험↔실속</strong>, <strong>혼자↔함께</strong> 세 가지 축 중 어느 쪽에 가까운지 살펴보고, 그 조합으로 8가지 소비 캐릭터 중 하나를 알려 줘요. 1분이면 끝나고, 결과는 재미로 보는 성향 안내예요.</p>
+
+        <h3>8가지 소비 캐릭터 한눈에 보기</h3>
+        <ul class="type-preview">
+          <li><span class="tp-name">🎉 즉흥 번개러</span><span class="tp-desc">재밌어 보이면 일단 '콜!', 카드값은 다음 달의 나에게</span></li>
+          <li><span class="tp-name">🎧 새벽 탐험가</span><span class="tp-desc">새로운 걸 보면 '나만 먼저 써볼래' 하는 조용한 지름신</span></li>
+          <li><span class="tp-name">🔥 핫딜 뿌리미</span><span class="tp-desc">좋은 게 보이면 단톡방에 링크부터 뿌리고 나도 산다</span></li>
+          <li><span class="tp-name">🌙 새벽 특가 사냥꾼</span><span class="tp-desc">타임세일 알림 앞에서 심장이 빨라지는 새벽의 사냥꾼</span></li>
+          <li><span class="tp-name">🗓️ 플래너 여행가</span><span class="tp-desc">예약과 예산표를 챙겨 놓고 같이 떠날 날짜를 정하는 사람</span></li>
+          <li><span class="tp-name">🖼️ 조용한 컬렉터</span><span class="tp-desc">오래 아낄 한 가지를 위해 조용히 지갑을 여는 취향 수집가</span></li>
+          <li><span class="tp-name">🧾 가성비 총무</span><span class="tp-desc">더치페이 계산이 제일 빠르고 모임 통장은 내가 관리한다</span></li>
+          <li><span class="tp-name">🐷 짠테크 마스터</span><span class="tp-desc">가계부 알림이 가장 반갑고 지출 앞에서 3초는 고민하는 사람</span></li>
+        </ul>
+
+        <h3>이렇게 즐겨 보세요</h3>
+        <ul>
+          <li>결과 화면의 <strong>결과 복사해서 공유하기</strong> 버튼을 누르면 친구에게 보낼 문구와 링크가 함께 복사돼요.</li>
+          <li>복사한 링크를 열면 내 결과 캐릭터를 바로 보여 줘서 친구와 비교하기 좋아요.</li>
+          <li>다시 하면 다른 쪽을 골라 봐도 좋아요. 정답이 아니라 그 순간의 나를 보여 주는 테스트예요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 테스트예요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 질문 데이터 (axis: A 충동/계획, B 경험/실속, C 혼자/함께) ---------- */
+    var QUESTIONS = [
+      {
+        axis: 'A',
+        q: '월급날 아침, 통장을 보고 가장 먼저 드는 생각은?',
+        options: [
+          { text: '일단 맛있는 걸 먹고, 남는 건 쓰다 보면 알겠지.', pole: 'i' },
+          { text: '고정비 빼고 저축·예산부터 나눠 놓고 시작해.', pole: 'p' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '쇼핑하다가 눈에 확 꽂히는 게 떴다. 나는?',
+        options: [
+          { text: '리뷰 두세 개 훑고 바로 결제! 고민은 배송 기다리며 한다.', pole: 'i' },
+          { text: '일단 찜 목록에 넣고 며칠 지켜본 뒤 살지 정한다.', pole: 'p' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '이번 달에 여윳돈 10만 원이 생겼다. 어디에 쓸까?',
+        options: [
+          { text: '공연·전시·원데이 클래스처럼 기억에 남는 경험에 쓴다.', pole: 'e' },
+          { text: '아껴 둔 생활용품이나 오래 쓸 물건을 들일 때가 됐다.', pole: 'v' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: "친구가 '지금 바로 나올 수 있어?'라고 연락했다.",
+        options: [
+          { text: "고민 반 박자, '어디?' 보내고 바로 나갈 준비부터 한다.", pole: 'i' },
+          { text: "'뭐 하는 건데, 얼마나 쓰는 건데?'를 먼저 묻고 일정을 본다.", pole: 'p' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '같은 가격이면 나는 어느 쪽에 더 끌릴까?',
+        options: [
+          { text: '여행·공연·체험처럼 추억에 남는 쪽.', pole: 'e' },
+          { text: '같은 값이면 품질·용량·내구성이 확실한 쪽.', pole: 'v' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '주말, 마음에 드는 새 카페가 생겼다.',
+        options: [
+          { text: '혼자 조용히 가서 내 속도대로 즐긴다.', pole: 's' },
+          { text: '누구 데려갈지 먼저 떠올리고 약속을 잡는다.', pole: 't' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '돈을 쓸 때 나를 더 설레게 하는 건?',
+        options: [
+          { text: "새로운 곳에 가서 겪어 보는 경험. '이번엔 어디 가 볼까?'", pole: 'e' },
+          { text: "같은 돈으로 더 알차게 오래 쓰는 실속. '이게 남는 거지.'", pole: 'v' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '여행 경비를 쓸 때 내 스타일은?',
+        options: [
+          { text: '혼자 떠나도 내 속도대로 일정과 지출을 정하는 게 편하다.', pole: 's' },
+          { text: '같이 가서 비용도 나누고 같이 계획하는 게 더 신난다.', pole: 't' }
+        ]
+      }
+    ];
+
+    /* ---------- 결과 유형 8가지 (코드: i/p + e/v + s/t) ---------- */
+    var TYPES = {
+      iet: {
+        emoji: '🎉',
+        name: '즉흥 번개러',
+        roast: "재밌어 보이면 일단 '콜!', 카드값은 다음 달의 나에게 맡긴다.",
+        traits: [
+          '새 맛집·새 이벤트가 열리면 제일 먼저 단톡방을 여는 편이다.',
+          '같이 즐기는 경험이라면 돈이 아깝지 않다.',
+          '계획 없이 시작해도 현장 텐션으로 어떻게든 굴러간다.'
+        ],
+        match: '플래너 여행가 (계획·경험·함께) — 즉흥을 일정으로 받아주는 최고의 짝',
+        caution: "즉석 약속·모임 회식비가 새기 쉬워요. 이번 달 '모임비 상한선'을 정해 두면 든든해요."
+      },
+      ies: {
+        emoji: '🎧',
+        name: '새벽 탐험가',
+        roast: "새로운 걸 보면 '나만 먼저 써볼래' 하는 조용한 지름신.",
+        traits: [
+          '취향에 꽂히면 리뷰는 안 보고 일단 써 보는 편이다.',
+          '남들보다 빠르게 신제품·새 취미를 발견한다.',
+          '나만의 공간과 시간에 쓰는 돈은 아깝지 않다.'
+        ],
+        match: '짠테크 마스터 (계획·실속·혼자) — 충동에 브레이크를 걸어 주는 짝',
+        caution: "호기심에 산 신제품·취미 장비가 창고가 되기 쉬워요. 결제 전 '3일 보관함'에 넣어 두세요."
+      },
+      ivt: {
+        emoji: '🔥',
+        name: '핫딜 뿌리미',
+        roast: '좋은 게 보이면 나도 모르게 단톡방에 링크부터 뿌린다.',
+        traits: [
+          '공유할 핑계를 만들다가 정작 나도 산다.',
+          '1+1·묶음 할인·배달 최소주문에 특히 약하다.',
+          '남에게 쓰는 돈은 아깝지 않지만 내 것은 꼼꼼히 따진다.'
+        ],
+        match: '가성비 총무 (계획·실속·함께) — 정산과 예산을 깔끔하게 잡아 주는 짝',
+        caution: "공유용으로 시작한 묶음 구매가 과해지기 쉬워요. '내 몫만' 계산해서 비교해 보세요."
+      },
+      ivs: {
+        emoji: '🌙',
+        name: '새벽 특가 사냥꾼',
+        roast: '타임세일 알림 앞에서 심장이 빨라지는 새벽의 사냥꾼.',
+        traits: [
+          '좋은 가격이면 지금 필요 없어도 일단 장바구니에 담는다.',
+          "할인율에 약하지만 '남는 거 사기'는 하지 않는다.",
+          '결제하고 돌아서면 벌써 배송 조회를 누른다.'
+        ],
+        match: '조용한 컬렉터 (계획·경험·혼자) — 취향을 한 우물로 모아 주는 짝',
+        caution: '한정 특가·마감 임박 문구에 지갑이 열리기 쉬워요. 장바구니에 하루 재우고 결제하세요.'
+      },
+      pet: {
+        emoji: '🗓️',
+        name: '플래너 여행가',
+        roast: '예약과 예산표를 다 챙겨 놓고 같이 떠날 날짜를 정하는 사람.',
+        traits: [
+          '경험에 쓰는 돈은 예산표에 미리 적어 두고 시작한다.',
+          '같이 가는 사람 몫까지 챙기면서도 내 계획을 강요하지는 않는다.',
+          '예약은 일찍, 후기는 꼼꼼하게 남기는 편이다.'
+        ],
+        match: '즉흥 번개러 (충동·경험·함께) — 계획에 활기를 불어넣는 짝',
+        caution: '남을 위한 과한 예약·좌석 업그레이드로 커지기 쉬워요. 함께 쓰는 돈은 합의부터 하세요.'
+      },
+      pes: {
+        emoji: '🖼️',
+        name: '조용한 컬렉터',
+        roast: '오래 아낄 한 가지를 위해 조용히 지갑을 여는 취향 수집가.',
+        traits: [
+          '마음에 들면 싸게 여러 개보다 제대로 한 번 산다.',
+          '취미·전시·클래스 예산을 미리 떼어 두는 편이다.',
+          '남한테 설명하지 않아도 스스로 만족하면 그만이다.'
+        ],
+        match: '새벽 특가 사냥꾼 (충동·실속·혼자) — 취향의 설렘을 알려 주는 짝',
+        caution: "'이 정도면 괜찮지' 하는 프리미엄 업그레이드에 약해요. 상위 모델과 한 번 더 비교해 보세요."
+      },
+      pvt: {
+        emoji: '🧾',
+        name: '가성비 총무',
+        roast: '더치페이 계산이 제일 빠르고, 모임 통장은 내가 관리한다.',
+        traits: [
+          '나눠 쓰는 자리에서 정산이 깔끔해야 마음이 편하다.',
+          '큰 지출보다 매달 새는 작은 돈을 먼저 막는다.',
+          '다 같이 오래 갈 수 있는 선택지를 고른다.'
+        ],
+        match: '핫딜 뿌리미 (충동·실속·함께) — 모임에 활력과 핫딜을 가져오는 짝',
+        caution: "내 몫을 아끼다가 모임 분위기를 식힐 수 있어요. 정산은 빠르게, 가끔은 '내가 살게'도 멋져요."
+      },
+      pvs: {
+        emoji: '🐷',
+        name: '짠테크 마스터',
+        roast: '가계부 알림이 가장 반갑고, 지출 앞에서 3초는 고민하는 사람.',
+        traits: [
+          '가계부·적금·고정비 정리가 몸에 밴 사람이다.',
+          '필요와 욕심을 정확히 구분한다.',
+          '큰 목표를 위해 지금의 소비는 기분 좋게 참는다.'
+        ],
+        match: '새벽 탐험가 (충동·경험·혼자) — 참았던 지갑에 설렘을 넣어 주는 짝',
+        caution: '너무 아끼다 번아웃이 오면 보상 소비로 이어져요. 취미 예산은 일부러 남겨 두세요.'
+      }
+    };
+
+    var AXIS_LABELS = {
+      a: { i: '충동형', p: '계획형' },
+      b: { e: '경험형', v: '실속형' },
+      c: { s: '혼자형', t: '함께형' }
+    };
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenQuiz = document.getElementById('screen-quiz');
+    var screenResult = document.getElementById('screen-result');
+    var startBtn = document.getElementById('start-btn');
+    var prevBtn = document.getElementById('prev-btn');
+    var quizStep = document.getElementById('quiz-step');
+    var progressEl = document.getElementById('progress');
+    var progressBar = document.getElementById('progress-bar');
+    var quizBody = document.getElementById('quiz-body');
+    var questionEl = document.getElementById('question-text');
+    var optionsEl = document.getElementById('options');
+
+    var resultKicker = document.getElementById('result-kicker');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultName = document.getElementById('result-name');
+    var resultRoast = document.getElementById('result-roast');
+    var resultAxes = document.getElementById('result-axes');
+    var resultTraits = document.getElementById('result-traits');
+    var resultMatch = document.getElementById('result-match');
+    var resultCaution = document.getElementById('result-caution');
+
+    var copyBtn = document.getElementById('copy-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var toastEl = document.getElementById('toast');
+
+    var current = 0;
+    var answers = [];
+    var lastCode = null;
+    var toastTimer = null;
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenQuiz, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 질문 렌더링 ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      var step = current + 1;
+
+      quizStep.textContent = 'Q' + step + ' / ' + QUESTIONS.length;
+      progressBar.style.width = (step / QUESTIONS.length * 100) + '%';
+      progressEl.setAttribute('aria-valuenow', String(step));
+      progressEl.setAttribute('aria-valuetext', step + ' / ' + QUESTIONS.length + ' 문항');
+      prevBtn.disabled = current === 0;
+
+      questionEl.textContent = q.q;
+      optionsEl.textContent = '';
+
+      q.options.forEach(function (opt, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option' + (answers[current] === i ? ' is-selected' : '');
+        btn.setAttribute('data-index', String(i));
+
+        var badge = document.createElement('span');
+        badge.className = 'option-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = i === 0 ? 'A' : 'B';
+
+        var label = document.createElement('span');
+        label.className = 'option-text';
+        label.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          chooseAnswer(i);
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      quizBody.classList.remove('is-entering');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('is-entering');
+
+      try { questionEl.focus({ preventScroll: true }); } catch (e) { questionEl.focus(); }
+    }
+
+    function chooseAnswer(i) {
+      answers[current] = i;
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        showResult(computeCode(answers), false);
+      }
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (current > 0) {
+        current -= 1;
+        renderQuestion();
+      }
+    });
+
+    /* ---------- 점수 계산 ---------- */
+    function computeCode(list) {
+      var counts = { i: 0, p: 0, e: 0, v: 0, s: 0, t: 0 };
+      var lastC = null;
+
+      for (var idx = 0; idx < QUESTIONS.length; idx++) {
+        var q = QUESTIONS[idx];
+        var choice = list[idx];
+        var opt = q.options[choice];
+        if (!opt) continue;
+        counts[opt.pole] += 1;
+        if (q.axis === 'C') lastC = opt.pole;
+      }
+
+      var a = counts.i > counts.p ? 'i' : 'p';
+      var b = counts.e > counts.v ? 'e' : 'v';
+      var c;
+      if (counts.s > counts.t) {
+        c = 's';
+      } else if (counts.t > counts.s) {
+        c = 't';
+      } else {
+        /* C축은 2문항이라 동점이면 마지막 C축 선택으로 결정 */
+        c = lastC || 't';
+      }
+      return a + b + c;
+    }
+
+    function axesFromCode(code) {
+      return [
+        AXIS_LABELS.a[code.charAt(0)],
+        AXIS_LABELS.b[code.charAt(1)],
+        AXIS_LABELS.c[code.charAt(2)]
+      ];
+    }
+
+    /* ---------- 결과 표시 ---------- */
+    function showResult(code, fromShare) {
+      var type = TYPES[code];
+      if (!type) return;
+
+      lastCode = code;
+      resultKicker.textContent = fromShare ? '공유된 소비 캐릭터' : '나의 소비 캐릭터는';
+      resultEmoji.textContent = type.emoji;
+      resultName.textContent = type.name;
+      resultRoast.textContent = type.roast;
+
+      resultAxes.textContent = '';
+      axesFromCode(code).forEach(function (label) {
+        var li = document.createElement('li');
+        li.className = 'axis-chip';
+        li.textContent = label;
+        resultAxes.appendChild(li);
+      });
+
+      resultTraits.textContent = '';
+      type.traits.forEach(function (trait) {
+        var li = document.createElement('li');
+        li.textContent = trait;
+        resultTraits.appendChild(li);
+      });
+
+      resultMatch.textContent = type.match;
+      resultCaution.textContent = type.caution;
+
+      retryBtn.textContent = fromShare ? '나도 테스트 해보기' : '다시 해보기';
+
+      showScreen(screenResult);
+      try { resultName.focus({ preventScroll: true }); } catch (e) { resultName.focus(); }
+    }
+
+    /* ---------- 시작 / 다시 해보기 ---------- */
+    function startQuiz() {
+      current = 0;
+      answers = [];
+      showScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    startBtn.addEventListener('click', function () {
+      startQuiz();
+    });
+
+    retryBtn.addEventListener('click', function () {
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) { /* file:// 등에서는 무시 */ }
+      }
+      startQuiz();
+    });
+
+    /* ---------- 복사 / 공유 ---------- */
+    function buildShareText(code) {
+      var type = TYPES[code];
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var link = base + '?type=' + code;
+      return [
+        '💸 내 소비 성향 테스트 결과',
+        '나의 소비 캐릭터: ' + type.emoji + ' ' + type.name,
+        '“' + type.roast + '”',
+        axesFromCode(code).join(' · '),
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + link
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastCode) return;
+      copyText(buildShareText(lastCode), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 공유 링크(?type=code)로 바로 결과 보기 ---------- */
+    (function initFromUrl() {
+      var code = null;
+      try {
+        code = new URLSearchParams(window.location.search).get('type');
+      } catch (e) {
+        code = null;
+      }
+      if (code && TYPES[code]) {
+        showResult(code, true);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
