@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>문의 관리 — 하루놀이터</title>
+  <meta name="description" content="하루놀이터 운영자 전용 문의 확인 페이지입니다. 검색엔진에 노출되지 않으며 운영자 비밀번호로만 확인할 수 있습니다.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:title" content="문의 관리 — 하루놀이터">
+  <meta property="og:description" content="하루놀이터 운영자 전용 문의 확인 페이지입니다.">
+  <meta property="og:image" content="../assets/og-cover.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-info">
+  <div class="shell tool-shell admin-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../index.html">← 하루놀이터</a>
+      <span class="brand-chip">관리</span>
+    </header>
+
+    <main id="main">
+      <section class="admin-card" id="login-view">
+        <form class="admin-login" id="login-form">
+          <h1>문의 관리</h1>
+          <p>운영자 비밀번호를 입력해 주세요. 입력한 비밀번호는 이 탭을 닫으면 지워져요.</p>
+          <div class="form-field">
+            <label class="form-label" for="admin-token">비밀번호</label>
+            <input class="form-control" id="admin-token" name="token" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-xl" id="login-btn" type="submit">입장</button>
+        </form>
+      </section>
+
+      <section class="admin-card" id="list-view" hidden>
+        <div class="admin-head">
+          <div>
+            <h1>문의함</h1>
+            <p class="admin-stats" id="admin-stats" aria-live="polite">전체 0건 · 안읽음 0건</p>
+          </div>
+          <div class="admin-head-actions">
+            <button class="btn btn-soft btn-small" id="refresh-btn" type="button">새로고침</button>
+            <button class="btn btn-ghost btn-small" id="logout-btn" type="button">로그아웃</button>
+          </div>
+        </div>
+
+        <div class="tabs admin-tabs" role="tablist" aria-label="유형 필터">
+          <button class="tab is-active" type="button" data-category="all" aria-pressed="true">전체</button>
+          <button class="tab" type="button" data-category="idea" aria-pressed="false">아이디어</button>
+          <button class="tab" type="button" data-category="bug" aria-pressed="false">오류</button>
+          <button class="tab" type="button" data-category="ad" aria-pressed="false">광고·제휴</button>
+          <button class="tab" type="button" data-category="etc" aria-pressed="false">기타</button>
+        </div>
+
+        <div class="admin-filter-row">
+          <button class="btn btn-soft btn-small filter-toggle" id="unread-only" type="button" aria-pressed="false">안읽음만 보기</button>
+        </div>
+
+        <p class="form-error" id="list-error" role="alert" hidden></p>
+        <div class="inquiry-list" id="inquiry-list" aria-live="polite"></div>
+        <p class="inquiry-empty" id="inquiry-empty" hidden>아직 도착한 문의가 없어요.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../about.html">소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 하루 1분, 가볍게 즐겨요.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'daily-play-hub:admin-token';
+      var API_URL = '/api/admin/inquiries';
+      var CATEGORY_LABELS = {
+        idea: '아이디어 제안',
+        bug: '오류 제보',
+        ad: '광고·제휴 문의',
+        etc: '기타'
+      };
+
+      var loginView = document.getElementById('login-view');
+      var listView = document.getElementById('list-view');
+      var loginForm = document.getElementById('login-form');
+      var tokenInput = document.getElementById('admin-token');
+      var loginError = document.getElementById('login-error');
+      var loginBtn = document.getElementById('login-btn');
+      var logoutBtn = document.getElementById('logout-btn');
+      var refreshBtn = document.getElementById('refresh-btn');
+      var statsEl = document.getElementById('admin-stats');
+      var listEl = document.getElementById('inquiry-list');
+      var emptyEl = document.getElementById('inquiry-empty');
+      var listError = document.getElementById('list-error');
+      var unreadToggle = document.getElementById('unread-only');
+      var categoryTabs = document.querySelectorAll('.admin-tabs .tab');
+
+      var state = {
+        token: '',
+        items: [],
+        total: 0,
+        unread: 0,
+        category: 'all',
+        unreadOnly: false
+      };
+
+      function readToken() {
+        try {
+          return window.sessionStorage.getItem(STORAGE_KEY) || '';
+        } catch (err) {
+          return state.token;
+        }
+      }
+
+      function saveToken(token) {
+        state.token = token;
+        try {
+          if (token) {
+            window.sessionStorage.setItem(STORAGE_KEY, token);
+          } else {
+            window.sessionStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (err) {
+          // sessionStorage를 쓸 수 없으면 이 탭 메모리에만 유지
+        }
+      }
+
+      function request(method, query, body) {
+        var headers = { Authorization: 'Bearer ' + state.token };
+        var opts = { method: method, headers: headers, cache: 'no-store' };
+        if (body !== null && body !== undefined) {
+          headers['Content-Type'] = 'application/json';
+          opts.body = JSON.stringify(body);
+        }
+        return fetch(API_URL + (query || ''), opts).then(function (res) {
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              return { status: res.status, ok: res.ok, data: data || {} };
+            });
+        });
+      }
+
+      function showLoginError(text) {
+        loginError.textContent = text;
+        loginError.hidden = false;
+      }
+
+      function showListError(text) {
+        listError.textContent = text;
+        listError.hidden = false;
+      }
+
+      function showLogin(message) {
+        listView.hidden = true;
+        loginView.hidden = false;
+        loginError.hidden = true;
+        loginError.textContent = '';
+        tokenInput.value = '';
+        if (message) {
+          showLoginError(message);
+        }
+      }
+
+      function applyData(data) {
+        state.items = Array.isArray(data.inquiries) ? data.inquiries : [];
+        state.total = typeof data.total === 'number' ? data.total : state.items.length;
+        state.unread = typeof data.unread === 'number' ? data.unread : 0;
+      }
+
+      function showList() {
+        loginView.hidden = true;
+        listView.hidden = false;
+      }
+
+      function formatTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) {
+          return typeof iso === 'string' ? iso : '';
+        }
+        try {
+          return d.toLocaleString('ko-KR', {
+            timeZone: 'Asia/Seoul',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (err) {
+          return d.toLocaleString();
+        }
+      }
+
+      function clearChildren(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function visibleItems() {
+        return state.items.filter(function (item) {
+          if (state.category !== 'all' && item.category !== state.category) {
+            return false;
+          }
+          if (state.unreadOnly && item.is_read) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function buildCard(item) {
+        var card = document.createElement('article');
+        card.className = 'inquiry-card' + (item.is_read ? '' : ' inquiry-card--unread');
+
+        var head = document.createElement('div');
+        head.className = 'inquiry-head';
+
+        var badge = document.createElement('span');
+        badge.className = 'inquiry-badge';
+        badge.textContent = CATEGORY_LABELS[item.category] || '기타';
+        head.appendChild(badge);
+
+        if (!item.is_read) {
+          var unreadBadge = document.createElement('span');
+          unreadBadge.className = 'inquiry-unread';
+          unreadBadge.textContent = '안읽음';
+          head.appendChild(unreadBadge);
+        }
+
+        var time = document.createElement('span');
+        time.className = 'inquiry-time';
+        time.textContent = formatTime(item.created_at);
+        head.appendChild(time);
+
+        card.appendChild(head);
+
+        var message = document.createElement('p');
+        message.className = 'inquiry-message';
+        message.textContent = item.message || '';
+        card.appendChild(message);
+
+        if (item.reply_contact) {
+          var reply = document.createElement('p');
+          reply.className = 'inquiry-reply';
+          reply.textContent = '답변받을 곳: ' + item.reply_contact;
+          card.appendChild(reply);
+        }
+
+        var actions = document.createElement('div');
+        actions.className = 'inquiry-actions';
+
+        var readBtn = document.createElement('button');
+        readBtn.type = 'button';
+        readBtn.className = 'btn btn-soft btn-small';
+        readBtn.textContent = item.is_read ? '안읽음으로' : '읽음 처리';
+        readBtn.addEventListener('click', function () {
+          toggleRead(item, readBtn);
+        });
+        actions.appendChild(readBtn);
+
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-ghost btn-small';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', function () {
+          removeItem(item, delBtn);
+        });
+        actions.appendChild(delBtn);
+
+        card.appendChild(actions);
+        return card;
+      }
+
+      function render() {
+        statsEl.textContent = '전체 ' + state.total + '건 · 안읽음 ' + state.unread + '건';
+        listError.hidden = true;
+
+        categoryTabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-category') === state.category;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        unreadToggle.classList.toggle('is-on', state.unreadOnly);
+        unreadToggle.setAttribute('aria-pressed', state.unreadOnly ? 'true' : 'false');
+
+        clearChildren(listEl);
+        var items = visibleItems();
+        if (items.length === 0) {
+          emptyEl.textContent =
+            state.items.length === 0 ? '아직 도착한 문의가 없어요.' : '조건에 맞는 문의가 없어요.';
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+        items.forEach(function (item) {
+          listEl.appendChild(buildCard(item));
+        });
+      }
+
+      function load() {
+        listError.hidden = true;
+        return request('GET', '', null)
+          .then(function (result) {
+            if (result.status === 401) {
+              saveToken('');
+              showLogin('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+              return;
+            }
+            if (result.status === 503) {
+              saveToken('');
+              showLogin('관리 기능이 아직 설정되지 않았어요.');
+              return;
+            }
+            if (!result.ok) {
+              showList();
+              showListError(
+                (result.data && result.data.error) || '문의 목록을 불러오지 못했어요. (HTTP ' + result.status + ')'
+              );
+              return;
+            }
+            applyData(result.data);
+            showList();
+            render();
+          })
+          .catch(function () {
+            showList();
+            showListError('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+          });
+      }
+
+      function toggleRead(item, btn) {
+        btn.disabled = true;
+        var next = item.is_read ? 0 : 1;
+        request('PATCH', '', { id: item.id, is_read: next })
+          .then(function (result) {
+            btn.disabled = false;
+            if (result.status === 401) {
+              saveToken('');
+              showLogin('다시 로그인해 주세요.');
+              return;
+            }
+            if (!result.ok) {
+              showListError((result.data && result.data.error) || '읽음 상태를 바꾸지 못했어요.');
+              return;
+            }
+            item.is_read = next;
+            if (typeof result.data.total === 'number') state.total = result.data.total;
+            if (typeof result.data.unread === 'number') state.unread = result.data.unread;
+            render();
+          })
+          .catch(function () {
+            btn.disabled = false;
+            showListError('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+          });
+      }
+
+      function removeItem(item, btn) {
+        if (!window.confirm('이 문의를 삭제할까요? 삭제하면 되돌릴 수 없어요.')) {
+          return;
+        }
+        btn.disabled = true;
+        request('DELETE', '?id=' + encodeURIComponent(item.id), null)
+          .then(function (result) {
+            if (result.status === 401) {
+              btn.disabled = false;
+              saveToken('');
+              showLogin('다시 로그인해 주세요.');
+              return;
+            }
+            if (!result.ok) {
+              btn.disabled = false;
+              showListError((result.data && result.data.error) || '문의를 삭제하지 못했어요.');
+              return;
+            }
+            state.items = state.items.filter(function (it) {
+              return it.id !== item.id;
+            });
+            if (typeof result.data.total === 'number') state.total = result.data.total;
+            if (typeof result.data.unread === 'number') state.unread = result.data.unread;
+            render();
+          })
+          .catch(function () {
+            btn.disabled = false;
+            showListError('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+          });
+      }
+
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        loginError.hidden = true;
+        loginError.textContent = '';
+        var token = tokenInput.value.trim();
+        if (!token) {
+          showLoginError('비밀번호를 입력해 주세요.');
+          tokenInput.focus();
+          return;
+        }
+        state.token = token;
+        loginBtn.disabled = true;
+        request('GET', '', null)
+          .then(function (result) {
+            loginBtn.disabled = false;
+            if (result.status === 401) {
+              state.token = '';
+              showLoginError('비밀번호가 맞지 않아요.');
+              tokenInput.focus();
+              return;
+            }
+            if (result.status === 503) {
+              state.token = '';
+              showLoginError('관리 기능이 아직 설정되지 않았어요.');
+              return;
+            }
+            if (!result.ok) {
+              state.token = '';
+              showLoginError('지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요.');
+              return;
+            }
+            saveToken(token);
+            tokenInput.value = '';
+            applyData(result.data);
+            showList();
+            render();
+          })
+          .catch(function () {
+            loginBtn.disabled = false;
+            state.token = '';
+            showLoginError('서버와 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+          });
+      });
+
+      logoutBtn.addEventListener('click', function () {
+        saveToken('');
+        state.items = [];
+        state.total = 0;
+        state.unread = 0;
+        showLogin();
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        load();
+      });
+
+      unreadToggle.addEventListener('click', function () {
+        state.unreadOnly = !state.unreadOnly;
+        render();
+      });
+
+      categoryTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.category = tab.getAttribute('data-category') || 'all';
+          render();
+        });
+      });
+
+      state.token = readToken();
+      if (state.token) {
+        load();
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>

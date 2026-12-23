@@ -1615,6 +1615,286 @@ img {
   font-size: 0.8rem;
 }
 
+/* ---------- 문의 폼 ---------- */
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-label {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.form-required {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid #EADCC9;
+  border-radius: 14px;
+  background: #FFFDF9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.form-control::placeholder {
+  color: #8A919C;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(201, 67, 31, 0.16);
+}
+
+.form-textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.char-count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #F1C6BC;
+  border-radius: 12px;
+  background: #FDEDE9;
+  color: #9B2C1B;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.form-success {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #BDE3D8;
+  border-radius: 12px;
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.form-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.form-note a {
+  color: #1D4ED8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-form .btn-xl,
+.admin-login .btn-xl {
+  justify-self: center;
+}
+
+/* ---------- 문의 관리(관리자) ---------- */
+
+.admin-shell {
+  max-width: 720px;
+}
+
+.admin-card {
+  padding: clamp(20px, 4.5vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card-lg);
+}
+
+.admin-card h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 4.6vw, 1.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.admin-login {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.admin-login p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-stats {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-tabs {
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.admin-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filter-toggle.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.inquiry-list {
+  display: grid;
+  gap: 12px;
+}
+
+.inquiry-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #FFFCF7;
+  box-shadow: var(--shadow-card);
+}
+
+.inquiry-card--unread {
+  border-color: #E9B9A6;
+  background: #FFF7F1;
+}
+
+.inquiry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inquiry-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.inquiry-unread {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.inquiry-time {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.inquiry-message {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-reply {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #FFF4E4;
+  color: var(--brand-ink);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inquiry-empty {
+  margin: 0;
+  padding: 26px 16px;
+  border: 1px dashed #E3C9AE;
+  border-radius: var(--radius-sm);
+  background: #FFFCF7;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
 /* ---------- 넓은 화면 ---------- */
 
 @media (min-width: 560px) {
