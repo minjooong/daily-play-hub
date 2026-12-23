@@ -1174,6 +1174,185 @@ img {
   opacity: 0.95;
 }
 
+/* ---------- 색깔 감각 테스트 게임 ---------- */
+
+.cs-play {
+  display: grid;
+  gap: 10px;
+}
+
+.cs-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #F4E3CC;
+  border-radius: 14px;
+  background: #FFF6EA;
+}
+
+.cs-stat-label {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cs-value {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cs-time,
+.cs-stage {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-time.is-penalty {
+  color: #B42318;
+  animation: cs-pulse 0.3s ease;
+}
+
+.cs-timebar {
+  height: 10px;
+  border-radius: 999px;
+  background: #F5E9DA;
+  overflow: hidden;
+}
+
+.cs-timebar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #FFB35C, #FF6B4A);
+  transition: width 0.12s linear;
+}
+
+.cs-grid {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 4px;
+  border-radius: 20px;
+  background: #23262F;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-tile {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+.cs-tile:active {
+  transform: scale(0.93);
+}
+
+.cs-tile.is-correct {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #16A34A;
+  animation: cs-pop 0.16s ease-out;
+}
+
+.cs-tile.is-wrong {
+  box-shadow: 0 0 0 3px #DC2626;
+}
+
+.cs-grid.is-shake {
+  animation: cs-shake 0.26s ease;
+}
+
+@keyframes cs-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes cs-pop {
+  from {
+    transform: scale(0.88);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cs-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cs-feedback {
+  min-height: 22px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.cs-feedback.is-good {
+  color: #15803D;
+}
+
+.cs-feedback.is-bad {
+  color: #B42318;
+}
+
+.cs-play > .btn {
+  justify-self: center;
+}
+
 /* ---------- 토스트 ---------- */
 
 .toast {

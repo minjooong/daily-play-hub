@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "items": [
+    {
+      "id": "color-sense",
+      "title": "색깔 감각 테스트",
+      "subtitle": "60초 안에 다른 색 타일 찾기! 내 색감은 몇 단계?",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🎨",
+      "path": "games/color-sense/index.html",
+      "minutes": 1,
+      "date": "2026-12-23",
+      "isNew": true,
+      "tags": ["색감", "눈썰미", "미니게임", "타임어택"]
+    },
     {
       "id": "spending-mbti",
       "title": "내 소비 성향 테스트",

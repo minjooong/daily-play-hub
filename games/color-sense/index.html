@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>색깔 감각 테스트 (다른 색 찾기) — 하루놀이터</title>
+  <meta name="description" content="60초 안에 비슷한 색 타일 사이에서 딱 1개 다른 색을 찾는 색깔 감각 테스트! 도달 단계로 내 색감 티어(눈 휴식 필요부터 매의 눈까지)를 확인하고 최고 기록에 도전해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="색깔 감각 테스트 — 다른 색 찾기">
+  <meta property="og:description" content="60초 안에 다른 색 타일 1개를 찾아라! 도달 단계로 알아보는 나의 색감 티어.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-color-sense.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/games/color-sense/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/games/color-sense/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-game">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip brand-chip--game">🎨 미니게임</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="game-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="game-title">
+          <div class="tool-hero">
+            <span class="tool-emoji" aria-hidden="true">🎨</span>
+            <h1 id="game-title">색깔 감각 테스트</h1>
+            <p class="tool-sub">비슷한 색 타일 사이에서 <b>딱 1개 다른 색</b>을 찾아 탭! 60초 동안 몇 단계까지 갈 수 있을까요?</p>
+            <ol class="how-list">
+              <li>같은 색 타일 사이에 <b>하나만 다른 색</b> 타일이 숨어 있어요.</li>
+              <li>다른 색 타일을 찾아 <b>톡!</b> 누르면 다음 단계로 넘어가요.</li>
+              <li>틀리면 <b>-3초</b> 페널티! 남은 시간이 0초가 되면 게임이 끝나요.</li>
+              <li>단계가 올라갈수록 격자가 커지고 색 차이가 아주 작아져요.</li>
+            </ol>
+            <p class="best-line" id="best-line" hidden>🏆 내 최고 기록 <b id="best-start">-</b>단계</p>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">시작하기</button>
+          </div>
+        </section>
+
+        <!-- 플레이 화면 -->
+        <section class="screen" id="screen-play" aria-label="색깔 감각 테스트 게임" hidden>
+          <div class="cs-play">
+            <div class="cs-hud">
+              <p class="cs-stat">
+                <span class="cs-stat-label">남은 시간</span>
+                <span class="cs-value"><b class="cs-time" id="time-left">60.0</b>초</span>
+              </p>
+              <p class="cs-stat">
+                <span class="cs-stat-label">단계</span>
+                <span class="cs-value"><b class="cs-stage" id="stage-num">1</b>단계</span>
+              </p>
+            </div>
+            <div class="cs-timebar" aria-hidden="true">
+              <div class="cs-timebar-fill" id="time-bar"></div>
+            </div>
+            <div class="cs-grid" id="grid" role="group" aria-label="색 타일 격자"></div>
+            <p class="cs-feedback" id="feedback" aria-live="assertive"></p>
+            <button class="btn btn-ghost btn-small" id="quit-btn" type="button">그만하기</button>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-tier" hidden>
+          <div class="result-card">
+            <p class="result-kicker">도달 단계</p>
+            <p class="result-metric"><span id="result-stage">1</span><small>단계</small></p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-tier" tabindex="-1"></h2>
+            <p class="result-roast" id="result-desc"></p>
+            <span class="new-best" id="new-best" hidden>🏆 새 최고 기록!</span>
+
+            <div class="result-section">
+              <h3 class="result-h">플레이 기록</h3>
+              <ul class="round-list" id="stat-list" aria-label="플레이 기록">
+                <li><span class="round-label">정답</span><span class="round-ms" id="stat-correct">0개</span></li>
+                <li><span class="round-label">정확도</span><span class="round-ms" id="stat-accuracy">0%</span></li>
+                <li><span class="round-label">오답</span><span class="round-ms" id="stat-wrong">0개</span></li>
+              </ul>
+            </div>
+
+            <p class="best-line" id="best-result-line">🏆 내 최고 기록 <b id="best-result">-</b>단계</p>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="retry-btn" type="button">다시 하기</button>
+              <button class="btn btn-soft" id="copy-btn" type="button">결과 복사하기</button>
+              <a class="btn btn-ghost" href="../../index.html">홈으로 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-game-title">
+        <h2 id="about-game-title">색깔 감각 테스트는?</h2>
+        <p>비슷한 색 타일 격자 속에서 딱 1개만 다른 색 타일을 찾아내는 60초 타임어택 미니게임이에요. 같은 색들 사이에 아주 살짝 다른 색 하나가 숨어 있고, 그 타일을 찾아 누르면 다음 단계로 넘어가요. 단계가 올라갈수록 격자는 커지고 색 차이는 점점 작아져요. 60초 동안 얼마나 높은 단계까지 도달하는지로 색감 티어를 정하고, 최고 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+        <h3>게임 방법</h3>
+        <ol>
+          <li>시작하면 <b>2×2</b> 격자에 비슷한 색 타일이 깔려요. 그중 딱 1개만 다른 색이에요.</li>
+          <li>다른 색 타일을 찾아 <b>탭</b>하면 정답! 바로 다음 단계로 넘어가요.</li>
+          <li>단계가 올라갈수록 격자가 2×2 → 3×3 → 4×4 → 5×5 → 6×6 → 7×7로 커지고, 색 차이도 점점 작아져요.</li>
+          <li>틀린 타일을 누르면 <b>-3초</b> 페널티! 남은 시간이 0초가 되면 게임이 끝나요.</li>
+          <li>도달 단계에 따라 색감 티어가 정해지고, 최고 기록은 이 브라우저에만 저장돼요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+        </ol>
+
+        <h3>색감 티어 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">티어</th>
+                <th scope="col">도달 단계</th>
+                <th scope="col">한 줄 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>😴 눈 휴식 필요</td>
+                <td>0~7단계</td>
+                <td>오늘은 눈을 좀 쉬게 해 주세요</td>
+              </tr>
+              <tr>
+                <td>🙂 평범한 눈</td>
+                <td>8~14단계</td>
+                <td>평범한 색 감각, 충분히 즐겼어요</td>
+              </tr>
+              <tr>
+                <td>👀 색감 좋은 편</td>
+                <td>15~21단계</td>
+                <td>작은 색 차이도 잘 잡아내요</td>
+              </tr>
+              <tr>
+                <td>🎨 색감 장인</td>
+                <td>22~28단계</td>
+                <td>색의 미묘한 차이를 읽는 눈</td>
+              </tr>
+              <tr>
+                <td>🦅 매의 눈</td>
+                <td>29단계 이상</td>
+                <td>디자이너도 부러워할 색감</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>도달 단계는 클리어한 단계에 1을 더한, 시간이 끝날 때 도전하고 있던 단계예요. 예를 들어 7단계를 깨고 8단계에서 시간이 끝나면 8단계로 기록돼요.</p>
+
+        <h3>색감 테스트가 재밌는 이유</h3>
+        <ul>
+          <li>한 판이 60초라서 자투리 시간에 가볍게 즐길 수 있어요. 결과를 복사해 카카오톡·메신저로 친구와 바로 비교할 수 있고요.</li>
+          <li>단계가 올라갈수록 점점 더 미묘한 색 차이가 나와서, '나는 몇 단계까지 갈까?' 하고 계속 도전하게 돼요.</li>
+          <li>화면 밝기, 조명, 기기 색 재현력에 따라 차이가 느껴질 수 있어요. 어두운 곳에서는 화면 밝기를 조금 올려 보세요.</li>
+        </ul>
+
+        <h3>주의사항</h3>
+        <ul>
+          <li>이 테스트는 재미로 보는 색 구분 게임이에요. 실제 시력이나 색각 이상 여부를 진단하지 않아요.</li>
+          <li>색 구분에 어려움이 있거나 눈이 편하지 않으면 무리하지 말고 쉬어 가세요.</li>
+          <li>최고 기록은 이 브라우저에만 저장되고 다른 곳으로 전송되지 않아요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 기록이에요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var TOTAL_TIME = 60000;
+    var PENALTY = 3000;
+    var TICK_MS = 100;
+    var FEEDBACK_MS = 140;
+    var STORE_KEY = 'daily-play-hub:color-sense-best:v1';
+
+    var TIERS = [
+      { max: 7, emoji: '😴', name: '눈 휴식 필요', desc: '오늘은 눈을 좀 쉬게 해 주세요. 조명을 밝게 하고 다시 도전하면 금방 올라가요!' },
+      { max: 14, emoji: '🙂', name: '평범한 눈', desc: '무난한 색 감각이에요. 조금만 집중하면 15단계도 충분히 노려볼 수 있어요.' },
+      { max: 21, emoji: '👀', name: '색감 좋은 편', desc: '작은 색 차이도 잘 잡아내요! 평균보다 확실히 좋은 색감이에요.' },
+      { max: 28, emoji: '🎨', name: '색감 장인', desc: '미묘한 색 차이를 읽어내는 눈이에요. 주변에서 색 좀 본다고 소문날 실력!' },
+      { max: Infinity, emoji: '🦅', name: '매의 눈', desc: '디자이너도 부러워할 색감이에요! 이 정도면 색 차이를 그냥 지나칠 수 없겠걸요.' }
+    ];
+
+    var GRID_STEPS = [
+      { max: 2, size: 2 },
+      { max: 5, size: 3 },
+      { max: 10, size: 4 },
+      { max: 17, size: 5 },
+      { max: 25, size: 6 },
+      { max: Infinity, size: 7 }
+    ];
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenPlay = document.getElementById('screen-play');
+    var screenResult = document.getElementById('screen-result');
+
+    var startBtn = document.getElementById('start-btn');
+    var quitBtn = document.getElementById('quit-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var copyBtn = document.getElementById('copy-btn');
+    var toastEl = document.getElementById('toast');
+
+    var timeLeftEl = document.getElementById('time-left');
+    var timeBarEl = document.getElementById('time-bar');
+    var stageNumEl = document.getElementById('stage-num');
+    var gridEl = document.getElementById('grid');
+    var feedbackEl = document.getElementById('feedback');
+
+    var bestLine = document.getElementById('best-line');
+    var bestStart = document.getElementById('best-start');
+
+    var resultStage = document.getElementById('result-stage');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultTier = document.getElementById('result-tier');
+    var resultDesc = document.getElementById('result-desc');
+    var newBest = document.getElementById('new-best');
+    var statCorrect = document.getElementById('stat-correct');
+    var statAccuracy = document.getElementById('stat-accuracy');
+    var statWrong = document.getElementById('stat-wrong');
+    var bestResultLine = document.getElementById('best-result-line');
+    var bestResult = document.getElementById('best-result');
+
+    /* ---------- 상태 ---------- */
+    var state = 'idle'; /* idle | playing | feedback | done */
+    var stage = 1;
+    var correctCount = 0;
+    var wrongCount = 0;
+    var endAt = 0;
+    var hiddenAt = 0;
+    var tickTimer = null;
+    var feedbackTimer = null;
+    var shakeTimer = null;
+    var penaltyTimer = null;
+    var toastTimer = null;
+    var suppressClickUntil = 0;
+    var tiles = [];
+    var oddIndex = -1;
+    var lastResult = null;
+
+    function now() {
+      return (window.performance && typeof window.performance.now === 'function')
+        ? window.performance.now()
+        : Date.now();
+    }
+
+    function clearTimers() {
+      if (tickTimer) { window.clearTimeout(tickTimer); tickTimer = null; }
+      if (feedbackTimer) { window.clearTimeout(feedbackTimer); feedbackTimer = null; }
+      if (shakeTimer) { window.clearTimeout(shakeTimer); shakeTimer = null; }
+      if (penaltyTimer) { window.clearTimeout(penaltyTimer); penaltyTimer = null; }
+    }
+
+    function clamp(value, lo, hi) {
+      return Math.min(hi, Math.max(lo, value));
+    }
+
+    function round1(value) {
+      return Math.round(value * 10) / 10;
+    }
+
+    function hsl(h, s, l) {
+      return 'hsl(' + h + ', ' + s + '%, ' + l + '%)';
+    }
+
+    /* ---------- 최고 기록 저장 (localStorage) ---------- */
+    function loadBest() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return null;
+        var value = Math.round(Number(raw));
+        if (!isFinite(value) || value < 1) return null;
+        return value;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBest(level) {
+      try {
+        window.localStorage.setItem(STORE_KEY, String(level));
+      } catch (e) { /* 시크릿 모드 등 저장 불가 시 무시 */ }
+    }
+
+    function refreshStartBest() {
+      var best = loadBest();
+      if (best === null) {
+        bestLine.hidden = true;
+      } else {
+        bestStart.textContent = String(best);
+        bestLine.hidden = false;
+      }
+    }
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenPlay, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 색 라운드 만들기 ---------- */
+    function gridSizeFor(level) {
+      for (var i = 0; i < GRID_STEPS.length; i++) {
+        if (level <= GRID_STEPS[i].max) return GRID_STEPS[i].size;
+      }
+      return 7;
+    }
+
+    function difficultyFactor(level) {
+      return Math.max(0.15, 1 - (level - 1) * 0.04);
+    }
+
+    function makeRound(level) {
+      var size = gridSizeFor(level);
+      var total = size * size;
+      var f = difficultyFactor(level);
+
+      var h = Math.floor(Math.random() * 360);
+      var s = 62 + Math.floor(Math.random() * 19); /* 62~80 */
+      var l = 56 + Math.floor(Math.random() * 13); /* 56~68 */
+      var sign = Math.random() < 0.5 ? -1 : 1;
+
+      var mode = 'L';
+      if (level > 2) {
+        var roll = Math.random();
+        if (roll < 0.6) mode = 'L';
+        else if (roll < 0.85) mode = 'H';
+        else mode = 'S';
+      }
+
+      var odd = { h: h, s: s, l: l };
+
+      if (mode === 'H') {
+        /* 색상(Hue) 차이 + 아주 작은 명도 보정 */
+        var hDiff = Math.max(8, Math.round(26 * f));
+        odd.h = (h + sign * hDiff + 720) % 360;
+        var lNudgeH = Math.max(1, round1(2.4 * f)) * (Math.random() < 0.5 ? -1 : 1);
+        odd.l = round1(clamp(l + lNudgeH, 38, 84));
+      } else if (mode === 'S') {
+        /* 채도(Saturation) 차이 + 아주 작은 명도 보정 */
+        var sDiff = Math.max(6, Math.round(22 * f));
+        var altS = s + sign * sDiff;
+        if (altS < 44 || altS > 92) altS = s - sign * sDiff;
+        odd.s = Math.round(clamp(altS, 44, 92));
+        var lNudgeS = Math.max(1, round1(2.2 * f)) * (Math.random() < 0.5 ? -1 : 1);
+        odd.l = round1(clamp(l + lNudgeS, 38, 84));
+      } else {
+        /* 명도(Lightness) 차이 — 최소 2.6% 하한선 */
+        var lDiff = Math.max(2.6, round1(18 * f));
+        var altL = l + sign * lDiff;
+        if (altL < 38 || altL > 84) altL = l - sign * lDiff;
+        odd.l = round1(clamp(altL, 38, 84));
+      }
+
+      var oddIdx = Math.floor(Math.random() * total);
+      return {
+        size: size,
+        oddIndex: oddIdx,
+        baseColor: hsl(h, s, l),
+        oddColor: hsl(odd.h, odd.s, odd.l)
+      };
+    }
+
+    /* ---------- 타이머 ---------- */
+    function updateTimeDisplay(remaining) {
+      var clamped = Math.max(0, remaining);
+      timeLeftEl.textContent = (clamped / 1000).toFixed(1);
+      var pct = Math.max(0, Math.min(100, (clamped / TOTAL_TIME) * 100));
+      timeBarEl.style.width = pct.toFixed(1) + '%';
+    }
+
+    function scheduleTick() {
+      if (tickTimer) return;
+      tickTimer = window.setTimeout(tick, TICK_MS);
+    }
+
+    function tick() {
+      tickTimer = null;
+      if (state !== 'playing' && state !== 'feedback') return;
+      var remaining = endAt - now();
+      if (remaining <= 0) {
+        updateTimeDisplay(0);
+        finishGame();
+        return;
+      }
+      updateTimeDisplay(remaining);
+      tickTimer = window.setTimeout(tick, TICK_MS);
+    }
+
+    /* ---------- 게임 진행 ---------- */
+    function startGame() {
+      clearTimers();
+      stage = 1;
+      correctCount = 0;
+      wrongCount = 0;
+      lastResult = null;
+      hiddenAt = 0;
+      suppressClickUntil = 0;
+      endAt = now() + TOTAL_TIME;
+      state = 'playing';
+
+      gridEl.classList.remove('is-shake');
+      timeLeftEl.classList.remove('is-penalty');
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'cs-feedback';
+
+      showScreen(screenPlay);
+      updateTimeDisplay(TOTAL_TIME);
+      renderRound();
+      scheduleTick();
+    }
+
+    function renderRound() {
+      var round = makeRound(stage);
+      var size = round.size;
+      var total = size * size;
+      oddIndex = round.oddIndex;
+      tiles = [];
+
+      gridEl.textContent = '';
+      gridEl.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
+      gridEl.style.gridTemplateRows = 'repeat(' + size + ', 1fr)';
+      gridEl.setAttribute('aria-label', stage + '단계 색 타일 ' + total + '개 격자');
+
+      for (var i = 0; i < total; i++) {
+        var tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'cs-tile';
+        tile.style.backgroundColor = i === oddIndex ? round.oddColor : round.baseColor;
+        tile.setAttribute('aria-label', '색 타일 ' + (i + 1));
+        bindTile(tile, i);
+        tiles.push(tile);
+        gridEl.appendChild(tile);
+      }
+      stageNumEl.textContent = String(stage);
+    }
+
+    function bindTile(tile, index) {
+      tile.addEventListener('pointerdown', function (ev) {
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        if (ev.cancelable) ev.preventDefault();
+        suppressClickUntil = now() + 500;
+        handleTap(index);
+      });
+      tile.addEventListener('click', function () {
+        if (now() < suppressClickUntil) return;
+        handleTap(index);
+      });
+    }
+
+    function handleTap(index) {
+      if (state !== 'playing') return;
+      var tile = tiles[index];
+
+      if (index === oddIndex) {
+        correctCount += 1;
+        state = 'feedback';
+        if (tile) tile.classList.add('is-correct');
+        stage += 1;
+        stageNumEl.textContent = String(stage);
+        feedbackEl.textContent = '정답! ' + stage + '단계로';
+        feedbackEl.className = 'cs-feedback is-good';
+
+        feedbackTimer = window.setTimeout(function () {
+          feedbackTimer = null;
+          if (state !== 'feedback') return;
+          if (endAt - now() <= 0) {
+            updateTimeDisplay(0);
+            finishGame();
+            return;
+          }
+          state = 'playing';
+          feedbackEl.textContent = '';
+          feedbackEl.className = 'cs-feedback';
+          renderRound();
+        }, FEEDBACK_MS);
+        return;
+      }
+
+      /* 오답: -3초 + 흔들림 피드백 */
+      wrongCount += 1;
+      endAt -= PENALTY;
+      if (tile) tile.classList.add('is-wrong');
+      gridEl.classList.add('is-shake');
+      feedbackEl.textContent = '앗, 다른 색! -3초';
+      feedbackEl.className = 'cs-feedback is-bad';
+      timeLeftEl.classList.add('is-penalty');
+
+      if (shakeTimer) window.clearTimeout(shakeTimer);
+      shakeTimer = window.setTimeout(function () {
+        shakeTimer = null;
+        gridEl.classList.remove('is-shake');
+        if (tile) tile.classList.remove('is-wrong');
+      }, 280);
+
+      if (penaltyTimer) window.clearTimeout(penaltyTimer);
+      penaltyTimer = window.setTimeout(function () {
+        penaltyTimer = null;
+        timeLeftEl.classList.remove('is-penalty');
+      }, 320);
+
+      var remaining = endAt - now();
+      if (remaining <= 0) {
+        updateTimeDisplay(0);
+        finishGame();
+      } else {
+        updateTimeDisplay(remaining);
+      }
+    }
+
+    function getTier(level) {
+      for (var i = 0; i < TIERS.length; i++) {
+        if (level <= TIERS[i].max) return TIERS[i];
+      }
+      return TIERS[TIERS.length - 1];
+    }
+
+    function finishGame() {
+      clearTimers();
+      state = 'done';
+
+      var reached = correctCount + 1;
+      var attempts = correctCount + wrongCount;
+      var accuracy = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 0;
+      var tier = getTier(reached);
+
+      var bestBefore = loadBest();
+      var isNewBest = bestBefore === null || reached > bestBefore;
+      var bestNow = isNewBest ? reached : bestBefore;
+      if (isNewBest) saveBest(reached);
+
+      resultStage.textContent = String(reached);
+      resultEmoji.textContent = tier.emoji;
+      resultTier.textContent = tier.name;
+      resultDesc.textContent = tier.desc;
+
+      statCorrect.textContent = correctCount + '개';
+      statAccuracy.textContent = accuracy + '%';
+      statWrong.textContent = wrongCount + '개';
+
+      newBest.textContent = bestBefore === null ? '🏆 첫 기록 등록!' : '🏆 새 최고 기록!';
+      newBest.hidden = !isNewBest;
+
+      bestResult.textContent = String(bestNow);
+      bestResultLine.hidden = false;
+
+      lastResult = {
+        reached: reached,
+        correct: correctCount,
+        wrong: wrongCount,
+        accuracy: accuracy,
+        tier: tier,
+        best: bestNow,
+        isNewBest: isNewBest
+      };
+
+      showScreen(screenResult);
+      try { resultTier.focus({ preventScroll: true }); } catch (e) { resultTier.focus(); }
+    }
+
+    /* 화면을 벗어난 동안에는 타이머를 멈춰 둔다 */
+    document.addEventListener('visibilitychange', function () {
+      if (state !== 'playing' && state !== 'feedback') return;
+      if (document.hidden) {
+        hiddenAt = now();
+        if (tickTimer) { window.clearTimeout(tickTimer); tickTimer = null; }
+      } else if (hiddenAt) {
+        endAt += (now() - hiddenAt);
+        hiddenAt = 0;
+        updateTimeDisplay(endAt - now());
+        scheduleTick();
+      }
+    });
+
+    window.addEventListener('pagehide', clearTimers);
+
+    /* ---------- 버튼 ---------- */
+    startBtn.addEventListener('click', startGame);
+    retryBtn.addEventListener('click', startGame);
+
+    quitBtn.addEventListener('click', function () {
+      clearTimers();
+      state = 'idle';
+      hiddenAt = 0;
+      gridEl.classList.remove('is-shake');
+      timeLeftEl.classList.remove('is-penalty');
+      refreshStartBest();
+      showScreen(screenStart);
+      try { startBtn.focus({ preventScroll: true }); } catch (e) { startBtn.focus(); }
+    });
+
+    /* ---------- 복사 / 토스트 ---------- */
+    function buildRecordText(res) {
+      var base = window.location.href.split('#')[0].split('?')[0];
+      return [
+        '🎨 색깔 감각 테스트 결과',
+        '도달 단계: ' + res.reached + '단계 · ' + res.tier.name + ' ' + res.tier.emoji,
+        '정답 ' + res.correct + '개 · 정확도 ' + res.accuracy + '% · 오답 ' + res.wrong + '개',
+        '내 최고 기록: ' + res.best + '단계' + (res.isNewBest ? ' (NEW!)' : ''),
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + base
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      copyText(buildRecordText(lastResult), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 초기화 ---------- */
+    refreshStartBest();
+  })();
+  </script>
+</body>
+</html>

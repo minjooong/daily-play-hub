@@ -3,36 +3,42 @@
   하루놀이터 sitemap.xml
   기본 주소(https://daily-play-hub.pages.dev)는 Cloudflare Pages 연결 시 쓰는 주소의 예시입니다.
   커스텀 도메인을 연결하거나 GitHub Pages 주소(https://minjooong.github.io/daily-play-hub/)를 쓸 경우
-  아래 5개 <loc> 주소를 실제 주소로 바꿔 주세요. (새 놀이를 추가하면 <url> 항목도 하나 추가)
+  아래 6개 <loc> 주소를 실제 주소로 바꿔 주세요. (새 놀이를 추가하면 <url> 항목도 하나 추가)
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://daily-play-hub.pages.dev/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://daily-play-hub.pages.dev/games/color-sense/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://daily-play-hub.pages.dev/tests/spending-mbti/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://daily-play-hub.pages.dev/games/reaction-speed/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://daily-play-hub.pages.dev/about.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://daily-play-hub.pages.dev/privacy.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
