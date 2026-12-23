@@ -1,5 +1,10 @@
 /* 하루놀이터 — 문의 관리 API (Cloudflare Pages Functions + D1)
    Authorization: Bearer <ADMIN_TOKEN> 필요
+     - env.ADMIN_TOKEN 이 있으면 원문 토큰과 직접 비교
+     - env.ADMIN_TOKEN_SHA256 이 있으면 제시된 토큰의 SHA-256(hex)과 비교
+       (Cloudflare 대시보드 입력칸이 여러 줄 textarea라 토큰 원문을 비밀 칸에
+        주입할 수 없을 때를 위한 검증자(verifier) 저장 방식. 원문 토큰은 금고에만 있음)
+     - 둘 다 없으면 503, 토큰 누락·불일치 시 401
    GET    /api/admin/inquiries              최신순 최대 200건 + 미확인 수
    PATCH  /api/admin/inquiries { id, is_read }
    DELETE /api/admin/inquiries?id=<id>  (또는 body { id }) */
@@ -50,6 +55,17 @@ function getBearerToken(request) {
   return m ? m[1].trim() : '';
 }
 
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  const bytes = new Uint8Array(digest);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    out += bytes[i].toString(16).padStart(2, '0');
+  }
+  return out;
+}
+
 async function ensureTable(db) {
   await db.prepare(CREATE_TABLE_SQL).run();
 }
@@ -86,14 +102,30 @@ async function readJsonBody(request) {
 
 async function authorize(context) {
   const { request, env } = context;
-  if (!env || typeof env.ADMIN_TOKEN !== 'string' || env.ADMIN_TOKEN.length === 0) {
+  const rawToken = env && typeof env.ADMIN_TOKEN === 'string' ? env.ADMIN_TOKEN : '';
+  const hashedToken = env && typeof env.ADMIN_TOKEN_SHA256 === 'string' ? env.ADMIN_TOKEN_SHA256.trim().toLowerCase() : '';
+  if (!rawToken && !hashedToken) {
     return { error: json({ ok: false, error: '관리 기능이 아직 설정되지 않았어요.' }, 503) };
   }
   if (!env.DB) {
     return { error: json({ ok: false, error: '데이터베이스가 연결되지 않았어요.' }, 503) };
   }
   const token = getBearerToken(request);
-  if (!token || !safeEqual(token, env.ADMIN_TOKEN)) {
+  let allowed = false;
+  if (token) {
+    if (rawToken && safeEqual(token, rawToken)) {
+      allowed = true;
+    }
+    if (!allowed && hashedToken) {
+      try {
+        const digest = await sha256Hex(token);
+        allowed = safeEqual(digest, hashedToken);
+      } catch (err) {
+        allowed = false;
+      }
+    }
+  }
+  if (!allowed) {
     return {
       error: json({ ok: false, error: '인증이 필요해요.' }, 401, { 'WWW-Authenticate': 'Bearer' })
     };
