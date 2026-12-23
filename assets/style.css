@@ -1248,7 +1248,9 @@ img {
   display: grid;
   gap: 4px;
   width: 100%;
+  max-width: 460px;
   aspect-ratio: 1 / 1;
+  margin: 2px auto;
   padding: 4px;
   border-radius: 20px;
   background: #23262F;
