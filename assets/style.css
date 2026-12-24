@@ -1895,6 +1895,82 @@ img {
   text-align: center;
 }
 
+/* ---------- 여행 성향 테스트 결과 ---------- */
+
+.result-desc {
+  max-width: 490px;
+  margin: 0;
+  color: #3F4652;
+  font-size: 0.95rem;
+  line-height: 1.66;
+}
+
+.result-gauges {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.axis-gauge {
+  padding: 12px 14px;
+  border: 1px solid #F4E7D6;
+  border-radius: 14px;
+  background: #FFFBF5;
+}
+
+.axis-gauge-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.axis-gauge-name {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.axis-gauge-pick {
+  color: var(--brand-ink);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.axis-gauge-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #F3E5D3;
+  overflow: hidden;
+}
+
+.axis-gauge-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #FFB35C, #FF6B4A);
+}
+
+.axis-gauge-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.axis-gauge-ends .is-on {
+  color: var(--ink);
+  font-weight: 800;
+}
+
 /* ---------- 넓은 화면 ---------- */
 
 @media (min-width: 560px) {

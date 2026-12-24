@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 여행 성향 테스트 (1분 컷) — 하루놀이터</title>
+  <meta name="description" content="8문항 1분 컷! 계획↔즉흥, 액티브↔힐링, 경험↔가성비 3개 축으로 알아보는 나의 여행 캐릭터. 8가지 여행 유형과 찰떡 동행자까지 확인해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 여행 성향 테스트 (1분 컷)">
+  <meta property="og:description" content="8문항 1분 컷! 나의 여행 캐릭터는 8가지 중 무엇일까요? 바로 해보고 결과를 공유해 보세요.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-travel-style.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/tests/travel-style/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/tests/travel-style/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-quiz">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip">🧳 테스트</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="quiz-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="quiz-title">
+          <div class="tool-hero">
+            <span class="tool-emoji tool-emoji--quiz" aria-hidden="true">🧳</span>
+            <h1 id="quiz-title">내 여행 성향 테스트</h1>
+            <p class="tool-sub">8문항 · 1분 컷! 질문에 더 끌리는 쪽을 고르면 나의 여행 캐릭터가 나와요.</p>
+            <ul class="start-points">
+              <li>정답은 없어요. '내 이야기 같다' 싶은 쪽을 고르면 돼요.</li>
+              <li>계획↔즉흥 · 액티브↔힐링 · 경험↔가성비, 3개 축으로 결과가 나와요.</li>
+              <li>결과 화면에서 복사해서 친구에게 바로 공유할 수 있어요.</li>
+            </ul>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">테스트 시작하기</button>
+          </div>
+        </section>
+
+        <!-- 질문 화면 -->
+        <section class="screen" id="screen-quiz" aria-label="질문" hidden>
+          <div class="quiz-top">
+            <button class="icon-btn" id="prev-btn" type="button" disabled>← 이전</button>
+            <span class="quiz-step" id="quiz-step">Q1 / 8</span>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="quiz-body" id="quiz-body">
+            <h2 class="question" id="question-text" tabindex="-1"></h2>
+            <div class="options" id="options"></div>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-name" hidden>
+          <div class="result-card">
+            <p class="result-kicker" id="result-kicker">나의 여행 캐릭터는</p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-name" tabindex="-1"></h2>
+            <p class="result-roast" id="result-roast"></p>
+            <p class="result-desc" id="result-desc"></p>
+            <ul class="result-gauges" id="result-gauges" aria-label="세 가지 축 결과"></ul>
+
+            <div class="result-section">
+              <h3 class="result-h">나의 여행 장점 3가지</h3>
+              <ul class="result-traits" id="result-traits"></ul>
+            </div>
+
+            <div class="result-section">
+              <h3 class="result-h">추천 여행지 스타일</h3>
+              <div class="result-box">
+                <p id="result-destination"></p>
+              </div>
+            </div>
+
+            <div class="result-boxes">
+              <div class="result-box">
+                <h3>💞 찰떡 동행자</h3>
+                <p id="result-buddy"></p>
+              </div>
+              <div class="result-box result-box--warn">
+                <h3>🙅 환장 주의 동행자</h3>
+                <p id="result-avoid"></p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 복사해서 공유하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 해보기</button>
+              <a class="btn btn-ghost" href="../../index.html">다른 테스트·게임 보기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-test-title">
+        <h2 id="about-test-title">내 여행 성향 테스트는?</h2>
+        <p>여행을 떠날 때 나도 모르게 반복하는 선택에는 나름의 패턴이 있어요. 이 테스트는 여행 전후의 일상적인 8가지 상황을 통해 <strong>계획↔즉흥</strong>, <strong>액티브↔힐링</strong>, <strong>경험↔가성비</strong> 세 가지 축 중 어느 쪽에 가까운지 살펴보고, 그 조합으로 8가지 여행 캐릭터 중 하나를 알려 줘요. 1분이면 끝나고, 결과는 재미로 보는 성향 안내예요.</p>
+
+        <h3>8가지 여행 캐릭터 한눈에 보기</h3>
+        <ul class="type-preview">
+          <li><span class="tp-name">🧭 동선 설계 대장</span><span class="tp-desc">지도·동선·예약을 다 짜고, 현지 체험까지 꽉 채워야 직성이 풀린다</span></li>
+          <li><span class="tp-name">🧾 알뜰 일정 설계사</span><span class="tp-desc">타임테이블에 가성비 계산까지 미리 끝내 두는 스마트 플래너</span></li>
+          <li><span class="tp-name">☕ 미식 산책가</span><span class="tp-desc">일정은 여유롭게, 맛과 경험에는 아낌없이 투자하는 미식 여행자</span></li>
+          <li><span class="tp-name">🛀 휴양 설계사</span><span class="tp-desc">쉬는 것도 계획! 예약부터 동선까지 알뜰하게 챙기는 효율 휴양러</span></li>
+          <li><span class="tp-name">🎒 액티비티 불도저</span><span class="tp-desc">일정은 가서 정하고, 몸은 이미 뛰어노는 아드레날린 여행자</span></li>
+          <li><span class="tp-name">🎪 발품 즉흥러</span><span class="tp-desc">계획 없이 떠나도 발품과 현지 정보로 알차게 노는 즉흥 가성비러</span></li>
+          <li><span class="tp-name">🌅 감성 낭만러</span><span class="tp-desc">일정표 없이 마음 가는 대로, 노을과 카페로 채우는 감성 힐링러</span></li>
+          <li><span class="tp-name">🛌 느긋 가성비 휴양러</span><span class="tp-desc">계획 없이 떠나지만 편안함과 가성비는 꼭 챙기는 느긋한 휴양러</span></li>
+        </ul>
+
+        <h3>3개 축과 유형 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">축</th>
+                <th scope="col">한쪽 성향</th>
+                <th scope="col">반대쪽 성향</th>
+                <th scope="col">이런 걸 봐요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>일정 스타일</td>
+                <td>계획(J)</td>
+                <td>즉흥(P)</td>
+                <td>여행 전에 일정을 정해 두는지, 가서 정하는지</td>
+              </tr>
+              <tr>
+                <td>여행 속도</td>
+                <td>액티브(A)</td>
+                <td>힐링(R)</td>
+                <td>체력 풀가동으로 다니는지, 여유롭게 쉬며 다니는지</td>
+              </tr>
+              <tr>
+                <td>소비 스타일</td>
+                <td>경험(E)</td>
+                <td>가성비(S)</td>
+                <td>맛·체험에 아낌없이 쓰는지, 합리적으로 알뜰하게 쓰는지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>8문항 중 일정 스타일 3문항, 여행 속도 3문항, 소비 스타일 2문항으로 각 축의 우세한 성향을 골라요. 2×2×2 조합으로 여행 캐릭터가 8가지 나오고, 결과 화면의 막대 게이지는 각 축에서 어느 쪽 성향에 더 가까운지 재미로 보여 주는 지표예요.</p>
+
+        <h3>이렇게 즐겨 보세요</h3>
+        <ul>
+          <li>결과 화면의 <strong>결과 복사해서 공유하기</strong> 버튼을 누르면 친구에게 보낼 문구와 링크가 함께 복사돼요.</li>
+          <li>복사한 링크를 열면 내 결과 캐릭터를 바로 보여 줘서 친구와 비교하기 좋아요. 주소 끝에 <strong>?type=캐릭터 코드</strong>를 붙여 바로 열 수도 있어요.</li>
+          <li>다시 하면 다른 쪽을 골라 봐도 좋아요. 정답이 아니라 그 순간의 나를 보여 주는 테스트예요.</li>
+        </ul>
+
+        <h3>알아 두세요</h3>
+        <ul>
+          <li>이 테스트는 재미로 보는 여행 성향 안내예요. 실제 여행 계획이나 심리 진단을 대신하지 않아요.</li>
+          <li>결과 링크에는 캐릭터 코드만 담겨요. 입력한 내용은 서버로 보내지 않고 이 기기에서만 계산돼요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+          <li>동행자와 결과가 정반대로 나와도 괜찮아요. 서로의 스타일을 알면 여행이 더 편해져요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 테스트예요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 질문 데이터 (axis: A 일정, B 속도, C 소비) ---------- */
+    var QUESTIONS = [
+      {
+        axis: 'A',
+        q: '여행 떠나기 일주일 전, 내 카톡은?',
+        options: [
+          { text: '시간대별 일정표·지도·예약 내역을 폴더로 정리해 둔다.', pole: 'j' },
+          { text: '"일단 가서 정하지 뭐" 숙소만 잡고 나머지는 현지에서 정한다.', pole: 'p' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '여행 첫날 아침, 침대에서 드는 생각은?',
+        options: [
+          { text: '오늘 첫차부터 야경까지 꽉 채워야지! 벌떡 일어난다.', pole: 'a' },
+          { text: '늦잠 자고 브런치 먹으며 느긋하게 시작해야지.', pole: 'r' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '여행지 공항에 도착했다. 가장 먼저 하는 행동은?',
+        options: [
+          { text: '오늘 동선과 이동 수단을 확인하고 바로 출발한다.', pole: 'j' },
+          { text: '일단 공항 밖으로 나가 눈에 띄는 대로 가 본다.', pole: 'p' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '여행 예산이 빡빡해졌다. 가장 먼저 줄이는 건?',
+        options: [
+          { text: '기념품·쇼핑은 줄여도 현지 체험·맛집 투어는 꼭 한다.', pole: 'e' },
+          { text: '체험은 과감히 덜고 꼭 갈 곳과 알뜰 식비·교통 조합으로 간다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '이번 여행 하루 일정에 꼭 넣고 싶은 건?',
+        options: [
+          { text: '걷고 오르고 즐기는 액티비티! 체력 풀가동 코스.', pole: 'a' },
+          { text: '뷰 좋은 카페·스파·조용한 산책 같은 여유 코스.', pole: 'r' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '여행 중 갑자기 비가 쏟아진다. 나는?',
+        options: [
+          { text: '미리 찾아 둔 플랜 B 실내 코스로 바로 갈아탄다.', pole: 'j' },
+          { text: '비 피할 카페 아무 데나 들어가 빗소리 구경하며 시간을 보낸다.', pole: 'p' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '비슷한 가격의 두 선택지가 있다.',
+        options: [
+          { text: '현지에서만 할 수 있는 특별한 체험·맛집에 투자한다.', pole: 'e' },
+          { text: '같은 돈으로 여러 곳을 알차게 도는 가성비 코스를 고른다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '여행 둘째 날 밤, 나는?',
+        options: [
+          { text: '아직 안 가 본 야시장·야경 명소를 찾아 밖으로 나간다.', pole: 'a' },
+          { text: '숙소에서 반신욕하고 내일을 위해 일찍 잔다.', pole: 'r' }
+        ]
+      }
+    ];
+
+    /* ---------- 결과 유형 8가지 (코드: j/p + a/r + e/s) ---------- */
+    var TYPES = {
+      jae: {
+        emoji: '🧭',
+        name: '동선 설계 대장',
+        roast: '지도·동선·예약을 다 짜고, 현지 체험까지 꽉 채워야 직성이 풀린다.',
+        desc: '여행 전에 시간대별 일정표와 맛집 지도를 만들어 두는 계획파예요. 가만히 있으면 몸이 근질거려 첫차부터 야경까지 하루를 꽉 채우고, 현지에서만 할 수 있는 체험과 맛집에는 아낌없이 씁니다.',
+        traits: [
+          '일정·예약·동선이 한눈에 들어와 동행자가 따라가기만 해도 편하다.',
+          '새로운 액티비티와 현지 체험을 빠짐없이 찾아내 여행의 밀도를 높인다.',
+          '비가 와도 플랜 B가 준비돼 있어 돌발 상황에 강하다.'
+        ],
+        destination: '하루에 여러 명소를 묶어 돌 수 있는 동선 좋은 도시형 여행지, 스노클링·트레킹·투어 같은 액티비티가 풍부한 관광지, 축제·시즌 이벤트가 있는 지역.',
+        buddy: '감성 낭만러 (즉흥·힐링·경험) — 내가 짠 핵심 일정에 노을과 여유를 더해 주는 짝. 코스만 공유하면 최고의 하루가 돼요.',
+        avoid: '느긋 가성비 휴양러 (즉흥·힐링·가성비) — "일단 가서 정하자"는 말에 일정표가 무너져요. 하루 중 반나절은 자유 시간으로 나눠 두면 좋아요.'
+      },
+      jas: {
+        emoji: '🧾',
+        name: '알뜰 일정 설계사',
+        roast: '타임테이블에 가성비 계산까지 미리 끝내 두는 스마트 플래너.',
+        desc: '여행 전 예산표와 시간대별 일정을 같이 짜는 계획파예요. 인기 명소는 놓치지 않으면서 교통 패스·할인권을 미리 챙겨 같은 돈으로 더 많이 보고 더 알차게 즐깁니다.',
+        traits: [
+          '예산과 동선을 동시에 최적화해서 쓸수록 남는 여행을 만든다.',
+          '환전·교통패스·할인 예약을 미리 챙겨 동행자의 지갑도 지켜 준다.',
+          '체력 좋게 여러 곳을 돌아도 지치지 않게 효율적으로 움직인다.'
+        ],
+        destination: '대중교통이 잘 갖춰진 도시, 하루에 여러 명소를 묶어 도는 패스권이 있는 곳, 알찬 미션·체험이 많은 축제형 여행지.',
+        buddy: '발품 즉흥러 (즉흥·액티브·가성비) — 즉석에서 물어봐 준 현지 정보 덕분에 내 계획이 더 알차져요.',
+        avoid: '감성 낭만러 (즉흥·힐링·경험) — 노을 보자며 즉흥으로 일정을 바꾸면 계획이 틀어져요. 하루 한 타임은 자유 시간으로 열어 두세요.'
+      },
+      jre: {
+        emoji: '☕',
+        name: '미식 산책가',
+        roast: '일정은 여유롭게, 맛과 경험에는 아낌없이 투자하는 미식 사색가.',
+        desc: '예약과 동선은 미리 정해 두지만 일정 사이사이에 여유를 둡니다. 유명 맛집과 뷰 좋은 카페, 현지 클래스처럼 마음에 남는 경험을 위해 기꺼이 지갑을 엽니다.',
+        traits: [
+          '하루에 1~2곳만 가도 만족스럽게 꽉 채워 시간을 잘 아낀다.',
+          '맛집·카페·전시 예약을 미리 해 둬서 기다리는 시간이 적다.',
+          '동행자가 편하게 쉴 수 있는 여유로운 코스를 짜 준다.'
+        ],
+        destination: '미식·카페 거리가 발달한 도시, 전시·공연·원데이 클래스가 있는 문화 도시, 조용한 바다나 호수 뷰의 감성 여행지.',
+        buddy: '느긋 가성비 휴양러 (즉흥·힐링·가성비) — 예약해 둔 맛집과 즉석에서 찾은 가성비 코스가 만나 알찬 하루가 돼요.',
+        avoid: '발품 즉흥러 (즉흥·액티브·가성비) — 즉흥적으로 다음 장소를 바꾸자며 맛집 예약을 취소하자고 하면 당황해요. 맛집 시간만은 지켜 주세요.'
+      },
+      jrs: {
+        emoji: '🛀',
+        name: '휴양 설계사',
+        roast: '쉬는 것도 계획! 예약부터 동선까지 알뜰하게 챙기는 효율 휴양러.',
+        desc: '여행의 목적은 제대로 쉬는 것! 조용한 숙소와 가성비 좋은 스파·휴양지를 미리 알아보고 예약해 둡니다. 무리한 일정 없이 적은 돈으로 최대한의 여유를 뽑아냅니다.',
+        traits: [
+          '숙소·휴양지 비교를 꼼꼼히 해서 가격 대비 최고의 휴식을 찾는다.',
+          '일정에 여유가 있어 한 곳에 오래 머물며 제대로 쉰다.',
+          '비와 변수에 대비한 느긋한 플랜이 있어 마음이 편하다.'
+        ],
+        destination: '온천·리조트·풀빌라처럼 숙소에서 쉬기 좋은 휴양지, 조용한 해변·산책 코스가 있는 한적한 소도시, 장박 할인이 있는 곳.',
+        buddy: '액티비티 불도저 (즉흥·액티브·경험) — 나는 예약 담당, 친구는 에너지 담당. 아침은 같이 놀고 오후엔 내가 쉬게 해 주는 짝.',
+        avoid: '액티비티 불도저 (즉흥·액티브·경험) — "아침 6시에 등산 가자"는 말에 휴양이 날아가요. 하루는 같이, 하루는 따로 쉬는 게 좋아요.'
+      },
+      pae: {
+        emoji: '🎒',
+        name: '액티비티 불도저',
+        roast: '일정은 가서 정하고, 몸은 이미 뛰어노는 아드레날린 여행자.',
+        desc: '계획표는 안 만들지만 공항에 내리자마자 발이 먼저 움직입니다. 현지에서 눈에 띄는 액티비티와 체험을 닥치는 대로 해 보고, 새로운 경험에는 얼마든 기꺼이 씁니다.',
+        traits: [
+          '즉흥적인 현장 감각이 뛰어나 예정에 없던 재밌는 곳을 잘 찾는다.',
+          '체력이 좋아 동행자가 지칠 때도 분위기를 끌고 간다.',
+          '새로운 체험에 겁이 없어 여행 에피소드가 늘 풍성하다.'
+        ],
+        destination: '서핑·다이빙·트레킹·ATV 같은 액티비티가 많은 해안·산악 지역, 밤낮없이 놀 거리가 있는 도시, 현지 투어가 많은 여행지.',
+        buddy: '휴양 설계사 (계획·힐링·가성비) — 편한 숙소와 예약은 친구가, 현장의 재미는 내가 책임지는 환상의 분업 짝.',
+        avoid: '휴양 설계사 (계획·힐링·가성비) — 내 "더 놀자!"에 예약해 둔 스파·휴양 시간이 날아가요. 하루 중 한 타임은 함께 쉬어 주세요.'
+      },
+      pas: {
+        emoji: '🎪',
+        name: '발품 즉흥러',
+        roast: '계획 없이 떠나도 발품과 현지 정보로 알차게 노는 즉흥 가성비러.',
+        desc: '미리 짜지 않아도 현지에 도착하면 콕콕 찍어 물어보고, 무료 명소와 가성비 맛집을 귀신같이 찾아냅니다. 즉흥적이지만 돈을 헛되게 쓰지는 않는 실속 액티브 여행자예요.',
+        traits: [
+          '현지인에게 묻고 발품 팔아 숨은 가성비 명소를 잘 찾는다.',
+          '계획이 없어도 체력과 눈치로 하루를 알차게 채운다.',
+          '즉석에서 비교하고 골라 같은 돈으로 더 많이 즐긴다.'
+        ],
+        destination: '무료 명소·야시장·로컬 시장이 많은 도시, 도보로 돌아다니기 좋은 번화가, 현지 정보가 풍부한 배낭여행 성지.',
+        buddy: '알뜰 일정 설계사 (계획·액티브·가성비) — 내가 발로 찾은 가성비 정보를 예약과 일정으로 살려 주는 최고의 짝.',
+        avoid: '미식 산책가 (계획·힐링·경험) — 나는 빨리빨리, 친구는 한 카페에서 한 시간. 서로 속도를 맞추는 규칙을 정해 두세요.'
+      },
+      pre: {
+        emoji: '🌅',
+        name: '감성 낭만러',
+        roast: '일정표 없이 마음 가는 대로, 노을과 카페로 채우는 감성 힐링러.',
+        desc: '계획을 세우면 왠지 숨이 막혀서 일단 떠납니다. 그날의 기분과 날씨에 따라 노을 명소와 카페를 찾아다니며, 느긋하게 쉬면서도 마음에 남는 경험에는 아낌없이 씁니다.',
+        traits: [
+          '그 순간의 분위기를 잘 잡아 사진과 추억이 남는 여행을 만든다.',
+          '여유로운 감각으로 동행자에게도 잔잔한 힐링을 선물한다.',
+          '낯선 곳에서도 마음이 편해 어디서든 금방 적응한다.'
+        ],
+        destination: '노을·바다·야경이 아름다운 감성 여행지, 개성 있는 카페와 소품샵이 모인 동네, 예약 없이도 편하게 머물 수 있는 조용한 도시.',
+        buddy: '동선 설계 대장 (계획·액티브·경험) — 친구가 잡아 주는 핵심 코스만 따라가도 든든하고, 남는 시간엔 내 마음대로 노을을 찾아요.',
+        avoid: '알뜰 일정 설계사 (계획·액티브·가성비) — "시간 아깝다"며 일정표를 들이미는 친구에게 노을 감성이 날아가요. 핵심 일정만 같이하고 나머지는 따로 움직여요.'
+      },
+      prs: {
+        emoji: '🛌',
+        name: '느긋 가성비 휴양러',
+        roast: '계획 없이 떠나지만 편안함과 가성비는 꼭 챙기는 느긋한 휴양러.',
+        desc: '일정을 짜는 것도, 여기저기 뛰어다니는 것도 부담스러워요. 마음에 드는 곳에서 늦잠 자고 근처 가성비 맛집을 찾아 천천히 다니며 돈도 체력도 아끼는 여행을 좋아합니다.',
+        traits: [
+          '무리하지 않고 컨디션을 잘 지켜 여행 후에도 피곤하지 않다.',
+          '가격 대비 만족도 높은 숙소·맛집을 느긋하게 찾아낸다.',
+          '분위기에 휩쓸리지 않아 예산을 지키는 데 강하다.'
+        ],
+        destination: '한적한 해변·소도시 근교, 가성비 숙소가 많은 뷰 좋은 동네, 무리 없이 돌아다닐 수 있는 조용한 휴양지.',
+        buddy: '미식 산책가 (계획·힐링·경험) — 맛집 예약은 친구가, 여유는 내가 더하는 조합. 편하게 쉬고 먹는 데는 최강이에요.',
+        avoid: '동선 설계 대장 (계획·액티브·경험) — "1분 단위 일정표"는 숨이 막혀요. 가고 싶은 곳만 추리고 나머지는 자유롭게 다녀요.'
+      }
+    };
+
+    /* ---------- 3축 게이지 설정 (코드 글자 순서: 일정 j/p · 속도 a/r · 소비 e/s) ---------- */
+    var AXES = [
+      { title: '일정 스타일', strong: 78, poles: { j: '계획형', p: '즉흥형' } },
+      { title: '여행 속도', strong: 74, poles: { a: '액티브형', r: '힐링형' } },
+      { title: '소비 스타일', strong: 76, poles: { e: '경험형', s: '가성비형' } }
+    ];
+
+    function hasType(code) {
+      return Object.prototype.hasOwnProperty.call(TYPES, code);
+    }
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenQuiz = document.getElementById('screen-quiz');
+    var screenResult = document.getElementById('screen-result');
+    var startBtn = document.getElementById('start-btn');
+    var prevBtn = document.getElementById('prev-btn');
+    var quizStep = document.getElementById('quiz-step');
+    var progressEl = document.getElementById('progress');
+    var progressBar = document.getElementById('progress-bar');
+    var quizBody = document.getElementById('quiz-body');
+    var questionEl = document.getElementById('question-text');
+    var optionsEl = document.getElementById('options');
+
+    var resultKicker = document.getElementById('result-kicker');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultName = document.getElementById('result-name');
+    var resultRoast = document.getElementById('result-roast');
+    var resultDesc = document.getElementById('result-desc');
+    var resultGauges = document.getElementById('result-gauges');
+    var resultTraits = document.getElementById('result-traits');
+    var resultDestination = document.getElementById('result-destination');
+    var resultBuddy = document.getElementById('result-buddy');
+    var resultAvoid = document.getElementById('result-avoid');
+
+    var copyBtn = document.getElementById('copy-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var toastEl = document.getElementById('toast');
+
+    var current = 0;
+    var answers = [];
+    var lastCode = null;
+    var toastTimer = null;
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenQuiz, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 질문 렌더링 ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      var step = current + 1;
+
+      quizStep.textContent = 'Q' + step + ' / ' + QUESTIONS.length;
+      progressBar.style.width = (step / QUESTIONS.length * 100) + '%';
+      progressEl.setAttribute('aria-valuenow', String(step));
+      progressEl.setAttribute('aria-valuetext', step + ' / ' + QUESTIONS.length + ' 문항');
+      prevBtn.disabled = current === 0;
+
+      questionEl.textContent = q.q;
+      optionsEl.textContent = '';
+
+      q.options.forEach(function (opt, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option' + (answers[current] === i ? ' is-selected' : '');
+        btn.setAttribute('data-index', String(i));
+
+        var badge = document.createElement('span');
+        badge.className = 'option-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = i === 0 ? 'A' : 'B';
+
+        var label = document.createElement('span');
+        label.className = 'option-text';
+        label.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          chooseAnswer(i);
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      quizBody.classList.remove('is-entering');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('is-entering');
+
+      try { questionEl.focus({ preventScroll: true }); } catch (e) { questionEl.focus(); }
+    }
+
+    function chooseAnswer(i) {
+      answers[current] = i;
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        showResult(computeCode(answers), false);
+      }
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (current > 0) {
+        current -= 1;
+        renderQuestion();
+      }
+    });
+
+    /* ---------- 점수 계산 ---------- */
+    function computeCode(list) {
+      var counts = { j: 0, p: 0, a: 0, r: 0, e: 0, s: 0 };
+      var lastC = null;
+
+      for (var idx = 0; idx < QUESTIONS.length; idx++) {
+        var q = QUESTIONS[idx];
+        var choice = list[idx];
+        var opt = q.options[choice];
+        if (!opt) continue;
+        counts[opt.pole] += 1;
+        if (q.axis === 'C') lastC = opt.pole;
+      }
+
+      var a1 = counts.j > counts.p ? 'j' : 'p';
+      var b1 = counts.a > counts.r ? 'a' : 'r';
+      var c1;
+      if (counts.e > counts.s) {
+        c1 = 'e';
+      } else if (counts.s > counts.e) {
+        c1 = 's';
+      } else {
+        /* C축은 2문항이라 동점이면 마지막 C축 선택으로 결정 */
+        c1 = lastC || 'e';
+      }
+      return a1 + b1 + c1;
+    }
+
+    function axesFromCode(code) {
+      var out = [];
+      for (var i = 0; i < AXES.length; i++) {
+        out.push(AXES[i].poles[code.charAt(i)]);
+      }
+      return out;
+    }
+
+    /* ---------- 3축 막대 게이지 ---------- */
+    function renderGauges(code) {
+      resultGauges.textContent = '';
+      for (var i = 0; i < AXES.length; i++) {
+        var ax = AXES[i];
+        var onPole = code.charAt(i);
+        var offPole = null;
+        for (var k in ax.poles) {
+          if (Object.prototype.hasOwnProperty.call(ax.poles, k) && k !== onPole) offPole = k;
+        }
+        var onLabel = ax.poles[onPole];
+        var offLabel = ax.poles[offPole];
+        var pct = ax.strong;
+        var offPct = 100 - pct;
+
+        var li = document.createElement('li');
+        li.className = 'axis-gauge';
+
+        var top = document.createElement('div');
+        top.className = 'axis-gauge-top';
+        var nameEl = document.createElement('span');
+        nameEl.className = 'axis-gauge-name';
+        nameEl.textContent = ax.title;
+        var pickEl = document.createElement('span');
+        pickEl.className = 'axis-gauge-pick';
+        pickEl.textContent = onLabel + ' ' + pct + '%';
+        top.appendChild(nameEl);
+        top.appendChild(pickEl);
+
+        var bar = document.createElement('div');
+        bar.className = 'axis-gauge-bar';
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', ax.title + ': ' + onLabel + ' ' + pct + '%, ' + offLabel + ' ' + offPct + '%');
+        var fill = document.createElement('span');
+        fill.className = 'axis-gauge-fill';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+
+        var ends = document.createElement('div');
+        ends.className = 'axis-gauge-ends';
+        var onEnd = document.createElement('span');
+        onEnd.className = 'is-on';
+        onEnd.textContent = onLabel;
+        var offEnd = document.createElement('span');
+        offEnd.textContent = offLabel + ' ' + offPct + '%';
+        ends.appendChild(onEnd);
+        ends.appendChild(offEnd);
+
+        li.appendChild(top);
+        li.appendChild(bar);
+        li.appendChild(ends);
+        resultGauges.appendChild(li);
+      }
+    }
+
+    /* ---------- 결과 표시 ---------- */
+    function showResult(code, fromShare) {
+      if (!hasType(code)) return;
+      var type = TYPES[code];
+
+      lastCode = code;
+      resultKicker.textContent = fromShare ? '공유된 여행 캐릭터' : '나의 여행 캐릭터는';
+      resultEmoji.textContent = type.emoji;
+      resultName.textContent = type.name;
+      resultRoast.textContent = type.roast;
+      resultDesc.textContent = type.desc;
+
+      renderGauges(code);
+
+      resultTraits.textContent = '';
+      type.traits.forEach(function (trait) {
+        var li = document.createElement('li');
+        li.textContent = trait;
+        resultTraits.appendChild(li);
+      });
+
+      resultDestination.textContent = type.destination;
+      resultBuddy.textContent = type.buddy;
+      resultAvoid.textContent = type.avoid;
+
+      retryBtn.textContent = fromShare ? '나도 테스트 해보기' : '다시 해보기';
+
+      showScreen(screenResult);
+      try { resultName.focus({ preventScroll: true }); } catch (e) { resultName.focus(); }
+    }
+
+    /* ---------- 시작 / 다시 해보기 ---------- */
+    function startQuiz() {
+      current = 0;
+      answers = [];
+      showScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    startBtn.addEventListener('click', function () {
+      startQuiz();
+    });
+
+    retryBtn.addEventListener('click', function () {
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) { /* file:// 등에서는 무시 */ }
+      }
+      startQuiz();
+    });
+
+    /* ---------- 복사 / 공유 ---------- */
+    function buildShareText(code) {
+      var type = TYPES[code];
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var link = base + '?type=' + code;
+      return [
+        '🧳 내 여행 성향 테스트 결과',
+        '나의 여행 캐릭터: ' + type.emoji + ' ' + type.name,
+        '“' + type.roast + '”',
+        axesFromCode(code).join(' · '),
+        '💞 찰떡 동행자: ' + type.buddy,
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + link
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastCode) return;
+      copyText(buildShareText(lastCode), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 공유 링크(?type=code)로 바로 결과 보기 ---------- */
+    (function initFromUrl() {
+      var code = null;
+      try {
+        code = new URLSearchParams(window.location.search).get('type');
+      } catch (e) {
+        code = null;
+      }
+      if (typeof code === 'string') code = code.trim().toLowerCase();
+      if (code && hasType(code)) {
+        showResult(code, true);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

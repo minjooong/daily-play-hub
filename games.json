@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "items": [
+    {
+      "id": "travel-style",
+      "title": "내 여행 성향 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 여행 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "🧳",
+      "path": "tests/travel-style/index.html",
+      "minutes": 1,
+      "date": "2026-12-24",
+      "isNew": true,
+      "tags": ["여행", "성향", "MBTI", "심리"]
+    },
     {
       "id": "color-sense",
       "title": "색깔 감각 테스트",
@@ -24,7 +37,7 @@
       "path": "tests/spending-mbti/index.html",
       "minutes": 1,
       "date": "2026-12-22",
-      "isNew": true,
+      "isNew": false,
       "tags": ["소비", "성향", "MBTI", "심리"]
     },
     {
@@ -37,7 +50,7 @@
       "path": "games/reaction-speed/index.html",
       "minutes": 1,
       "date": "2026-12-22",
-      "isNew": true,
+      "isNew": false,
       "tags": ["반응속도", "순발력", "기록", "티어"]
     }
   ]
