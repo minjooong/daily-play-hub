@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>숫자 기억력 테스트 (침팬지 테스트) — 하루놀이터</title>
+  <meta name="description" content="1을 누르는 순간 숫자가 사라진다! 4×5 격자에서 사라진 숫자를 순서대로 기억해 누르는 침팬지 테스트. 숫자 4개부터 최대 20개까지, 하트 3개로 도전하는 숫자 기억력 테스트!">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="숫자 기억력 테스트 — 침팬지 테스트">
+  <meta property="og:description" content="1을 누르면 숫자가 사라진다! 사라진 숫자를 순서대로 기억해 누르는 침팬지 테스트.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-number-memory.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/games/number-memory/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/games/number-memory/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-game">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip brand-chip--game">🧠 미니게임</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="game-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="game-title">
+          <div class="tool-hero">
+            <span class="tool-emoji" aria-hidden="true">🧠</span>
+            <h1 id="game-title">숫자 기억력 테스트</h1>
+            <p class="tool-sub">1을 누르는 순간 숫자가 사라져요! <b>사라진 숫자를 순서대로</b> 기억해 누르는 침팬지 테스트. 숫자 4개부터 최대 20개까지!</p>
+            <ol class="how-list">
+              <li><span>4×5 격자에 숫자 <b>4개</b>가 보여요. 먼저 <b>1</b>을 누르면 나머지 숫자가 모두 사라져요.</span></li>
+              <li><span>사라진 숫자를 기억해서 <b>2 → 3 → 4 …</b> 오름차순으로 탭!</span></li>
+              <li><span>모두 맞히면 숫자가 <b>1개 늘어나요</b>. 최대 <b>20개</b>까지!</span></li>
+              <li><span>틀리면 <b>하트 -1</b> (❤️❤️❤️). 같은 개수로 새 배치에 다시 도전하고, 하트를 모두 잃으면 끝나요.</span></li>
+            </ol>
+            <p class="best-line" id="best-line" hidden>🏆 내 최고 기록 <b id="best-start">-</b>개</p>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">시작하기</button>
+          </div>
+        </section>
+
+        <!-- 플레이 화면 -->
+        <section class="screen" id="screen-play" aria-label="숫자 기억력 테스트 게임" hidden>
+          <div class="nm-play">
+            <div class="nm-hud">
+              <p class="nm-stat">
+                <span class="nm-stat-label">도전 레벨</span>
+                <span class="nm-value"><b class="nm-level" id="level-num">4</b>개</span>
+              </p>
+              <p class="nm-stat">
+                <span class="nm-stat-label">다음 숫자</span>
+                <span class="nm-value"><b class="nm-level" id="next-num">1</b></span>
+              </p>
+              <p class="nm-stat">
+                <span class="nm-stat-label">남은 하트</span>
+                <span class="nm-hearts" id="hearts" aria-label="남은 하트 3개">❤️❤️❤️</span>
+              </p>
+            </div>
+            <div class="nm-grid" id="grid" role="group" aria-label="숫자 기억력 격자 4×5, 20칸"></div>
+            <p class="nm-feedback" id="feedback" aria-live="assertive"></p>
+            <button class="btn btn-ghost btn-small" id="quit-btn" type="button">그만하기</button>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-tier" hidden>
+          <div class="result-card">
+            <p class="result-kicker">도달한 숫자 개수</p>
+            <p class="result-metric"><span id="result-level">4</span><small>개</small></p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-tier" tabindex="-1"></h2>
+            <p class="result-roast" id="result-desc"></p>
+            <p class="result-inline-note" id="result-note" hidden></p>
+            <span class="new-best" id="new-best" hidden>🏆 새 최고 기록!</span>
+
+            <div class="result-section">
+              <h3 class="result-h">플레이 기록</h3>
+              <ul class="round-list" id="stat-list" aria-label="플레이 기록">
+                <li><span class="round-label">맞힌 타일</span><span class="round-ms" id="stat-correct">0개</span></li>
+                <li><span class="round-label">정확도</span><span class="round-ms" id="stat-accuracy">0%</span></li>
+                <li><span class="round-label">실수</span><span class="round-ms" id="stat-wrong">0개</span></li>
+              </ul>
+            </div>
+
+            <p class="best-line" id="best-result-line">🏆 내 최고 기록 <b id="best-result">-</b>개</p>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="retry-btn" type="button">다시 하기</button>
+              <button class="btn btn-soft" id="copy-btn" type="button">결과 복사하기</button>
+              <a class="btn btn-ghost" href="../../index.html">홈으로 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-game-title">
+        <h2 id="about-game-title">숫자 기억력 테스트(침팬지 테스트)는?</h2>
+        <p>4×5, 모두 20칸짜리 격자에 숫자가 잠깐 나타났다가 사라지는 순간 기억력 미니게임이에요. 원래 침팬지가 사람보다 숫자 기억력이 뛰어나다는 실험에서 이름을 딴 <b>침팬지 테스트</b> 방식 그대로, 숫자 <b>1</b>을 누르는 순간 나머지 숫자가 모두 가려지고, 사라진 숫자의 위치를 기억해 <b>2 → 3 → 4 …</b> 오름차순으로 눌러야 해요. 숫자 4개에서 시작해 모두 맞히면 1개씩 늘어나고, 최대 <b>20개</b>까지 도전할 수 있어요. 하트는 3개, 틀릴 때마다 1개씩 줄어들고 최고 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+        <h3>게임 방법</h3>
+        <ol>
+          <li>시작하면 4×5 격자에 숫자 <b>4개(1~4)</b>가 무작위 칸에 보여요.</li>
+          <li>먼저 <b>1</b>을 누르면 나머지 숫자가 모두 사라져 가려진 타일로 바뀌어요.</li>
+          <li>사라진 숫자의 위치를 기억해서 <b>2 → 3 → 4 …</b> 순서대로 탭하면 숫자 개수가 1개 늘어나요.</li>
+          <li>잘못된 칸이나 순서가 틀린 타일을 누르면 <b>하트 1개 차감</b>(❤️❤️❤️). 같은 숫자 개수로 새 배치에 다시 도전해요.</li>
+          <li>하트 3개를 모두 잃으면 끝! 20개를 모두 클리어하면 완벽한 기록으로 결과 화면이 나와요.</li>
+          <li>도달한 숫자 개수에 따라 기억력 티어가 정해지고, 최고 기록은 이 브라우저에만 저장돼요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+        </ol>
+
+        <h3>숫자 기억력 티어 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">티어</th>
+                <th scope="col">도달한 숫자 개수</th>
+                <th scope="col">한 줄 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🐣 워밍업</td>
+                <td>4개 이하</td>
+                <td>이제 시작! 5개에 도전해 보세요</td>
+              </tr>
+              <tr>
+                <td>🙂 평균 기억력</td>
+                <td>5~6개</td>
+                <td>평균적인 단기 기억력이에요</td>
+              </tr>
+              <tr>
+                <td>🎯 집중력 강자</td>
+                <td>7~8개</td>
+                <td>한 번 본 배치를 잘 기억해요</td>
+              </tr>
+              <tr>
+                <td>🐵 침팬지 동급</td>
+                <td>9~10개</td>
+                <td>숫자 기억력만큼은 침팬지와 견줄 실력</td>
+              </tr>
+              <tr>
+                <td>🧠 포토그래픽 메모리</td>
+                <td>11~20개</td>
+                <td>인간계 상위권 사진기억력!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>도달한 숫자 개수는 끝까지 기억해낸 가장 많은 숫자 개수예요. 4개에서 시작하고, 5개를 모두 클리어하면 5개로 기록돼요. 예를 들어 7개를 성공하고 8개에서 하트를 모두 잃으면 7개 · 집중력 강자예요.</p>
+
+        <h3>침팬지 테스트가 재밌는 이유</h3>
+        <ul>
+          <li>숫자가 사라진 뒤 빈 격자만 남았을 때, 방금 본 위치를 얼마나 붙잡고 있는지 바로 느낄 수 있어요.</li>
+          <li>한 판에 1분도 걸리지 않아서 자투리 시간에 가볍게 즐기고, 결과를 복사해 카카오톡·메신저로 친구와 바로 비교할 수 있어요.</li>
+          <li>숫자가 늘어날수록 격자 전체를 한 번에 외우기보다, 위치를 묶어서 기억하는 요령이 필요해요.</li>
+        </ul>
+
+        <h3>기억력 팁</h3>
+        <ul>
+          <li><b>묶어서 기억하세요.</b> 위쪽 줄·가운데·아래쪽 줄처럼 행이나 구역 단위로 나눠 보면 기억하기 쉬워요.</li>
+          <li><b>모양으로 외우세요.</b> 숫자 대신 타일들이 만드는 삼각형·대각선·L자 모양을 떠올리면 금방 잊지 않아요.</li>
+          <li><b>사라지기 직전에</b> 전체 배치를 한 번에 캡처하듯 훑어보고, 1을 누른 뒤에는 바로 움직이지 말고 2~3초 머릿속으로 그려 보세요.</li>
+          <li>너무 오래 고민하기보다 첫 직감을 믿는 편이 오히려 정확할 때가 많아요.</li>
+        </ul>
+
+        <h3>주의사항</h3>
+        <ul>
+          <li>이 게임은 재미로 보는 기억력 놀이예요. 실제 기억력이나 인지 기능을 진단하지 않아요.</li>
+          <li>화면이 작은 기기에서는 손가락으로 가리지 않게 타일을 또박또박 눌러 주세요.</li>
+          <li>최고 기록은 이 브라우저에만 저장되고 다른 곳으로 전송되지 않아요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 기록이에요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var COLS = 4;
+    var ROWS = 5;
+    var TOTAL_CELLS = COLS * ROWS;
+    var START_COUNT = 4;
+    var MAX_COUNT = 20;
+    var MAX_HEARTS = 3;
+    var MISS_DELAY = 450;
+    var STORE_KEY = 'dailyPlayHub.numberMemory.best';
+
+    var TIERS = [
+      { max: 4, emoji: '🐣', name: '워밍업', desc: '이제 막 시작이에요! 4개를 넘겨 5개에 도전하면 금방 감이 와요.' },
+      { max: 6, emoji: '🙂', name: '평균 기억력', desc: '평균적인 단기 기억력이에요. 7개부터가 진짜 실력 발휘 구간!' },
+      { max: 8, emoji: '🎯', name: '집중력 강자', desc: '한 번 본 배치를 잘 기억해요. 9개도 충분히 노려볼 만해요.' },
+      { max: 10, emoji: '🐵', name: '침팬지 동급', desc: '숫자 기억력만큼은 침팬지와 견줄 실력이에요! 대단해요.' },
+      { max: Infinity, emoji: '🧠', name: '포토그래픽 메모리', desc: '인간계 상위권 사진기억력이에요! 이 정도면 주변에서 놀랄걸요.' }
+    ];
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenPlay = document.getElementById('screen-play');
+    var screenResult = document.getElementById('screen-result');
+
+    var startBtn = document.getElementById('start-btn');
+    var quitBtn = document.getElementById('quit-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var copyBtn = document.getElementById('copy-btn');
+    var toastEl = document.getElementById('toast');
+
+    var levelNumEl = document.getElementById('level-num');
+    var nextNumEl = document.getElementById('next-num');
+    var heartsEl = document.getElementById('hearts');
+    var gridEl = document.getElementById('grid');
+    var feedbackEl = document.getElementById('feedback');
+
+    var bestLine = document.getElementById('best-line');
+    var bestStart = document.getElementById('best-start');
+
+    var resultLevel = document.getElementById('result-level');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultTier = document.getElementById('result-tier');
+    var resultDesc = document.getElementById('result-desc');
+    var resultNote = document.getElementById('result-note');
+    var newBest = document.getElementById('new-best');
+    var statCorrect = document.getElementById('stat-correct');
+    var statAccuracy = document.getElementById('stat-accuracy');
+    var statWrong = document.getElementById('stat-wrong');
+    var bestResultLine = document.getElementById('best-result-line');
+    var bestResult = document.getElementById('best-result');
+
+    /* ---------- 상태 ---------- */
+    var state = 'idle'; /* idle | memorize | recall | miss | done */
+    var level = START_COUNT; /* 현재 도전 중인 숫자 개수 */
+    var hearts = MAX_HEARTS;
+    var nextNumber = 1;
+    var correctCount = 0;
+    var wrongCount = 0;
+    var clearedLevels = 0;
+    var missTimer = null;
+    var toastTimer = null;
+    var suppressClickUntil = 0;
+    var tiles = [];
+    var numberByIndex = [];
+    var lastResult = null;
+
+    function now() {
+      return (window.performance && typeof window.performance.now === 'function')
+        ? window.performance.now()
+        : Date.now();
+    }
+
+    function clearTimers() {
+      if (missTimer) { window.clearTimeout(missTimer); missTimer = null; }
+    }
+
+    function hideToast() {
+      if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+      toastEl.classList.remove('is-show');
+    }
+
+    /* ---------- 최고 기록 저장 (localStorage) ---------- */
+    function loadBest() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return null;
+        var value = Math.round(Number(raw));
+        if (!isFinite(value) || value < START_COUNT) return null;
+        return value;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBest(value) {
+      try {
+        window.localStorage.setItem(STORE_KEY, String(value));
+      } catch (e) { /* 시크릿 모드 등 저장 불가 시 무시 */ }
+    }
+
+    function refreshStartBest() {
+      var best = loadBest();
+      if (best === null) {
+        bestLine.hidden = true;
+      } else {
+        bestStart.textContent = String(best);
+        bestLine.hidden = false;
+      }
+    }
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenPlay, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 배치 만들기 ---------- */
+    function shuffleIndices() {
+      var arr = [];
+      for (var i = 0; i < TOTAL_CELLS; i++) arr.push(i);
+      for (var j = arr.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = arr[j];
+        arr[j] = arr[k];
+        arr[k] = tmp;
+      }
+      return arr;
+    }
+
+    function makeRound(count) {
+      var order = shuffleIndices();
+      var map = [];
+      for (var i = 0; i < TOTAL_CELLS; i++) map.push(0);
+      for (var n = 1; n <= count; n++) map[order[n - 1]] = n;
+      return map;
+    }
+
+    function updateHud() {
+      levelNumEl.textContent = String(level);
+      nextNumEl.textContent = String(nextNumber);
+      var s = '';
+      for (var i = 0; i < MAX_HEARTS; i++) {
+        s += (i < hearts) ? '❤️' : '🤍';
+      }
+      heartsEl.textContent = s;
+      heartsEl.setAttribute('aria-label', '남은 하트 ' + hearts + '개');
+      heartsEl.classList.toggle('is-low', hearts <= 1);
+    }
+
+    function renderRound() {
+      gridEl.classList.remove('is-shake');
+      numberByIndex = makeRound(level);
+      tiles = [];
+      gridEl.textContent = '';
+      gridEl.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
+      gridEl.style.gridTemplateRows = 'repeat(' + ROWS + ', 1fr)';
+      gridEl.setAttribute('aria-label', '숫자 기억력 격자 4×5, 20칸 · 도전 ' + level + '개');
+
+      for (var i = 0; i < TOTAL_CELLS; i++) {
+        var num = numberByIndex[i];
+        var tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = num > 0 ? 'nm-tile is-shown' : 'nm-tile';
+        tile.textContent = num > 0 ? String(num) : '';
+        tile.setAttribute('aria-label', num > 0 ? '숫자 ' + num + ' 타일' : '빈 타일 ' + (i + 1));
+        bindTile(tile, i);
+        tiles.push(tile);
+        gridEl.appendChild(tile);
+      }
+    }
+
+    function bindTile(tile, index) {
+      tile.addEventListener('pointerdown', function (ev) {
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        if (ev.cancelable) ev.preventDefault();
+        suppressClickUntil = now() + 500;
+        handleTap(index);
+      });
+      tile.addEventListener('click', function () {
+        if (now() < suppressClickUntil) return;
+        handleTap(index);
+      });
+    }
+
+    function hideAllNumbers() {
+      for (var i = 0; i < tiles.length; i++) {
+        tiles[i].textContent = '';
+        tiles[i].classList.remove('is-shown');
+        tiles[i].setAttribute('aria-label', '빈 타일 ' + (i + 1));
+      }
+    }
+
+    function markDone(tile) {
+      if (!tile) return;
+      tile.textContent = '';
+      tile.classList.remove('is-shown');
+      tile.classList.add('is-done');
+      tile.classList.add('is-correct');
+      tile.setAttribute('aria-label', '맞힌 타일');
+    }
+
+    /* ---------- 게임 진행 ---------- */
+    function startGame() {
+      clearTimers();
+      hideToast();
+      level = START_COUNT;
+      hearts = MAX_HEARTS;
+      nextNumber = 1;
+      correctCount = 0;
+      wrongCount = 0;
+      clearedLevels = 0;
+      lastResult = null;
+      suppressClickUntil = 0;
+      state = 'memorize';
+
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'nm-feedback';
+      resultNote.hidden = true;
+      resultNote.textContent = '';
+
+      showScreen(screenPlay);
+      renderRound();
+      updateHud();
+    }
+
+    function handleTap(index) {
+      if (state !== 'memorize' && state !== 'recall') return;
+      var tile = tiles[index];
+      var num = numberByIndex[index];
+
+      if (num === nextNumber) {
+        correctCount += 1;
+
+        if (nextNumber === 1) {
+          /* 1을 누르는 순간 나머지 숫자가 모두 사라진다 */
+          hideAllNumbers();
+          markDone(tile);
+          nextNumber = 2;
+          state = 'recall';
+          feedbackEl.textContent = '1 완료! 이제 2부터 기억으로 눌러요';
+          feedbackEl.className = 'nm-feedback is-good';
+          updateHud();
+          return;
+        }
+
+        markDone(tile);
+
+        if (nextNumber === level) {
+          clearedLevels += 1;
+          if (level === MAX_COUNT) {
+            finishGame(true);
+            return;
+          }
+          var clearedCount = level;
+          level += 1;
+          nextNumber = 1;
+          state = 'memorize';
+          feedbackEl.textContent = clearedCount + '개 클리어! 다음은 ' + level + '개';
+          feedbackEl.className = 'nm-feedback is-good';
+          renderRound();
+          updateHud();
+          return;
+        }
+
+        nextNumber += 1;
+        feedbackEl.textContent = '정답! 다음은 ' + nextNumber;
+        feedbackEl.className = 'nm-feedback is-good';
+        updateHud();
+        return;
+      }
+
+      /* 오답: 하트 1개 차감 */
+      wrongCount += 1;
+      hearts -= 1;
+      if (tile) tile.classList.add('is-wrong');
+      gridEl.classList.add('is-shake');
+      feedbackEl.textContent = '앗, 다른 타일! 하트 -1';
+      feedbackEl.className = 'nm-feedback is-bad';
+      updateHud();
+
+      if (hearts <= 0) {
+        finishGame(false);
+        return;
+      }
+
+      state = 'miss';
+      if (missTimer) window.clearTimeout(missTimer);
+      missTimer = window.setTimeout(function () {
+        missTimer = null;
+        if (state !== 'miss') return;
+        state = 'memorize';
+        nextNumber = 1;
+        feedbackEl.textContent = '같은 숫자 개수로 다시 도전!';
+        feedbackEl.className = 'nm-feedback';
+        renderRound();
+        updateHud();
+      }, MISS_DELAY);
+    }
+
+    function getTier(count) {
+      for (var i = 0; i < TIERS.length; i++) {
+        if (count <= TIERS[i].max) return TIERS[i];
+      }
+      return TIERS[TIERS.length - 1];
+    }
+
+    function finishGame(won) {
+      clearTimers();
+      state = 'done';
+
+      var reached = Math.max(START_COUNT, START_COUNT - 1 + clearedLevels);
+      if (won) reached = MAX_COUNT;
+      var attempts = correctCount + wrongCount;
+      var accuracy = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 0;
+      var tier = getTier(reached);
+
+      var bestBefore = loadBest();
+      var isNewBest = bestBefore === null || reached > bestBefore;
+      var bestNow = isNewBest ? reached : bestBefore;
+      if (isNewBest) saveBest(reached);
+
+      resultLevel.textContent = String(reached);
+      resultEmoji.textContent = tier.emoji;
+      resultTier.textContent = tier.name;
+      resultDesc.textContent = tier.desc;
+
+      resultNote.hidden = !won;
+      resultNote.textContent = won ? '🎉 20개 모두 클리어! 완벽한 기억력이에요.' : '';
+
+      statCorrect.textContent = correctCount + '개';
+      statAccuracy.textContent = accuracy + '%';
+      statWrong.textContent = wrongCount + '개';
+
+      newBest.textContent = bestBefore === null ? '🏆 첫 기록 등록!' : '🏆 새 최고 기록!';
+      newBest.hidden = !isNewBest;
+
+      bestResult.textContent = String(bestNow);
+      bestResultLine.hidden = false;
+
+      lastResult = {
+        reached: reached,
+        correct: correctCount,
+        wrong: wrongCount,
+        accuracy: accuracy,
+        cleared: clearedLevels,
+        tier: tier,
+        best: bestNow,
+        isNewBest: isNewBest,
+        won: won
+      };
+
+      showScreen(screenResult);
+      try { resultTier.focus({ preventScroll: true }); } catch (e) { resultTier.focus(); }
+    }
+
+    window.addEventListener('pagehide', clearTimers);
+
+    /* ---------- 버튼 ---------- */
+    startBtn.addEventListener('click', startGame);
+    retryBtn.addEventListener('click', startGame);
+
+    quitBtn.addEventListener('click', function () {
+      clearTimers();
+      hideToast();
+      state = 'idle';
+      gridEl.classList.remove('is-shake');
+      refreshStartBest();
+      showScreen(screenStart);
+      try { startBtn.focus({ preventScroll: true }); } catch (e) { startBtn.focus(); }
+    });
+
+    /* ---------- 복사 / 토스트 ---------- */
+    function buildRecordText(res) {
+      var base = window.location.href.split('#')[0].split('?')[0];
+      return [
+        '🧠 숫자 기억력 테스트 결과',
+        '도달 레벨: ' + res.reached + '개 · ' + res.tier.name + ' ' + res.tier.emoji,
+        '맞힌 타일 ' + res.correct + '개 · 정확도 ' + res.accuracy + '% · 실수 ' + res.wrong + '개',
+        '내 최고 기록: ' + res.best + '개' + (res.isNewBest ? ' (NEW!)' : ''),
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + base
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      copyText(buildRecordText(lastResult), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 초기화 ---------- */
+    refreshStartBest();
+  })();
+  </script>
+</body>
+</html>

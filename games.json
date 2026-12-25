@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "items": [
+    {
+      "id": "number-memory",
+      "title": "숫자 기억력 테스트",
+      "subtitle": "1을 누르면 숫자가 사라진다! 침팬지 테스트로 내 기억력은?",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🧠",
+      "path": "games/number-memory/index.html",
+      "minutes": 1,
+      "date": "2026-12-25",
+      "isNew": true,
+      "tags": ["기억력", "침팬지테스트", "집중력", "두뇌"]
+    },
     {
       "id": "travel-style",
       "title": "내 여행 성향 테스트",
@@ -24,7 +37,7 @@
       "path": "games/color-sense/index.html",
       "minutes": 1,
       "date": "2026-12-23",
-      "isNew": true,
+      "isNew": false,
       "tags": ["색감", "눈썰미", "미니게임", "타임어택"]
     },
     {

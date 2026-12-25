@@ -1355,6 +1355,163 @@ img {
   justify-self: center;
 }
 
+/* ---------- 숫자 기억력 테스트 게임 ---------- */
+
+.nm-play {
+  display: grid;
+  gap: 10px;
+}
+
+.nm-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nm-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #F4E3CC;
+  border-radius: 14px;
+  background: #FFF6EA;
+}
+
+.nm-stat-label {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.nm-value {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nm-level {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nm-hearts {
+  display: inline-block;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.nm-hearts.is-low {
+  animation: cs-pulse 0.5s ease;
+}
+
+.nm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  margin: 2px auto;
+  padding: 6px;
+  border-radius: 20px;
+  background: #23262F;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nm-grid.is-shake {
+  animation: cs-shake 0.26s ease;
+}
+
+.nm-tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #3A3F4B;
+  color: #FFFFFF;
+  font-family: var(--font-num);
+  font-size: clamp(1.15rem, 6.2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nm-tile:active {
+  transform: scale(0.93);
+}
+
+.nm-tile.is-shown {
+  background: #FFF6EA;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px #F2D9A4;
+}
+
+.nm-tile.is-done {
+  background: #14532D;
+  color: #A7F3D0;
+}
+
+.nm-tile.is-correct {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 3px #22C55E;
+  animation: cs-pop 0.16s ease-out;
+}
+
+.nm-tile.is-wrong {
+  box-shadow: 0 0 0 3px #DC2626;
+}
+
+.nm-feedback {
+  min-height: 22px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.nm-feedback.is-good {
+  color: #15803D;
+}
+
+.nm-feedback.is-bad {
+  color: #B42318;
+}
+
+.nm-play > .btn {
+  justify-self: center;
+}
+
 /* ---------- 토스트 ---------- */
 
 .toast {
