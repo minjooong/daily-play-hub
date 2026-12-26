@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 카톡 스타일 테스트 (1분 컷) — 하루놀이터</title>
+  <meta name="description" content="8문항 1분 컷! 칼답↔숙성, 리액션↔담백, 주도↔관찰 3개 축으로 알아보는 나의 카톡 캐릭터. 8가지 카톡 스타일과 찰떡 카톡 친구까지 확인해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 카톡 스타일 테스트 (1분 컷)">
+  <meta property="og:description" content="8문항 1분 컷! 나의 카톡 캐릭터는 8가지 중 무엇일까요? 바로 해보고 결과를 공유해 보세요.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-kakao-style.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/tests/kakao-style/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/tests/kakao-style/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-quiz">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip">💬 테스트</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="quiz-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="quiz-title">
+          <div class="tool-hero">
+            <span class="tool-emoji tool-emoji--quiz" aria-hidden="true">💬</span>
+            <h1 id="quiz-title">내 카톡 스타일 테스트</h1>
+            <p class="tool-sub">8문항 · 1분 컷! 질문에 더 끌리는 쪽을 고르면 나의 카톡 캐릭터가 나와요.</p>
+            <ul class="start-points">
+              <li>정답은 없어요. '내 카톡이 이렇다' 싶은 쪽을 고르면 돼요.</li>
+              <li>답장 속도 · 표현 온도 · 단톡방 포지션, 3개 축으로 결과가 나와요.</li>
+              <li>결과 화면에서 복사해서 친구에게 바로 공유할 수 있어요.</li>
+            </ul>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">테스트 시작하기</button>
+          </div>
+        </section>
+
+        <!-- 질문 화면 -->
+        <section class="screen" id="screen-quiz" aria-label="질문" hidden>
+          <div class="quiz-top">
+            <button class="icon-btn" id="prev-btn" type="button" disabled>← 이전</button>
+            <span class="quiz-step" id="quiz-step">Q1 / 8</span>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="quiz-body" id="quiz-body">
+            <h2 class="question" id="question-text" tabindex="-1"></h2>
+            <div class="options" id="options"></div>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-name" hidden>
+          <div class="result-card">
+            <p class="result-kicker" id="result-kicker">나의 카톡 캐릭터는</p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-name" tabindex="-1"></h2>
+            <p class="result-roast" id="result-roast"></p>
+            <p class="result-desc" id="result-desc"></p>
+            <ul class="result-gauges" id="result-gauges" aria-label="세 가지 축 결과"></ul>
+
+            <div class="result-section">
+              <h3 class="result-h">나의 카톡 습관 3줄</h3>
+              <ul class="result-traits" id="result-traits"></ul>
+            </div>
+
+            <div class="result-boxes">
+              <div class="result-box">
+                <h3>💞 찰떡 카톡 친구</h3>
+                <p id="result-buddy"></p>
+              </div>
+              <div class="result-box result-box--warn">
+                <h3>🙅 환장 카톡 친구</h3>
+                <p id="result-avoid"></p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 복사해서 공유하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 해보기</button>
+              <a class="btn btn-ghost" href="../../index.html">다른 테스트·게임 보기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-test-title">
+        <h2 id="about-test-title">내 카톡 스타일 테스트는?</h2>
+        <p>우리는 하루에도 몇 번씩 카톡을 주고받지만, 답장하는 속도와 말투, 단톡방에서의 역할은 사람마다 제각각이에요. 이 테스트는 카톡 알림, 답장 문장, 단톡방 약속 잡기, 생일 축하 답장처럼 누구나 겪어 본 8가지 상황을 통해 <strong>칼답↔숙성</strong>, <strong>리액션↔담백</strong>, <strong>주도↔관찰</strong> 세 가지 축 중 어느 쪽에 가까운지 살펴보고, 그 조합으로 8가지 카톡 캐릭터 중 하나를 알려 줘요. 1분이면 끝나고, 결과는 재미로 보는 성향 안내예요.</p>
+
+        <h3>8가지 카톡 스타일 한눈에 보기</h3>
+        <ul class="type-preview">
+          <li><span class="tp-name">⚡ 칼답 수다 대장</span><span class="tp-desc">알림이 울리면 3초 컷 답장, 단톡방 분위기는 내가 끌고 간다</span></li>
+          <li><span class="tp-name">💬 다정한 답장 요정</span><span class="tp-desc">빠르고 다정하게 답장하지만 단톡방의 주인공은 양보하는 편</span></li>
+          <li><span class="tp-name">🗂️ 무전기 팀장</span><span class="tp-desc">답장은 무전기처럼 바로, 단톡방 약속은 내가 정리한다</span></li>
+          <li><span class="tp-name">✅ 조용한 확인왕</span><span class="tp-desc">답장은 누구보다 빠르지만 단톡방에선 확인만 하고 조용히 즐긴다</span></li>
+          <li><span class="tp-name">🍷 밤의 수다 설계자</span><span class="tp-desc">생각 곱빼기로 천천히 답하고, 보내면 ㅋㅋㅋ 가득한 장문과 함께 판을 짠다</span></li>
+          <li><span class="tp-name">🎭 숙성 리액션 장인</span><span class="tp-desc">조용히 지켜보다가 마음에 드는 주제에선 ㅋㅋㅋ가 폭발한다</span></li>
+          <li><span class="tp-name">📋 담백한 일정 총무</span><span class="tp-desc">답장은 천천히 한 줄, 그래도 단톡방 약속은 내가 끝까지 정리한다</span></li>
+          <li><span class="tp-name">🫧 느긋한 관전자</span><span class="tp-desc">답장은 느긋하고 짧게, 단톡방은 조용히 읽고 마음으로 웃는다</span></li>
+        </ul>
+
+        <h3>3개 축과 유형 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">축</th>
+                <th scope="col">한쪽 성향</th>
+                <th scope="col">반대쪽 성향</th>
+                <th scope="col">이런 걸 봐요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>답장 속도</td>
+                <td>칼답형(K)</td>
+                <td>숙성형(S)</td>
+                <td>알림이 오면 바로 답하는지, 생각을 곱씹어 나중에 답하는지</td>
+              </tr>
+              <tr>
+                <td>표현 온도</td>
+                <td>리액션형(R)</td>
+                <td>담백형(D)</td>
+                <td>ㅋㅋㅋ·이모티콘으로 감정을 풍성하게 표현하는지, 필요한 말만 담백하게 보내는지</td>
+              </tr>
+              <tr>
+                <td>단톡방 포지션</td>
+                <td>주도형(L)</td>
+                <td>관찰형(O)</td>
+                <td>단톡방에서 내가 판을 짜는지, 지켜보다 반응하는지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>8문항 중 답장 속도 3문항, 표현 온도 3문항, 단톡방 포지션 2문항으로 각 축의 우세한 성향을 골라요. 2×2×2 조합으로 카톡 캐릭터가 8가지 나오고, 결과 화면의 막대 게이지는 각 축에서 어느 쪽 성향에 더 가까운지 재미로 보여 주는 지표예요.</p>
+
+        <h3>이렇게 즐겨 보세요</h3>
+        <ul>
+          <li>결과 화면의 <strong>결과 복사해서 공유하기</strong> 버튼을 누르면 친구에게 보낼 문구와 링크가 함께 복사돼요.</li>
+          <li>복사한 링크를 열면 내 결과 캐릭터를 바로 보여 줘서 친구와 비교하기 좋아요. 주소 끝에 <strong>?type=캐릭터 코드</strong>를 붙여 바로 열 수도 있어요.</li>
+          <li>다시 하면 다른 쪽을 골라 봐도 좋아요. 정답이 아니라 그 순간의 나를 보여 주는 테스트예요.</li>
+        </ul>
+
+        <h3>알아 두세요</h3>
+        <ul>
+          <li>이 테스트는 재미로 보는 카톡 성향 안내예요. 실제 성격이나 심리 진단을 대신하지 않아요.</li>
+          <li>결과 링크에는 캐릭터 코드만 담겨요. 입력한 내용은 서버로 보내지 않고 이 기기에서만 계산돼요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+          <li>친구와 결과가 정반대로 나와도 괜찮아요. 서로의 카톡 스타일을 알면 연락이 더 편해져요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 테스트예요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 질문 데이터 (axis: A 답장 속도, B 표현 온도, C 단톡방 포지션) ---------- */
+    var QUESTIONS = [
+      {
+        axis: 'A',
+        q: '카톡 알림이 울렸다. 폰을 확인한 지금 내 손은?',
+        options: [
+          { text: '확인하자마자 답장한다. "ㅇㅇ"라도 일단 보내야 마음이 편하다.', pole: 'k' },
+          { text: '누가 보낸 건지 확인만 하고 넘긴다. 제대로 된 답장은 나중에 몰아서.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '답장을 보낼 때 내 문장은?',
+        options: [
+          { text: '"ㅋㅋㅋㅋ 진짜?? 대박!" ㅋ 받침과 이모티콘으로 감정을 꾹꾹 눌러 담는다.', pole: 'r' },
+          { text: '"그러네" "좋다" 필요한 말만 짧고 담백하게 보낸다.', pole: 'd' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '단톡방에서 약속 날짜를 정해야 한다. 나는?',
+        options: [
+          { text: '"그럼 27일 어때요? 시간은 6시!" 내가 먼저 날짜를 던지며 판을 짠다.', pole: 'l' },
+          { text: '다들 올리는 날짜를 보며 반응이 좋은 쪽에 "저요!"를 누른다.', pole: 'o' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '답장을 쓰기 시작했다. 내 속도는?',
+        options: [
+          { text: '한 번에 키보드 달려서 3초 컷. 오타가 나도 "아 다시" 한 번 더 보내면 끝.', pole: 'k' },
+          { text: '한 문장 쓰고 지우고, 20분 뒤에야 완성된 답장을 보낸다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '친구가 내 카톡을 보고 한마디 했다. "너 기분이 카톡에 다 보인다?"',
+        options: [
+          { text: 'ㅋㅋㅋ, ㅠㅠ, ㅎㅎ, 이모티콘을 아껴 쓰지 않는다. 기분이 그대로 묻어난다.', pole: 'r' },
+          { text: '"ㅇㅇ" "알겠어" — 나는 필요할 때만 이모티콘을 꺼낸다.', pole: 'd' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '단톡방에서 대화가 뚝 끊겨 어색해졌다. 나는?',
+        options: [
+          { text: '"자 그럼 다음 안건!" 내가 먼저 말을 던져 대화를 다시 굴려 본다.', pole: 'l' },
+          { text: '누가 다시 말 걸어 줄 때까지 조용히 지켜본다. 괜히 나서지 않는다.', pole: 'o' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '생일 축하 카톡을 잔뜩 받았다. 내 답장은?',
+        options: [
+          { text: '"고마워어어어 ㅠㅠ 진짜 최고다 오늘 기분 좋다!!" 길고 뜨겁게 화답한다.', pole: 'r' },
+          { text: '"고마워" — 고마운 마음은 가득하지만 답장은 짧고 차분하게.', pole: 'd' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '잠들기 전, 밀린 카톡을 보는 나는?',
+        options: [
+          { text: '밀린 카톡이 없다. 받은 건 그때그때 거의 다 답장했다.', pole: 'k' },
+          { text: '"나중에 해야지" 하고 미뤄 둔 답장을 밤에 몰아서 한다.', pole: 's' }
+        ]
+      }
+    ];
+
+    /* ---------- 결과 유형 8가지 (코드: k/s + r/d + l/o) ---------- */
+    var TYPES = {
+      krl: {
+        emoji: '⚡',
+        name: '칼답 수다 대장',
+        roast: '알림이 울리면 3초 컷 답장, 단톡방 분위기는 내가 끌고 간다.',
+        desc: '카톡이 오면 일단 화면부터 켜는 칼답형이에요. ㅋㅋㅋ와 이모티콘으로 감정을 꾹꾹 눌러 담고, 단톡방에선 "그럼 이날 어때?" 하고 판을 먼저 깔아요. 대화의 속도와 온기를 내가 다 챙기는 타입입니다.',
+        traits: [
+          '알림 확인은 즉시, 답장은 3초 컷. 오타가 나도 "아 다시"로 금방 수습한다.',
+          '"ㅋㅋㅋㅋㅋ"에 느낌표·이모티콘까지, 기분이 카톡에 그대로 묻어난다.',
+          '약속 잡을 때도 내가 날짜와 시간을 먼저 던져 방향을 정한다.'
+        ],
+        buddy: '다정한 답장 요정 (칼답·리액션·관찰형) — 내가 던진 공에 리액션으로 화답해 주는 최고의 티키타카 짝. 단톡방이 조용해지면 나와 이 친구 조합으로 금방 북적여요.',
+        avoid: '느긋한 관전자 (숙성·담백·관찰형) — "읽고 나중에 답할게"라는 한마디에 내 3초 답장이 헛돌 수 있어요. 급한 얘기와 그냥 수다를 나눠서 보내요.'
+      },
+      kro: {
+        emoji: '💬',
+        name: '다정한 답장 요정',
+        roast: '빠르고 다정하게 답장하지만, 단톡방의 주인공은 양보하는 편.',
+        desc: '누가 말을 걸면 바로바로 반갑게 답해 주는 칼답 리액션형이에요. ㅋㅋㅋ와 이모티콘으로 상대의 기분을 맞춰 주지만, 단톡방에선 누군가 대화를 시작해 주면 반응하는 쪽이 더 편해요.',
+        traits: [
+          '메시지를 받으면 1분 안에 답장. "ㅇㅇ" 대신 "웅웅!"이라고 보낸다.',
+          '"ㅋㅋㅋㅋ 대박 ㅠㅠ" 리액션으로 상대의 말을 꼭 받아 준다.',
+          '단톡방에선 누군가 말을 꺼내 주길 잠깐 기다리다가 맞장구를 칠 준비를 한다.'
+        ],
+        buddy: '무전기 팀장 (칼답·담백·주도형) — 친구가 "그래서 언제 모여?"로 판을 깔면 내가 "저요! ㅋㅋ"로 분위기를 띄우는 환상의 콤비예요.',
+        avoid: '담백한 일정 총무 (숙성·담백·주도형) — 내 느낌표 폭발에 "ㅇㅇ"로 답하는 친구. 서운해하지 말고 그 친구는 말보다 약속으로 챙기는 타입이라 알아 둬요.'
+      },
+      kdl: {
+        emoji: '🗂️',
+        name: '무전기 팀장',
+        roast: '답장은 무전기처럼 바로, 단톡방 약속은 내가 정리한다.',
+        desc: '알림이 오면 지체 없이 확인하고 필요한 말만 깔끔하게 답하는 칼답 담백형이에요. 감정 표현은 과하지 않지만 단톡방에서 약속을 잡을 땐 날짜와 장소를 먼저 정리하는 추진력이 있어요.',
+        traits: [
+          '답장은 빠르고 간결하게. "ㅇㅇ 확인", "6시 가능" 필요한 말만 정확히.',
+          'ㅋㅋㅋ보다는 꼭 필요한 때만 이모티콘 한 번, 평소엔 담백하게.',
+          '단톡방에서 "정리하면 이날 몇 명?" 하고 표를 정리하는 쪽은 대개 나.'
+        ],
+        buddy: '숙성 리액션 장인 (숙성·리액션·관찰형) — 내가 판을 짜면 그 친구가 "오키 ㅋㅋㅋ"로 분위기를 데워 주는 조합. 속도는 다르지만 결과는 최고예요.',
+        avoid: '느긋한 관전자 (숙성·담백·관찰형) — 내가 아무리 물어도 "곧 답할게"라 조금 답답할 수 있어요. 기한을 정해 두고 물어보면 편해요.'
+      },
+      kdo: {
+        emoji: '✅',
+        name: '조용한 확인왕',
+        roast: '답장은 누구보다 빠르지만, 단톡방에선 확인만 하고 조용히 즐긴다.',
+        desc: '연락이 오면 바로바로 답하는 성실한 칼답형이에요. 표현은 "ㅇㅇ" 정도로 담백하고, 단톡방에서는 읽고 확인해야 할 건 확인하지만 굳이 나서서 대화를 주도하진 않는 편이에요.',
+        traits: [
+          '답장은 빠르게, 내용은 짧게. 읽씹은 내 사전에 없다.',
+          '단톡방 공지는 "확인!" 한 줄로 끝내는 편.',
+          '웃길 땐 "ㅋㅋ" 정도, 이모티콘보다는 깔끔한 문장을 선호.'
+        ],
+        buddy: '밤의 수다 설계자 (숙성·리액션·주도형) — 친구가 길게 흥미진진한 이야기를 풀면 내가 "오 그거 좋다"로 받아 주는 편안한 짝.',
+        avoid: '다정한 답장 요정 (칼답·리액션·관찰형) — 내 "ㅇㅇ"을 보고 혹시 기분이 나빠진 건 아닐까 걱정할 수 있어요. 가끔은 "ㅋㅋ"를 붙여 주면 안심해요.'
+      },
+      srl: {
+        emoji: '🍷',
+        name: '밤의 수다 설계자',
+        roast: '답장은 생각 곱빼기로 천천히, 보내면 ㅋㅋㅋ 가득한 장문과 함께 판을 짠다.',
+        desc: '바로 답하지 않고 머릿속으로 답장을 곱씹다가, 한 번 보내면 ㅋㅋㅋ와 이모티콘을 가득 담아 길게 보내는 숙성 리액션형이에요. 단톡방에서도 "그럼 이날 어때?" 하고 의견을 내놓는 쪽이에요.',
+        traits: [
+          '답장을 쓰다 지우고, 20분 뒤에 완성해서 보낸다. 안읽씹이 아니라 숙성 중.',
+          '한 번 보내면 "ㅋㅋㅋㅋㅋ 진짜?? 대박"부터 시작해 세 줄도 넘게 쓴다.',
+          '단톡방에서 취향·계획 얘기가 나오면 내가 먼저 의견을 꺼내 방향을 정한다.'
+        ],
+        buddy: '조용한 확인왕 (칼답·담백·관찰형) — 내 장문 수다를 "오 그거 좋다"로 받아 주고 바로 확인해 주는 든든한 짝.',
+        avoid: '칼답 수다 대장 (칼답·리액션·주도형) — 내가 답장을 고민하는 사이 "왜 안 읽어?" 하고 다그치면 숙성이 망가져요. "생각 중이야" 한 줄만 먼저 보내요.'
+      },
+      sro: {
+        emoji: '🎭',
+        name: '숙성 리액션 장인',
+        roast: '조용히 지켜보다가, 마음에 드는 주제에선 ㅋㅋㅋ가 폭발하는 숨은 수다왕.',
+        desc: '평소엔 답장이 조금 느긋하지만, 기분 좋은 이야기가 나오면 ㅋㅋㅋ와 이모티콘으로 크게 화답하는 숙성 리액션형이에요. 단톡방에서는 대화를 주도하기보단 지켜보다가 맞장구치는 걸 좋아해요.',
+        traits: [
+          '답장은 머릿속으로 완성한 뒤 보내서 조금 느린 편.',
+          '웃긴 얘기엔 "ㅋㅋㅋㅋㄹㅇ" 크게 반응, 이모티콘도 아끼지 않는다.',
+          '단톡방에선 읽고 구경하다가 내 관심사가 나오면 갑자기 말이 많아진다.'
+        ],
+        buddy: '무전기 팀장 (칼답·담백·주도형) — 친구가 깔끔하게 말을 꺼내 주면 내가 ㅋㅋㅋ로 불을 붙이는 조합. 답장이 늦어도 "생각 중" 한 줄이면 통한다.',
+        avoid: '조용한 확인왕 (칼답·담백·관찰형) — 내 ㅋㅋㅋ 폭발에 "ㅇㅇ"만 돌아오면 살짝 식을 수 있어요. 친구는 반응보다 확인이 빠른 타입이라 알아 두면 편해요.'
+      },
+      sdl: {
+        emoji: '📋',
+        name: '담백한 일정 총무',
+        roast: '답장은 천천히 한 줄, 그래도 단톡방 약속은 내가 끝까지 정리한다.',
+        desc: '감정 표현보다는 실속 있는 한 줄 답장을 선호하는 숙성 담백형이에요. 답장은 빠르진 않지만, 단톡방에서 언제 어디서 만날지 정리하고 공지하는 역할은 대개 내가 맡아요.',
+        traits: [
+          '답장은 "ㅇㅇ", "그날 가능"처럼 짧고 정확하게, 보내기 전 한 번 더 생각한다.',
+          'ㅋㅋㅋ와 이모티콘은 아껴 쓰고, 중요한 건 문장으로 분명하게 말한다.',
+          '단톡방에선 "정리해서 다시 공지할게" 하고 투표·날짜를 매듭짓는다.'
+        ],
+        buddy: '다정한 답장 요정 (칼답·리액션·관찰형) — 내가 "이날 6시"라고 정리하면 친구가 "저요! ㅋㅋ"로 분위기를 살려 주는 최고의 짝.',
+        avoid: '칼답 수다 대장 (칼답·리액션·주도형) — 내가 정리하기 전에 계속 "그럼 뭐 해?"로 새 제안을 던지면 정신이 없어요. 결론부터 "정리하자"고 말해요.'
+      },
+      sdo: {
+        emoji: '🫧',
+        name: '느긋한 관전자',
+        roast: '답장은 느긋하고 짧게, 단톡방은 조용히 읽고 마음으로 웃는다.',
+        desc: '알림을 봐도 서두르지 않고, 생각을 정리해서 짧고 담백하게 답하는 숙성 담백형이에요. 단톡방에서도 읽고 즐기다가 꼭 필요한 말만 한 줄 남기는 조용한 관찰자예요.',
+        traits: [
+          '답장은 미뤄 뒀다가 한 번에 몰아서, "ㅇㅇ" 나 짧은 한 줄로.',
+          'ㅋㅋㅋ는 마음속으로, 채팅엔 "ㅋㅋ" 두 글자 정도만.',
+          '단톡방에선 읽고 확인만 하다가, 내가 정해야 할 때만 조용히 등장한다.'
+        ],
+        buddy: '다정한 답장 요정 (칼답·리액션·관찰형) — 내 짧은 답장에도 "웅웅!" 하고 반갑게 받아 줘서 편안한 짝.',
+        avoid: '칼답 수다 대장 (칼답·리액션·주도형) — "왜 아직 안 읽었어?" 하고 다그치면 부담스러워요. "천천히 답장해도 돼" 한마디면 마음이 편해져요.'
+      }
+    };
+
+    /* ---------- 3축 게이지 설정 (코드 글자 순서: 답장 k/s · 표현 r/d · 포지션 l/o) ---------- */
+    var AXES = [
+      { title: '답장 속도', strong: 76, poles: { k: '칼답형', s: '숙성형' } },
+      { title: '표현 온도', strong: 78, poles: { r: '리액션형', d: '담백형' } },
+      { title: '단톡방 포지션', strong: 72, poles: { l: '주도형', o: '관찰형' } }
+    ];
+
+    function hasType(code) {
+      return Object.prototype.hasOwnProperty.call(TYPES, code);
+    }
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenQuiz = document.getElementById('screen-quiz');
+    var screenResult = document.getElementById('screen-result');
+    var startBtn = document.getElementById('start-btn');
+    var prevBtn = document.getElementById('prev-btn');
+    var quizStep = document.getElementById('quiz-step');
+    var progressEl = document.getElementById('progress');
+    var progressBar = document.getElementById('progress-bar');
+    var quizBody = document.getElementById('quiz-body');
+    var questionEl = document.getElementById('question-text');
+    var optionsEl = document.getElementById('options');
+
+    var resultKicker = document.getElementById('result-kicker');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultName = document.getElementById('result-name');
+    var resultRoast = document.getElementById('result-roast');
+    var resultDesc = document.getElementById('result-desc');
+    var resultGauges = document.getElementById('result-gauges');
+    var resultTraits = document.getElementById('result-traits');
+    var resultBuddy = document.getElementById('result-buddy');
+    var resultAvoid = document.getElementById('result-avoid');
+
+    var copyBtn = document.getElementById('copy-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var toastEl = document.getElementById('toast');
+
+    var current = 0;
+    var answers = [];
+    var lastCode = null;
+    var toastTimer = null;
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenQuiz, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 질문 렌더링 ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      var step = current + 1;
+
+      quizStep.textContent = 'Q' + step + ' / ' + QUESTIONS.length;
+      progressBar.style.width = (step / QUESTIONS.length * 100) + '%';
+      progressEl.setAttribute('aria-valuenow', String(step));
+      progressEl.setAttribute('aria-valuetext', step + ' / ' + QUESTIONS.length + ' 문항');
+      prevBtn.disabled = current === 0;
+
+      questionEl.textContent = q.q;
+      optionsEl.textContent = '';
+
+      q.options.forEach(function (opt, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option' + (answers[current] === i ? ' is-selected' : '');
+        btn.setAttribute('data-index', String(i));
+
+        var badge = document.createElement('span');
+        badge.className = 'option-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = i === 0 ? 'A' : 'B';
+
+        var label = document.createElement('span');
+        label.className = 'option-text';
+        label.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          chooseAnswer(i);
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      quizBody.classList.remove('is-entering');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('is-entering');
+
+      try { questionEl.focus({ preventScroll: true }); } catch (e) { questionEl.focus(); }
+    }
+
+    function chooseAnswer(i) {
+      answers[current] = i;
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        showResult(computeCode(answers), false);
+      }
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (current > 0) {
+        current -= 1;
+        renderQuestion();
+      }
+    });
+
+    /* ---------- 점수 계산 ---------- */
+    function computeCode(list) {
+      var counts = { k: 0, s: 0, r: 0, d: 0, l: 0, o: 0 };
+      var lastC = null;
+
+      for (var idx = 0; idx < QUESTIONS.length; idx++) {
+        var q = QUESTIONS[idx];
+        var choice = list[idx];
+        var opt = q.options[choice];
+        if (!opt) continue;
+        counts[opt.pole] += 1;
+        if (q.axis === 'C') lastC = opt.pole;
+      }
+
+      var a1 = counts.k > counts.s ? 'k' : 's';
+      var b1 = counts.r > counts.d ? 'r' : 'd';
+      var c1;
+      if (counts.l > counts.o) {
+        c1 = 'l';
+      } else if (counts.o > counts.l) {
+        c1 = 'o';
+      } else {
+        /* C축은 2문항이라 동점이면 마지막 C축 선택으로 결정 */
+        c1 = lastC || 'l';
+      }
+      return a1 + b1 + c1;
+    }
+
+    function axesFromCode(code) {
+      var out = [];
+      for (var i = 0; i < AXES.length; i++) {
+        out.push(AXES[i].poles[code.charAt(i)]);
+      }
+      return out;
+    }
+
+    /* ---------- 3축 막대 게이지 ---------- */
+    function renderGauges(code) {
+      resultGauges.textContent = '';
+      for (var i = 0; i < AXES.length; i++) {
+        var ax = AXES[i];
+        var onPole = code.charAt(i);
+        var offPole = null;
+        for (var k in ax.poles) {
+          if (Object.prototype.hasOwnProperty.call(ax.poles, k) && k !== onPole) offPole = k;
+        }
+        var onLabel = ax.poles[onPole];
+        var offLabel = ax.poles[offPole];
+        var pct = ax.strong;
+        var offPct = 100 - pct;
+
+        var li = document.createElement('li');
+        li.className = 'axis-gauge';
+
+        var top = document.createElement('div');
+        top.className = 'axis-gauge-top';
+        var nameEl = document.createElement('span');
+        nameEl.className = 'axis-gauge-name';
+        nameEl.textContent = ax.title;
+        var pickEl = document.createElement('span');
+        pickEl.className = 'axis-gauge-pick';
+        pickEl.textContent = onLabel + ' ' + pct + '%';
+        top.appendChild(nameEl);
+        top.appendChild(pickEl);
+
+        var bar = document.createElement('div');
+        bar.className = 'axis-gauge-bar';
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', ax.title + ': ' + onLabel + ' ' + pct + '%, ' + offLabel + ' ' + offPct + '%');
+        var fill = document.createElement('span');
+        fill.className = 'axis-gauge-fill';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+
+        var ends = document.createElement('div');
+        ends.className = 'axis-gauge-ends';
+        var onEnd = document.createElement('span');
+        onEnd.className = 'is-on';
+        onEnd.textContent = onLabel;
+        var offEnd = document.createElement('span');
+        offEnd.textContent = offLabel + ' ' + offPct + '%';
+        ends.appendChild(onEnd);
+        ends.appendChild(offEnd);
+
+        li.appendChild(top);
+        li.appendChild(bar);
+        li.appendChild(ends);
+        resultGauges.appendChild(li);
+      }
+    }
+
+    /* ---------- 결과 표시 ---------- */
+    function showResult(code, fromShare) {
+      if (!hasType(code)) return;
+      var type = TYPES[code];
+
+      lastCode = code;
+      resultKicker.textContent = fromShare ? '공유된 카톡 캐릭터' : '나의 카톡 캐릭터는';
+      resultEmoji.textContent = type.emoji;
+      resultName.textContent = type.name;
+      resultRoast.textContent = type.roast;
+      resultDesc.textContent = type.desc;
+
+      renderGauges(code);
+
+      resultTraits.textContent = '';
+      type.traits.forEach(function (trait) {
+        var li = document.createElement('li');
+        li.textContent = trait;
+        resultTraits.appendChild(li);
+      });
+
+      resultBuddy.textContent = type.buddy;
+      resultAvoid.textContent = type.avoid;
+
+      retryBtn.textContent = fromShare ? '나도 테스트 해보기' : '다시 해보기';
+
+      showScreen(screenResult);
+      try { resultName.focus({ preventScroll: true }); } catch (e) { resultName.focus(); }
+    }
+
+    /* ---------- 시작 / 다시 해보기 ---------- */
+    function startQuiz() {
+      current = 0;
+      answers = [];
+      showScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    startBtn.addEventListener('click', function () {
+      startQuiz();
+    });
+
+    retryBtn.addEventListener('click', function () {
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) { /* file:// 등에서는 무시 */ }
+      }
+      startQuiz();
+    });
+
+    /* ---------- 복사 / 공유 ---------- */
+    function buildShareText(code) {
+      var type = TYPES[code];
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var link = base + '?type=' + code;
+      return [
+        '💬 내 카톡 스타일 테스트 결과',
+        '나의 카톡 캐릭터: ' + type.emoji + ' ' + type.name,
+        '“' + type.roast + '”',
+        axesFromCode(code).join(' · '),
+        '💞 찰떡 카톡 친구: ' + type.buddy,
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + link
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastCode) return;
+      copyText(buildShareText(lastCode), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 공유 링크(?type=code)로 바로 결과 보기 ---------- */
+    (function initFromUrl() {
+      var code = null;
+      try {
+        code = new URLSearchParams(window.location.search).get('type');
+      } catch (e) {
+        code = null;
+      }
+      if (typeof code === 'string') code = code.trim().toLowerCase();
+      if (code && hasType(code)) {
+        showResult(code, true);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

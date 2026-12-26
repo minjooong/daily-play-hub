@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "items": [
+    {
+      "id": "kakao-style",
+      "title": "내 카톡 스타일 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 카톡 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "💬",
+      "path": "tests/kakao-style/index.html",
+      "minutes": 1,
+      "date": "2026-12-26",
+      "isNew": true,
+      "tags": ["카톡", "연락스타일", "성향", "MBTI"]
+    },
     {
       "id": "number-memory",
       "title": "숫자 기억력 테스트",
@@ -24,7 +37,7 @@
       "path": "tests/travel-style/index.html",
       "minutes": 1,
       "date": "2026-12-24",
-      "isNew": true,
+      "isNew": false,
       "tags": ["여행", "성향", "MBTI", "심리"]
     },
     {
