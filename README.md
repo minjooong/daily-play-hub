@@ -145,6 +145,7 @@ grep -rl "https://daily-play-hub.pages.dev" . --include="*.txt" --include="*.xml
 
 | 구분 | 제목 | 경로 |
 | --- | --- | --- |
+| 미니게임 | 10초 타이밍 정확도 테스트 | `games/ten-second-stop/index.html` |
 | 테스트 | 내 카톡 스타일 테스트 (1분 컷) | `tests/kakao-style/index.html` |
 | 미니게임 | 숫자 기억력 테스트 | `games/number-memory/index.html` |
 | 테스트 | 내 여행 성향 테스트 (1분 컷) | `tests/travel-style/index.html` |
@@ -152,6 +153,7 @@ grep -rl "https://daily-play-hub.pages.dev" . --include="*.txt" --include="*.xml
 | 테스트 | 내 소비 성향 테스트 (1분 컷) | `tests/spending-mbti/index.html` |
 | 미니게임 | 순간 반응속도 테스트 | `games/reaction-speed/index.html` |
 
+- 10초 타이밍 정확도 테스트: 숫자가 1.5초 뒤 `??.??`로 가려지는 타이밍 게임. 속으로 10초를 세어 10.00초에 멈추기, 3라운드 평균 오차·5단계 티어(인간 원자시계~시간 여행자)·최고 기록 로컬스토리지 저장.
 - 카톡 스타일 테스트: 8문항, 3개 축(칼답↔숙성 · 리액션↔담백 · 주도↔관찰) 조합으로 8가지 카톡 캐릭터·3축 게이지·찰떡/환장 카톡 친구 도출. 결과 복사·공유 링크(`?type=코드`) 지원.
 - 숫자 기억력 테스트: 4×5 격자(20칸), 숫자 4개부터 시작해 1을 누르면 숫자가 사라지는 침팬지 테스트 방식. 최대 20개·하트 3개·5단계 기억력 티어·최고 기록 로컬스토리지 저장.
 - 여행 성향 테스트: 8문항, 3개 축(계획↔즉흥 · 액티브↔힐링 · 경험↔가성비) 조합으로 8가지 여행 캐릭터·3축 게이지·찰떡/환장 동행자 도출. 결과 복사·공유 링크(`?type=코드`) 지원.

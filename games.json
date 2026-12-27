@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "items": [
+    {
+      "id": "ten-second-stop",
+      "title": "10초 타이밍 정확도 테스트",
+      "subtitle": "눈 감고 세어서 딱 10.00초에 멈추기! 내 내부 시계는 몇 등?",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "⏱️",
+      "path": "games/ten-second-stop/index.html",
+      "minutes": 1,
+      "date": "2026-12-27",
+      "isNew": true,
+      "tags": ["타이밍", "10초", "시간감각", "집중력"]
+    },
     {
       "id": "kakao-style",
       "title": "내 카톡 스타일 테스트",
@@ -24,7 +37,7 @@
       "path": "games/number-memory/index.html",
       "minutes": 1,
       "date": "2026-12-25",
-      "isNew": true,
+      "isNew": false,
       "tags": ["기억력", "침팬지테스트", "집중력", "두뇌"]
     },
     {

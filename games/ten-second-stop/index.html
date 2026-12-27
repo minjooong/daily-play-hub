@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>10초 타이밍 정확도 테스트 — 하루놀이터</title>
+  <meta name="description" content="눈 감고 세어서 딱 10.00초에 멈추기! 숫자가 ??.??로 사라진 뒤 속으로 10초를 세고 지금 멈추기 버튼을 누르세요. 3라운드 평균 오차와 티어로 알아보는 내 내부 시계!">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="10초 타이밍 정확도 테스트">
+  <meta property="og:description" content="눈 감고 세어서 딱 10.00초에 멈추기! 3라운드 평균 오차로 알아보는 내 내부 시계 티어.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-ten-second-stop.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/games/ten-second-stop/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/games/ten-second-stop/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-game">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip brand-chip--game">⏱️ 미니게임</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="game-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="game-title">
+          <div class="tool-hero">
+            <span class="tool-emoji" aria-hidden="true">⏱️</span>
+            <h1 id="game-title">10초 타이밍 정확도 테스트</h1>
+            <p class="tool-sub">눈 감고 세어서 <b>딱 10.00초</b>에 멈추기! 내 내부 시계는 몇 등일까요?</p>
+            <ol class="how-list">
+              <li><span>시작하면 숫자가 0부터 올라가요. <b>1.5초</b> 뒤 숫자가 <b>??.??</b>로 사라져요.</span></li>
+              <li><span>숫자가 사라지면 <b>속으로 10초</b>를 세고, 딱 10.00초라고 느껴질 때 <b>지금 멈추기!</b>를 누르세요.</span></li>
+              <li><span>실제 시간과 <b>오차</b>(-0.13초 / +0.24초)를 보여줘요. 빠른지 느린지 확인하고 다음 라운드에서 보정!</span></li>
+              <li><span>총 <b>3라운드</b> 평균 오차로 티어를 정하고, 최고 기록은 이 기기에 저장돼요.</span></li>
+            </ol>
+            <p class="best-line" id="best-line" hidden>🏆 내 최고 기록 <b id="best-start">-</b>초</p>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">시작하기</button>
+          </div>
+        </section>
+
+        <!-- 플레이 화면 -->
+        <section class="screen" id="screen-play" aria-label="10초 타이밍 정확도 게임" hidden>
+          <div class="ts-play">
+            <div class="ts-hud">
+              <p class="ts-stat">
+                <span class="ts-stat-label">라운드</span>
+                <span class="ts-value"><b class="ts-num" id="round-num">1</b> / 3</span>
+              </p>
+              <p class="ts-stat">
+                <span class="ts-stat-label">목표</span>
+                <span class="ts-value"><b class="ts-num">10.00</b>초</span>
+              </p>
+              <p class="ts-stat">
+                <span class="ts-stat-label">내 최고 기록</span>
+                <span class="ts-value" id="hud-best">-</span>
+              </p>
+            </div>
+            <div class="ts-stage">
+              <p class="ts-display" id="display" aria-hidden="true">0.00</p>
+              <p class="ts-hint" id="hint" aria-live="polite">숫자가 사라지면 속으로 10초를 세어 보세요!</p>
+            </div>
+            <p class="ts-feedback" id="round-feedback" aria-live="assertive" hidden></p>
+            <div class="ts-actions">
+              <button class="btn btn-primary btn-xl" id="stop-btn" type="button">지금 멈추기!</button>
+              <button class="btn btn-primary btn-xl" id="next-btn" type="button" hidden>다음 라운드 →</button>
+            </div>
+            <button class="btn btn-ghost btn-small" id="quit-btn" type="button">그만하기</button>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-tier" hidden>
+          <div class="result-card">
+            <p class="result-kicker">3라운드 평균 오차</p>
+            <p class="result-metric"><span id="result-avg">0.00</span><small>초</small></p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-tier" tabindex="-1"></h2>
+            <p class="result-roast" id="result-desc"></p>
+            <span class="new-best" id="new-best" hidden>🏆 새 최고 기록!</span>
+            <p class="result-inline-note" id="result-extra" hidden></p>
+
+            <div class="result-section">
+              <h3 class="result-h">라운드별 기록</h3>
+              <ul class="round-list" id="round-list" aria-label="라운드별 기록"></ul>
+            </div>
+
+            <p class="best-line" id="best-result-line">🏆 내 최고 기록 <b id="best-result">-</b>초</p>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 공유하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 도전하기</button>
+              <a class="btn btn-ghost" href="../../index.html">홈으로 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-game-title">
+        <h2 id="about-game-title">10초 타이밍 정확도 테스트는?</h2>
+        <p>숫자가 사라진 뒤 <b>속으로 10초를 세어 딱 10.00초에 멈추는</b> 시간 감각 미니게임이에요. 시작하면 화면에 숫자가 0부터 올라가다가 <b>1.5초</b> 뒤 <b>??.??</b>로 가려져요. 그때부터는 화면이 아니라 머릿속 시계로 10초를 세고, 딱 10.00초 같을 때 <b>지금 멈추기!</b> 버튼을 누르면 돼요. 실제 경과 시간을 소수점 둘째 자리까지 재서 <b>오차</b>(-0.13초 / +0.24초)와 빠른지 느린지를 알려 주고, 3라운드 평균 오차로 5단계 티어를 정해요. 최고 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+        <h3>게임 방법</h3>
+        <ol>
+          <li><b>시작하기</b>를 누르면 타이머가 바로 시작되고, 화면 숫자가 0.00부터 올라가요.</li>
+          <li><b>1.5초</b>가 지나면 숫자가 <b>??.??</b>로 사라져요. 이제부터는 속으로 10초를 세어요.</li>
+          <li>딱 10.00초라고 느껴지는 순간 <b>지금 멈추기!</b>를 누르세요. (스페이스·엔터 키로도 멈출 수 있어요)</li>
+          <li>실제 경과 시간과 <b>오차</b>, 빠른지(빨랐어요) 느린지(늦었어요)를 확인하고 <b>다음 라운드</b>에서 보정하세요.</li>
+          <li>총 <b>3라운드</b>를 마치면 평균 오차, 가장 잘 맞춘 라운드, 티어, 개인 최고 기록을 결과 화면에서 보여줘요.</li>
+          <li>결과는 <b>결과 공유하기</b>로 복사해 친구에게 보내고, <b>다시 도전하기</b>로 바로 다시 할 수 있어요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+        </ol>
+
+        <h3>10초 타이밍 정확도 티어 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">티어</th>
+                <th scope="col">3라운드 평균 오차</th>
+                <th scope="col">한 줄 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>⚛️ 인간 원자시계</td>
+                <td>0.00~0.09초</td>
+                <td>10초를 원자시계처럼 맞춘 경지</td>
+              </tr>
+              <tr>
+                <td>⏱️ 째깍째깍 장인</td>
+                <td>0.10~0.24초</td>
+                <td>째깍 소리가 몸에 밴 시간 감각</td>
+              </tr>
+              <tr>
+                <td>🙂 생활 감각파</td>
+                <td>0.25~0.49초</td>
+                <td>일상에서 충분히 쓸모 있는 감각</td>
+              </tr>
+              <tr>
+                <td>🕰️ 살짝 흔들린 시계</td>
+                <td>0.50~0.99초</td>
+                <td>초침이 살짝 흔들렸어요. 다시 도전!</td>
+              </tr>
+              <tr>
+                <td>🚀 시간 여행자</td>
+                <td>1.00초 이상</td>
+                <td>10초 사이를 시간 여행하고 오셨네요</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>티어는 3라운드 오차의 <b>평균</b>으로 정해요. 예를 들어 오차가 0.08초, 0.20초, 0.32초라면 평균 0.20초 · 째깍째깍 장인이에요. 라운드마다 오차가 가장 작았던 라운드는 결과 화면에서 따로 보여 주고, <b>내 최고 기록</b>은 지금까지 3라운드 평균 오차가 가장 작았던 값으로 저장돼요.</p>
+
+        <h3>왜 사람마다 10초 체감이 다를까?</h3>
+        <p>사람은 머릿속에 정확한 시계가 없어서, 시간의 길이를 <b>주의·긴장·리듬·기대</b>에 따라 다르게 느껴요. 긴장하거나 빨리 끝내고 싶을 때는 시간이 느리게 가는 것처럼 느껴져서 실제보다 <b>일찍</b> 멈추기 쉽고, 집중해서 세다가 다른 생각이 끼면 시간이 훌쩍 지나가 <b>늦게</b> 멈추기 쉬워요. 또 '천하나, 천둘…'처럼 세는 간격이 조금씩 길거나 짧아지면 오차가 3~10배로 쌓이기도 해요. 그래서 같은 10초도 사람마다, 또 같은 사람도 컨디션에 따라 오차가 달라지고, 이 게임으로 <b>내 내부 시계의 습관</b>을 재미로 확인해 볼 수 있어요.</p>
+
+        <h3>10초를 잘 맞추는 팁</h3>
+        <ul>
+          <li><b>숫자가 사라지기 전 1.5초를 눈에 익히세요.</b> 숫자가 올라가는 속도를 잠깐 보고 그 박자를 이어받으면 감이 잡혀요.</li>
+          <li><b>리듬을 일정하게 세세요.</b> '천하나, 천둘…'을 같은 속도로 반복하고, 평소에 1초를 세는 리듬을 하나 정해 두면 편해요.</li>
+          <li><b>라운드 피드백을 활용하세요.</b> 빨랐다면 다음엔 조금 더 기다리고, 늦었다면 조금 일찍 멈추는 식으로 오차를 보정해 보세요.</li>
+          <li><b>긴장을 풀고 호흡을 고르게 하세요.</b> 어깨에 힘이 들어가면 시간이 빠르게 지나가는 느낌이 들기 쉬워요.</li>
+        </ul>
+
+        <h3>주의사항</h3>
+        <ul>
+          <li>이 게임은 재미로 보는 시간 감각 놀이예요. 실제 지각 능력이나 집중력·인지 기능을 진단하지 않아요.</li>
+          <li>게임 중 다른 화면으로 이동했다 돌아오면 그 라운드는 처음부터 다시 시작돼요.</li>
+          <li>최고 기록은 이 브라우저에만 저장되고 다른 곳으로 전송되지 않아요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 기록이에요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var ROUNDS = 3;
+    var TARGET_CS = 1000; /* 10.00초 (1/100초 단위) */
+    var REVEAL_MS = 1500; /* 숫자가 보이는 시간 */
+    var STORE_KEY = 'daily-play-hub:ten-second-stop-best:v1';
+
+    var TIERS = [
+      { max: 9, emoji: '⚛️', name: '인간 원자시계', desc: '10초를 원자시계처럼 맞췄어요! 눈을 감고도 시간이 보이는 수준이에요.' },
+      { max: 24, emoji: '⏱️', name: '째깍째깍 장인', desc: '째깍 소리가 몸에 밴 실력! 주변에서 시간 감각이 좋다는 말을 자주 들을걸요.' },
+      { max: 49, emoji: '🙂', name: '생활 감각파', desc: '일상에서 충분히 쓸모 있는 시간 감각이에요. 한 번 더 하면 0.2초대도 노려볼 만해요.' },
+      { max: 99, emoji: '🕰️', name: '살짝 흔들린 시계', desc: '초침이 살짝 흔들렸어요. 리듬을 세면서 다시 도전하면 금방 좋아져요.' },
+      { max: Infinity, emoji: '🚀', name: '시간 여행자', desc: '10초 사이를 시간 여행하고 오셨네요! 라운드별 오차를 보고 감각을 다시 맞춰 보세요.' }
+    ];
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenPlay = document.getElementById('screen-play');
+    var screenResult = document.getElementById('screen-result');
+
+    var startBtn = document.getElementById('start-btn');
+    var stopBtn = document.getElementById('stop-btn');
+    var nextBtn = document.getElementById('next-btn');
+    var quitBtn = document.getElementById('quit-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var copyBtn = document.getElementById('copy-btn');
+    var toastEl = document.getElementById('toast');
+
+    var roundNumEl = document.getElementById('round-num');
+    var hudBestEl = document.getElementById('hud-best');
+    var displayEl = document.getElementById('display');
+    var hintEl = document.getElementById('hint');
+    var roundFeedbackEl = document.getElementById('round-feedback');
+
+    var bestLine = document.getElementById('best-line');
+    var bestStart = document.getElementById('best-start');
+
+    var resultAvg = document.getElementById('result-avg');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultTier = document.getElementById('result-tier');
+    var resultDesc = document.getElementById('result-desc');
+    var resultExtra = document.getElementById('result-extra');
+    var newBest = document.getElementById('new-best');
+    var roundList = document.getElementById('round-list');
+    var bestResultLine = document.getElementById('best-result-line');
+    var bestResult = document.getElementById('best-result');
+
+    /* ---------- 상태 ---------- */
+    var state = 'idle'; /* idle | running | stopped | paused | done */
+    var roundIndex = 0;
+    var startAt = 0;
+    var roundRecords = [];
+    var revealTimer = null;
+    var rafId = null;
+    var toastTimer = null;
+    var suppressClickUntil = 0;
+    var pausedByVisibility = false;
+    var lastResult = null;
+
+    function now() {
+      return (window.performance && typeof window.performance.now === 'function')
+        ? window.performance.now()
+        : Date.now();
+    }
+
+    function clearTimers() {
+      if (revealTimer) { window.clearTimeout(revealTimer); revealTimer = null; }
+      if (rafId !== null) {
+        if (window.cancelAnimationFrame) window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function hideToast() {
+      if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+      toastEl.classList.remove('is-show');
+    }
+
+    /* ---------- 숫자 포맷 (1/100초 단위 정수 → "9.87") ---------- */
+    function formatSec(cs) {
+      return (cs / 100).toFixed(2);
+    }
+
+    function formatSigned(diffCs) {
+      if (diffCs > 0) return '+' + (diffCs / 100).toFixed(2) + '초';
+      if (diffCs < 0) return '-' + (Math.abs(diffCs) / 100).toFixed(2) + '초';
+      return '0.00초';
+    }
+
+    /* ---------- 최고 기록 저장 (localStorage) ---------- */
+    function loadBest() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (raw === null || raw === '') return null;
+        var value = Number(raw);
+        if (!isFinite(value) || value < 0) return null;
+        return Math.round(value);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBest(cs) {
+      try {
+        window.localStorage.setItem(STORE_KEY, String(cs));
+      } catch (e) { /* 시크릿 모드 등 저장 불가 시 무시 */ }
+    }
+
+    function refreshBestLabels() {
+      var best = loadBest();
+      if (best === null) {
+        bestLine.hidden = true;
+        hudBestEl.textContent = '-';
+      } else {
+        bestStart.textContent = formatSec(best);
+        bestLine.hidden = false;
+        hudBestEl.textContent = formatSec(best) + '초';
+      }
+    }
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenPlay, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 숫자 가리기 ---------- */
+    function hideDisplay() {
+      if (revealTimer) { window.clearTimeout(revealTimer); revealTimer = null; }
+      if (rafId !== null) {
+        if (window.cancelAnimationFrame) window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      displayEl.textContent = '??.??';
+      displayEl.classList.add('is-hidden');
+      hintEl.textContent = '숫자가 사라졌어요! 속으로 10초를 세어 보세요.';
+    }
+
+    function tick() {
+      rafId = null;
+      if (state !== 'running') return;
+      var elapsed = now() - startAt;
+      if (elapsed >= REVEAL_MS) {
+        hideDisplay();
+        return;
+      }
+      displayEl.textContent = formatSec(Math.round(elapsed / 10));
+      if (window.requestAnimationFrame) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    /* ---------- 게임 진행 ---------- */
+    function updateHud() {
+      roundNumEl.textContent = String(roundIndex + 1);
+    }
+
+    function startGame() {
+      clearTimers();
+      hideToast();
+      roundIndex = 0;
+      roundRecords = [];
+      lastResult = null;
+      suppressClickUntil = 0;
+      pausedByVisibility = false;
+      refreshBestLabels();
+      showScreen(screenPlay);
+      startRound();
+    }
+
+    function startRound() {
+      clearTimers();
+      state = 'running';
+      startAt = now();
+      pausedByVisibility = false;
+      suppressClickUntil = 0;
+
+      displayEl.textContent = '0.00';
+      displayEl.classList.remove('is-hidden');
+      hintEl.textContent = '숫자가 사라지면 속으로 10초를 세어 보세요!';
+      roundFeedbackEl.textContent = '';
+      roundFeedbackEl.className = 'ts-feedback';
+      roundFeedbackEl.hidden = true;
+
+      stopBtn.hidden = false;
+      stopBtn.disabled = false;
+      nextBtn.hidden = true;
+      nextBtn.textContent = '다음 라운드 →';
+
+      updateHud();
+      refreshBestLabels();
+
+      revealTimer = window.setTimeout(hideDisplay, REVEAL_MS);
+      if (window.requestAnimationFrame && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function stopRound() {
+      if (state !== 'running') return;
+      clearTimers();
+      state = 'stopped';
+
+      var elapsedMs = Math.max(0, now() - startAt);
+      var elapsedCs = Math.round(elapsedMs / 10);
+      var diffCs = elapsedCs - TARGET_CS;
+      var errorCs = Math.abs(diffCs);
+
+      roundRecords.push({ elapsedCs: elapsedCs, errorCs: errorCs });
+
+      displayEl.classList.remove('is-hidden');
+      displayEl.textContent = formatSec(elapsedCs);
+      hintEl.textContent = '실제 ' + formatSec(elapsedCs) + '초에 멈췄어요!';
+
+      var dirText;
+      if (errorCs === 0) {
+        dirText = '딱 10.00초! 완벽해요!';
+      } else if (diffCs < 0) {
+        dirText = formatSec(errorCs) + '초 빨랐어요!';
+      } else {
+        dirText = formatSec(errorCs) + '초 늦었어요!';
+      }
+      roundFeedbackEl.textContent = '오차 ' + formatSigned(diffCs) + ' · ' + dirText;
+      roundFeedbackEl.className = 'ts-feedback ' + (errorCs <= 24 ? 'is-good' : (errorCs <= 99 ? 'is-mid' : 'is-bad'));
+      roundFeedbackEl.hidden = false;
+
+      stopBtn.hidden = true;
+      nextBtn.hidden = false;
+      if (roundIndex < ROUNDS - 1) {
+        nextBtn.textContent = '다음 라운드 (' + (roundIndex + 2) + '/' + ROUNDS + ') →';
+      } else {
+        nextBtn.textContent = '결과 보기 →';
+      }
+    }
+
+    function handleNext() {
+      if (state !== 'stopped') return;
+      if (roundIndex >= ROUNDS - 1) {
+        finishGame();
+        return;
+      }
+      roundIndex += 1;
+      startRound();
+    }
+
+    function getTier(errorCs) {
+      for (var i = 0; i < TIERS.length; i++) {
+        if (errorCs <= TIERS[i].max) return TIERS[i];
+      }
+      return TIERS[TIERS.length - 1];
+    }
+
+    function finishGame() {
+      clearTimers();
+      state = 'done';
+
+      var totalError = 0;
+      var bestRoundIdx = 0;
+      for (var i = 0; i < roundRecords.length; i++) {
+        totalError += roundRecords[i].errorCs;
+        if (roundRecords[i].errorCs < roundRecords[bestRoundIdx].errorCs) bestRoundIdx = i;
+      }
+      var avgCs = Math.round(totalError / roundRecords.length);
+      var tier = getTier(avgCs);
+
+      var bestBefore = loadBest();
+      var isNewBest = bestBefore === null || avgCs < bestBefore;
+      var bestNow = isNewBest ? avgCs : bestBefore;
+      if (isNewBest) saveBest(avgCs);
+
+      resultAvg.textContent = formatSec(avgCs);
+      resultEmoji.textContent = tier.emoji;
+      resultTier.textContent = tier.name;
+      resultDesc.textContent = tier.desc;
+
+      var bestRec = roundRecords[bestRoundIdx];
+      resultExtra.textContent = '🎯 가장 잘 맞춘 라운드: ' + (bestRoundIdx + 1) + '라운드 (' + formatSec(bestRec.elapsedCs) + '초 · 오차 ' + formatSec(bestRec.errorCs) + '초)';
+      resultExtra.hidden = false;
+
+      newBest.textContent = bestBefore === null ? '🏆 첫 기록 등록!' : '🏆 새 최고 기록!';
+      newBest.hidden = !isNewBest;
+
+      roundList.textContent = '';
+      roundRecords.forEach(function (rec, idx) {
+        var li = document.createElement('li');
+        var label = document.createElement('span');
+        label.className = 'round-label';
+        label.textContent = (idx + 1) + '라운드';
+        var value = document.createElement('span');
+        value.className = 'round-ms';
+        value.textContent = formatSec(rec.elapsedCs) + '초';
+        var err = document.createElement('span');
+        err.className = 'round-err';
+        err.textContent = (rec.elapsedCs < TARGET_CS ? '-' : (rec.elapsedCs > TARGET_CS ? '+' : '')) + formatSec(rec.errorCs) + '초';
+        li.appendChild(label);
+        li.appendChild(value);
+        li.appendChild(err);
+        roundList.appendChild(li);
+      });
+
+      bestResult.textContent = formatSec(bestNow);
+      bestResultLine.hidden = false;
+
+      lastResult = {
+        avgCs: avgCs,
+        tier: tier,
+        rounds: roundRecords.slice(),
+        bestRoundIdx: bestRoundIdx,
+        bestCs: bestNow,
+        isNewBest: isNewBest
+      };
+
+      showScreen(screenResult);
+      try { resultTier.focus({ preventScroll: true }); } catch (e) { resultTier.focus(); }
+    }
+
+    /* ---------- 입력 처리 (pointerdown으로 터치 지연 없음) ---------- */
+    stopBtn.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (ev.cancelable) ev.preventDefault();
+      suppressClickUntil = now() + 500;
+      stopRound();
+    });
+
+    stopBtn.addEventListener('click', function () {
+      if (now() < suppressClickUntil) return;
+      stopRound();
+    });
+
+    nextBtn.addEventListener('click', handleNext);
+
+    document.addEventListener('keydown', function (ev) {
+      if (screenPlay.hidden) return;
+      if (ev.target === quitBtn || ev.target === nextBtn) return;
+      var key = ev.key;
+      if (key === ' ' || key === 'Spacebar' || key === 'Enter') {
+        ev.preventDefault();
+        if (ev.repeat) return;
+        if (state === 'running') stopRound();
+        else if (state === 'stopped') handleNext();
+      }
+    });
+
+    /* 화면을 벗어나면 진행 중인 라운드를 멈추고, 돌아오면 같은 라운드를 다시 시작 */
+    document.addEventListener('visibilitychange', function () {
+      if (screenPlay.hidden) return;
+      if (document.hidden) {
+        if (state === 'running') {
+          clearTimers();
+          state = 'paused';
+          pausedByVisibility = true;
+          stopBtn.disabled = true;
+          displayEl.textContent = '??.??';
+          displayEl.classList.add('is-hidden');
+          hintEl.textContent = '잠시 멈춤 · 화면으로 돌아오면 이 라운드를 다시 시작할게요.';
+        }
+      } else if (pausedByVisibility) {
+        pausedByVisibility = false;
+        startRound();
+      }
+    });
+
+    window.addEventListener('pagehide', clearTimers);
+
+    /* ---------- 버튼 ---------- */
+    startBtn.addEventListener('click', startGame);
+    retryBtn.addEventListener('click', startGame);
+
+    quitBtn.addEventListener('click', function () {
+      clearTimers();
+      hideToast();
+      state = 'idle';
+      pausedByVisibility = false;
+      refreshBestLabels();
+      showScreen(screenStart);
+      try { startBtn.focus({ preventScroll: true }); } catch (e) { startBtn.focus(); }
+    });
+
+    /* ---------- 복사 / 토스트 ---------- */
+    function buildRecordText(res) {
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var rounds = res.rounds.map(function (rec, idx) {
+        var d = rec.elapsedCs - TARGET_CS;
+        var sign = d < 0 ? '-' : (d > 0 ? '+' : '');
+        return (idx + 1) + '라운드 ' + formatSec(rec.elapsedCs) + '초(' + sign + formatSec(rec.errorCs) + '초)';
+      }).join(' / ');
+      var br = res.rounds[res.bestRoundIdx];
+      return [
+        '⏱️ 10초 타이밍 정확도 테스트 결과',
+        '평균 오차 ' + formatSec(res.avgCs) + '초 · ' + res.tier.name + ' ' + res.tier.emoji,
+        '라운드 기록: ' + rounds,
+        '최고 라운드: ' + (res.bestRoundIdx + 1) + '라운드 (' + formatSec(br.elapsedCs) + '초 · 오차 ' + formatSec(br.errorCs) + '초)',
+        '내 최고 기록: ' + formatSec(res.bestCs) + '초' + (res.isNewBest ? ' (NEW!)' : ''),
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + base
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      copyText(buildRecordText(lastResult), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 초기화 ---------- */
+    refreshBestLabels();
+  })();
+  </script>
+</body>
+</html>

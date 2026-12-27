@@ -1069,6 +1069,13 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
+.round-err {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .result-inline-note {
   margin: 0;
   color: var(--ink-soft);
@@ -1509,6 +1516,146 @@ img {
 }
 
 .nm-play > .btn {
+  justify-self: center;
+}
+
+/* ---------- 10초 타이밍 정확도 게임 ---------- */
+
+.ts-play {
+  display: grid;
+  gap: 10px;
+}
+
+.ts-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #F4E3CC;
+  border-radius: 14px;
+  background: #FFF6EA;
+}
+
+.ts-stat-label {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ts-value {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ts-num {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-stage {
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(240px, 42vh, 360px);
+  padding: 24px 20px;
+  border-radius: 24px;
+  background: #23262F;
+  color: #FFFFFF;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.ts-display {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(3.2rem, 16vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s ease, letter-spacing 0.18s ease, opacity 0.18s ease;
+}
+
+.ts-display.is-hidden {
+  color: #9AA3B2;
+  letter-spacing: 0.06em;
+  animation: ts-hide 0.3s ease;
+}
+
+@keyframes ts-hide {
+  0% {
+    opacity: 0.3;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ts-hint {
+  max-width: 300px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.ts-feedback {
+  min-height: 22px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.ts-feedback.is-good {
+  color: #15803D;
+}
+
+.ts-feedback.is-mid {
+  color: #9A4A0C;
+}
+
+.ts-feedback.is-bad {
+  color: #B42318;
+}
+
+.ts-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.ts-actions .btn {
+  width: 100%;
+}
+
+.ts-play > .btn {
   justify-self: center;
 }
 
