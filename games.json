@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
+    {
+      "id": "morning-routine",
+      "title": "내 수면·아침 루틴 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 기상 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "🌅",
+      "path": "tests/morning-routine/index.html",
+      "minutes": 1,
+      "date": "2026-12-28",
+      "isNew": true,
+      "tags": ["수면", "아침루틴", "성향", "MBTI"]
+    },
     {
       "id": "ten-second-stop",
       "title": "10초 타이밍 정확도 테스트",
@@ -24,7 +37,7 @@
       "path": "tests/kakao-style/index.html",
       "minutes": 1,
       "date": "2026-12-26",
-      "isNew": true,
+      "isNew": false,
       "tags": ["카톡", "연락스타일", "성향", "MBTI"]
     },
     {

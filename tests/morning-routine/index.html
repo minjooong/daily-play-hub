@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 수면·아침 루틴 테스트 (1분 컷) — 하루놀이터</title>
+  <meta name="description" content="8문항 1분 컷! 얼리버드↔올빼미, 단번기상↔스누즈, 루틴파↔즉흥파 3개 축으로 알아보는 나의 아침 캐릭터. 8가지 수면·아침 유형과 아침 꿀팁, 찰떡 룸메이트까지 확인해 보세요.">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 수면·아침 루틴 테스트 (1분 컷)">
+  <meta property="og:description" content="8문항 1분 컷! 나의 아침 캐릭터는 8가지 중 무엇일까요? 바로 해보고 결과를 공유해 보세요.">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-morning-routine.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/tests/morning-routine/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/tests/morning-routine/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-quiz">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip">🌅 테스트</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="quiz-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="quiz-title">
+          <div class="tool-hero">
+            <span class="tool-emoji tool-emoji--quiz" aria-hidden="true">🌅</span>
+            <h1 id="quiz-title">내 수면·아침 루틴 테스트</h1>
+            <p class="tool-sub">8문항 · 1분 컷! 질문에 더 끌리는 쪽을 고르면 나의 아침 캐릭터가 나와요.</p>
+            <ul class="start-points">
+              <li>정답은 없어요. '내 아침이 이렇다' 싶은 쪽을 고르면 돼요.</li>
+              <li>에너지 피크 · 기상 방식 · 아침 준비, 3개 축으로 결과가 나와요.</li>
+              <li>결과 화면에서 복사해서 친구에게 바로 공유할 수 있어요.</li>
+            </ul>
+            <button class="btn btn-primary btn-xl" id="start-btn" type="button">테스트 시작하기</button>
+          </div>
+        </section>
+
+        <!-- 질문 화면 -->
+        <section class="screen" id="screen-quiz" aria-label="질문" hidden>
+          <div class="quiz-top">
+            <button class="icon-btn" id="prev-btn" type="button" disabled>← 이전</button>
+            <span class="quiz-step" id="quiz-step">Q1 / 8</span>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="quiz-body" id="quiz-body">
+            <h2 class="question" id="question-text" tabindex="-1"></h2>
+            <div class="options" id="options"></div>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-name" hidden>
+          <div class="result-card">
+            <p class="result-kicker" id="result-kicker">나의 아침 캐릭터는</p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+            <h2 class="result-name" id="result-name" tabindex="-1"></h2>
+            <p class="result-roast" id="result-roast"></p>
+            <p class="result-desc" id="result-desc"></p>
+            <ul class="result-gauges" id="result-gauges" aria-label="세 가지 축 결과"></ul>
+
+            <div class="result-section">
+              <h3 class="result-h">나의 아침 강점 3줄</h3>
+              <ul class="result-traits" id="result-traits"></ul>
+            </div>
+
+            <div class="result-boxes">
+              <div class="result-box">
+                <h3>🍯 아침 꿀팁</h3>
+                <p id="result-tip"></p>
+              </div>
+              <div class="result-box">
+                <h3>💞 찰떡 룸메이트</h3>
+                <p id="result-buddy"></p>
+              </div>
+              <div class="result-box result-box--warn">
+                <h3>🙅 환장 룸메이트</h3>
+                <p id="result-avoid"></p>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 공유하기</button>
+              <button class="btn btn-soft" id="retry-btn" type="button">다시 해보기</button>
+              <a class="btn btn-ghost" href="../../index.html">다른 테스트·게임 보기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-test-title">
+        <h2 id="about-test-title">내 수면·아침 루틴 테스트는?</h2>
+        <p>아침에 알람을 한 번에 끄는 사람도, 스누즈를 다섯 번 누르는 사람도 있고요. 해 뜨기 전에 벌떡 일어나는 얼리버드와 밤이 황금 시간인 올빼미도 있죠. 이 테스트는 알람이 울린 순간, 집중이 잘 되는 시간대, 아침 준비 순서처럼 누구나 겪어 본 8가지 상황을 통해 <strong>얼리버드↔올빼미</strong>, <strong>단번기상↔스누즈</strong>, <strong>루틴파↔즉흥파</strong> 세 가지 축 중 어느 쪽에 가까운지 살펴보고, 그 조합으로 8가지 아침 캐릭터 중 하나를 알려 줘요. 1분이면 끝나고, 결과는 재미로 보는 수면·아침 성향 안내예요.</p>
+
+        <h3>8가지 아침 캐릭터 한눈에 보기</h3>
+        <ul class="type-preview">
+          <li><span class="tp-name">☀️ 아침 루틴 마스터</span><span class="tp-desc">해 뜨기 전에 일어나 아침을 내 마음대로 설계하는 타입</span></li>
+          <li><span class="tp-name">🐓 새벽 즉흥 산책러</span><span class="tp-desc">일찍은 일어나는데, 뭐 할지는 그때그때 정하는 타입</span></li>
+          <li><span class="tp-name">⏰ 스누즈 루틴 장인</span><span class="tp-desc">알람을 세 번은 끄지만, 일어난 뒤 루틴은 칼같이 지키는 타입</span></li>
+          <li><span class="tp-name">🌤️ 아침 여유 만끽러</span><span class="tp-desc">일찍 일어나지만 스누즈도 즐기고, 아침을 느긋하게 보내는 타입</span></li>
+          <li><span class="tp-name">🦉 밤의 루틴 설계자</span><span class="tp-desc">밤늦게까지 깨어 있지만, 아침 준비는 계획대로 착착 해내는 타입</span></li>
+          <li><span class="tp-name">🎧 알람 한 방 올빼미</span><span class="tp-desc">늦게 자도 알람 한 번에 벌떡, 아침은 그때그때 흘러가는 타입</span></li>
+          <li><span class="tp-name">🛌 스누즈 반복 정리러</span><span class="tp-desc">올빼미라 아침엔 스누즈가 필수, 그래도 챙길 건 다 챙기는 타입</span></li>
+          <li><span class="tp-name">🌙 밤샘 자유 영혼</span><span class="tp-desc">밤이 좋고 아침은 느긋, 내 멋대로 흘러가는 하루를 보내는 타입</span></li>
+        </ul>
+
+        <h3>3개 축과 유형 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">축</th>
+                <th scope="col">한쪽 성향</th>
+                <th scope="col">반대쪽 성향</th>
+                <th scope="col">이런 걸 봐요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>에너지 피크</td>
+                <td>얼리버드형(E)</td>
+                <td>올빼미형(N)</td>
+                <td>아침 햇살이 잘 맞는지, 밤이 황금 시간인지 — 하루 중 머리가 가장 맑은 때</td>
+              </tr>
+              <tr>
+                <td>기상 방식</td>
+                <td>단번기상형(J)</td>
+                <td>스누즈형(S)</td>
+                <td>알람 한 번에 벌떡 일어나는지, 스누즈를 여러 번 누르며 깨는지</td>
+              </tr>
+              <tr>
+                <td>아침 준비</td>
+                <td>루틴파(R)</td>
+                <td>즉흥파(F)</td>
+                <td>아침 순서와 계획이 늘 똑같은지, 그날 기분 따라 달라지는지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>8문항 중 에너지 피크 3문항, 기상 방식 3문항, 아침 준비 2문항으로 각 축의 우세한 성향을 골라요. 2×2×2 조합으로 아침 캐릭터가 8가지 나오고, 결과 화면의 막대 게이지는 각 축에서 어느 쪽 성향에 더 가까운지 재미로 보여 주는 지표예요.</p>
+
+        <h3>이렇게 즐겨 보세요</h3>
+        <ul>
+          <li>결과 화면의 <strong>결과 공유하기</strong> 버튼을 누르면 친구에게 보낼 문구와 링크가 함께 복사돼요.</li>
+          <li>복사한 링크를 열면 내 결과 캐릭터를 바로 보여 줘서 친구와 비교하기 좋아요. 주소 끝에 <strong>?type=캐릭터 코드</strong>를 붙여 바로 열 수도 있어요.</li>
+          <li>다시 하면 다른 쪽을 골라 봐도 좋아요. 정답이 아니라 그 순간의 내 아침을 보여 주는 테스트예요.</li>
+        </ul>
+
+        <h3>알아 두세요</h3>
+        <ul>
+          <li>이 테스트는 재미로 보는 수면·아침 성향 안내예요. 실제 수면 장애나 건강 상태를 진단하지 않아요. 잠이 오래 안 오거나 낮에 너무 졸리면 전문가와 상담해 보세요.</li>
+          <li>결과 링크에는 캐릭터 코드만 담겨요. 입력한 내용은 서버로 보내지 않고 이 기기에서만 계산돼요. (<a href="../../privacy.html">개인정보처리방침</a>)</li>
+          <li>친구와 결과가 정반대로 나와도 괜찮아요. 서로의 아침 리듬을 알면 룸메이트 생활이 더 편해져요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 보는 테스트예요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 질문 데이터 (axis: A 에너지 피크, B 기상 방식, C 아침 준비) ---------- */
+    var QUESTIONS = [
+      {
+        axis: 'A',
+        q: '아침 알람 없이 눈을 떴다. 창밖 풍경은?',
+        options: [
+          { text: '햇살이 환하다. 이 시간이 하루 중 제일 맑고 집중이 잘 된다.', pole: 'e' },
+          { text: '아직 캄캄하다… 내 진짜 하루는 저녁부터 시작된다.', pole: 'n' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '아침 알람이 울렸다. 내 손은?',
+        options: [
+          { text: '한 번에 끄고 베개를 박차고 바로 일어난다.', pole: 'j' },
+          { text: '스누즈를 3번은 눌러야 몸이 깨어난다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '아침 준비 순서는?',
+        options: [
+          { text: '일어나면 세수 → 물 한 잔 → 스트레칭, 순서가 늘 똑같다.', pole: 'r' },
+          { text: '그날 기분 따라 달라진다. 커피부터 마실 때도 있다.', pole: 'f' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '하루 중 집중이 가장 잘 되는 시간은?',
+        options: [
+          { text: '오전 9~12시. 머리가 맑아서 중요한 일은 오전에 끝낸다.', pole: 'e' },
+          { text: '밤 10시~새벽 1시. 조용해지면 아이디어가 쏟아진다.', pole: 'n' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '알람을 몇 개 맞춰 두는 편이야?',
+        options: [
+          { text: '1개면 충분하다. 그 한 번에 못 일어나면 내 문제다.', pole: 'j' },
+          { text: '5분 간격으로 4~5개. 단계별로 몸을 깨우는 작전이다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'C',
+        q: '아침에 뭘 할지 정해져 있나?',
+        options: [
+          { text: '전날 밤에 내일 아침 계획을 미리 적어 둔다.', pole: 'r' },
+          { text: '현관을 나서기 직전까지 그날 아침이 어떻게 흘러갈지 모른다.', pole: 'f' }
+        ]
+      },
+      {
+        axis: 'B',
+        q: '겨우 침대에서 나왔다. 그 직후 나는?',
+        options: [
+          { text: '일단 일어났으면 끝. 세수하고 바로 하루 모드로 전환한다.', pole: 'j' },
+          { text: '눈 감은 채로 5분만 더… 결국 다시 눕기도 한다.', pole: 's' }
+        ]
+      },
+      {
+        axis: 'A',
+        q: '주말, 나의 하루는?',
+        options: [
+          { text: '아침 8시쯤 자연스레 눈이 떠서 오전부터 부지런히 움직인다.', pole: 'e' },
+          { text: '점심 즈음에야 진짜 주말이 시작된다. 밤이 내 황금 시간.', pole: 'n' }
+        ]
+      }
+    ];
+
+    /* ---------- 결과 유형 8가지 (코드: e/n + j/s + r/f) ---------- */
+    var TYPES = {
+      ejr: {
+        emoji: '☀️',
+        name: '아침 루틴 마스터',
+        roast: '해 뜨기 전에 일어나 아침을 내 마음대로 설계하는 타입.',
+        desc: '아침 햇살이 가장 잘 맞는 얼리버드에, 알람 한 번에 벌떡 일어나는 단번기상, 그리고 어김없이 반복하는 루틴까지 갖췄어요. 남들보다 먼저 하루를 시작해 여유롭게 계획을 세우는 아침의 지배자입니다.',
+        traits: [
+          '알람은 1개면 충분. 울리자마자 일어나 세수하고 물 한 잔까지 척척.',
+          '일어나면 세수 → 물 한 잔 → 스트레칭, 순서가 늘 똑같아요.',
+          '전날 밤에 내일 아침 계획을 적어 두어, 아침에 고민할 게 없어요.'
+        ],
+        tip: '주말에도 기상 시간을 1시간 안쪽으로만 늦춰 보세요. 월요일 아침이 훨씬 가벼워져요.',
+        buddy: '새벽 즉흥 산책러 (얼리버드·단번기상·즉흥파) — 내가 루틴을 짜 주면 친구가 즉흥으로 재미있는 일정을 더해 줘요. 아침이 지루할 틈이 없는 짝.',
+        avoid: '밤샘 자유 영혼 (올빼미·스누즈·즉흥파) — 아침 약속 시간에 늘 아슬아슬한 친구. 급한 약속은 오후로 잡아 두면 사이가 좋아요.'
+      },
+      ejf: {
+        emoji: '🐓',
+        name: '새벽 즉흥 산책러',
+        roast: '일찍은 일어나는데, 뭐 할지는 그때그때 정하는 타입.',
+        desc: '아침 일찍 눈이 떠서 알람도 한 번에 끄고 일어나지만, 그날 아침 무엇을 할지는 그 순간의 기분이 정해요. 계획표 없이 문을 열고 나가서 마음에 드는 길을 걷는 자유로운 아침형입니다.',
+        traits: [
+          '알람 한 번에 벌떡. 아침을 늦잠으로 날리는 일은 없어요.',
+          '아침 준비 순서가 그날마다 달라서, 씻다가 커피부터 끓이기도 해요.',
+          '오전 9~12시 머리가 맑은 얼리버드, 이런 날은 즉흥이 제일 잘 맞아요.'
+        ],
+        tip: '중요한 약속이나 할 일 하나만이라도 전날 메모해 두면, 즉흥의 장점만 남길 수 있어요.',
+        buddy: '아침 여유 만끽러 (얼리버드·스누즈·즉흥파) — 둘 다 일찍 일어나지만 서두르지 않아요. 아침 카페에서 수다 떨기 딱 좋은 짝.',
+        avoid: '스누즈 반복 정리러 (올빼미·스누즈·루틴파) — 내 즉흥적인 아침을 두고 "정해진 대로 해야지"라고 할 수 있어요. 각자의 아침을 존중해요.'
+      },
+      esr: {
+        emoji: '⏰',
+        name: '스누즈 루틴 장인',
+        roast: '알람을 세 번은 끄지만, 일어난 뒤 루틴은 칼같이 지키는 타입.',
+        desc: '아침형이지만 침대에서 나오는 데는 스누즈가 필요한 타입이에요. 그래도 한 번 일어나면 세수 → 물 한 잔 → 스트레칭의 루틴을 어김없이 해내서, 느긋하게 시작해도 준비는 야무지게 끝내요.',
+        traits: [
+          '5분 간격 알람 4~5개로 몸을 단계별로 깨우는 작전을 써요.',
+          '일어난 뒤 루틴은 늘 똑같아서, 준비할 게 남아 있는 법이 없어요.',
+          '아침 자연광을 쬐면 머리가 가장 맑게 돌아가요.'
+        ],
+        tip: '스누즈용 알람은 한두 개만 줄이고, 일어나자마자 커튼부터 여는 습관을 들여 보세요.',
+        buddy: '아침 루틴 마스터 (얼리버드·단번기상·루틴파) — 친구가 먼저 벌떡 일어나 커튼을 열어 주면, 내 루틴도 술술 풀려요.',
+        avoid: '밤샘 자유 영혼 (올빼미·스누즈·즉흥파) — 내 알람보다 친구의 밤샘 일정이 더 문제. 전날 밤 일정은 미리 정해 놔요.'
+      },
+      esf: {
+        emoji: '🌤️',
+        name: '아침 여유 만끽러',
+        roast: '일찍 일어나지만 스누즈도 즐기고, 아침을 느긋하게 보내는 타입.',
+        desc: '아침 자연광 아래에서 하루를 시작하는 얼리버드이지만, 서두르지 않고 스누즈 몇 번을 즐겨요. 그날 기분에 따라 아침을 꾸려 나가는 여유 만점 아침형이에요.',
+        traits: [
+          '아침 8시쯤 눈이 떠도, 스누즈를 누르며 한참을 침대와 사이좋게 지내요.',
+          '아침 준비 순서가 그날 기분대로라 매일이 조금씩 달라요.',
+          '중요한 일은 오전에 끝내는 편이라 오후는 마음이 가벼워요.'
+        ],
+        tip: '여유를 즐기되 나갈 시간만 정해 두세요. 알람을 10분 앞당기면 서두를 일이 없어요.',
+        buddy: '새벽 즉흥 산책러 (얼리버드·단번기상·즉흥파) — 둘 다 아침형이라 같이 아침 산책이나 카페 나들이가 잘 맞아요.',
+        avoid: '밤의 루틴 설계자 (올빼미·단번기상·루틴파) — 내 느긋한 아침을 "시간 낭비"라고 할 수 있어요. 아침 계획은 각자 세워요.'
+      },
+      njr: {
+        emoji: '🦉',
+        name: '밤의 루틴 설계자',
+        roast: '밤늦게까지 깨어 있지만, 아침 준비는 계획대로 착착 해내는 타입.',
+        desc: '진짜 집중은 밤에 오는 올빼미인데, 아침 알람은 한 번에 끄고 일어나요. 일어난 뒤엔 세수 → 물 한 잔 → 스트레칭의 루틴을 그대로 지켜서, 밤의 자유와 아침의 질서를 동시에 챙기는 타입이에요.',
+        traits: [
+          '밤 10시~새벽 1시가 황금 시간. 그런데 아침 알람은 1개로도 일어나요.',
+          '아침 준비는 늘 같은 순서. 졸려도 루틴만은 어기지 않아요.',
+          '전날 밤에 내일 아침 계획을 적어 두고 자는 편이에요.'
+        ],
+        tip: '중요한 약속은 오전보다 점심 이후로 잡고, 밤 작업은 한 시간 일찍 마무리해 보세요.',
+        buddy: '알람 한 방 올빼미 (올빼미·단번기상·즉흥파) — 둘 다 밤형이지만 아침엔 알람 한 번에 일어나요. 오전 약속을 함께 지킬 수 있는 짝.',
+        avoid: '아침 여유 만끽러 (얼리버드·스누즈·즉흥파) — 내가 밤샘 작업을 하면 아침부터 시끌벅적할 수 있어요. 아침엔 서로 조용히 지내요.'
+      },
+      njf: {
+        emoji: '🎧',
+        name: '알람 한 방 올빼미',
+        roast: '늦게 자도 알람 한 번에 벌떡, 아침은 그때그때 흘러가는 타입.',
+        desc: '밤이 황금 시간이라 늦게 잠들지만, 아침 알람은 한 번에 끄고 일어나는 올빼미예요. 일어난 뒤엔 그날 기분 따라 아침을 꾸리며, 계획 없이도 나름대로 하루를 굴려 나가는 타입이에요.',
+        traits: [
+          '밤 11시부터 집중이 확 올라서, 자정 넘어 아이디어가 쏟아져요.',
+          '아침 알람은 1개. 울리면 눈을 비비고 바로 일어나요.',
+          '아침 준비가 그날마다 달라서, 문을 나서기 직전까지 뭐 할지 몰라요.'
+        ],
+        tip: '일어나자마자 햇빛을 쬐고 물 한 잔을 마시면, 올빼미 몸도 조금 빨리 깨어나요.',
+        buddy: '밤의 루틴 설계자 (올빼미·단번기상·루틴파) — 둘 다 밤형이라 밤 수다가 끝이 없어요. 내가 즉흥을 더하면 아침은 금세 정리돼요.',
+        avoid: '아침 루틴 마스터 (얼리버드·단번기상·루틴파) — 아침 6시 "루틴 같이 하자"는 제안이 숨 막힐 수 있어요. 오후에 만나요.'
+      },
+      nsr: {
+        emoji: '🛌',
+        name: '스누즈 반복 정리러',
+        roast: '올빼미라 아침엔 스누즈가 필수, 그래도 챙길 건 다 챙기는 타입.',
+        desc: '밤이 좋아 늦게 자는 올빼미라 아침에는 스누즈를 여러 번 눌러요. 하지만 일단 일어나면 챙길 루틴은 차분히 해내는, 느긋하지만 야무진 아침을 보내는 타입이에요.',
+        traits: [
+          '점심 즈음에야 진짜 하루가 시작되지만, 알람 4~5개로 꼭 일어나요.',
+          '일어난 뒤엔 정해 둔 순서대로 세수 → 물 한 잔 → 아침 챙기기.',
+          '전날 밤에 아침 계획을 메모해 두면 그날 하루가 훨씬 수월해요.'
+        ],
+        tip: '밤 작업은 30분 일찍 마치고, 알람은 기상 시간보다 10분 늦춰 한 번에 일어나는 연습을 해 보세요.',
+        buddy: '스누즈 루틴 장인 (얼리버드·스누즈·루틴파) — 둘 다 스누즈는 좋아하지만 챙길 루틴은 꼭 지켜요. 서로 눈치 안 보이는 최고의 아침 짝.',
+        avoid: '새벽 즉흥 산책러 (얼리버드·단번기상·즉흥파) — 아침부터 "지금 나가자"고 하는 친구에게 기가 빨릴 수 있어요. 전날 밤에 계획을 정해 두면 편해요.'
+      },
+      nsf: {
+        emoji: '🌙',
+        name: '밤샘 자유 영혼',
+        roast: '밤이 좋고 아침은 느긋, 내 멋대로 흘러가는 하루를 보내는 타입.',
+        desc: '밤 늦게까지 깨어서 아이디어를 쏟아내는 올빼미에, 스누즈는 기본이고 아침 계획은 그때그때 정해요. 스스로도 아침에 약하다는 걸 알지만, 밤의 자유만큼은 누구에게도 양보 못 하는 타입이에요.',
+        traits: [
+          '자정이 넘어야 진짜 내 시간. 새벽 1~2시가 제일 행복해요.',
+          '아침 알람은 여러 개, 그마저도 눈 감고 끄기 일쑤예요.',
+          '아침 준비는 기분 따라 자유롭게, 정해진 순서는 없어요.'
+        ],
+        tip: '중요한 일정은 오후로 잡고, 재워 두는 알람은 침대에서 멀리 두면 확실히 일어나요.',
+        buddy: '스누즈 반복 정리러 (올빼미·스누즈·루틴파) — 둘 다 아침엔 느긋해요. 친구가 챙겨 주는 루틴에 나도 슬쩍 따라가게 돼요.',
+        avoid: '아침 루틴 마스터 (얼리버드·단번기상·루틴파) — 아침 6시에 벌떡 일어나는 루틴을 같이 하자는 말은 숨이 막혀요. 밤 산책으로 만나요.'
+      }
+    };
+
+    /* ---------- 3축 게이지 설정 (코드 글자 순서: 피크 e/n · 기상 j/s · 준비 r/f) ---------- */
+    var AXES = [
+      { title: '에너지 피크', strong: 74, poles: { e: '얼리버드형', n: '올빼미형' } },
+      { title: '기상 방식', strong: 78, poles: { j: '단번기상형', s: '스누즈형' } },
+      { title: '아침 준비', strong: 72, poles: { r: '루틴파', f: '즉흥파' } }
+    ];
+
+    function hasType(code) {
+      return Object.prototype.hasOwnProperty.call(TYPES, code);
+    }
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenQuiz = document.getElementById('screen-quiz');
+    var screenResult = document.getElementById('screen-result');
+    var startBtn = document.getElementById('start-btn');
+    var prevBtn = document.getElementById('prev-btn');
+    var quizStep = document.getElementById('quiz-step');
+    var progressEl = document.getElementById('progress');
+    var progressBar = document.getElementById('progress-bar');
+    var quizBody = document.getElementById('quiz-body');
+    var questionEl = document.getElementById('question-text');
+    var optionsEl = document.getElementById('options');
+
+    var resultKicker = document.getElementById('result-kicker');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultName = document.getElementById('result-name');
+    var resultRoast = document.getElementById('result-roast');
+    var resultDesc = document.getElementById('result-desc');
+    var resultGauges = document.getElementById('result-gauges');
+    var resultTraits = document.getElementById('result-traits');
+    var resultTip = document.getElementById('result-tip');
+    var resultBuddy = document.getElementById('result-buddy');
+    var resultAvoid = document.getElementById('result-avoid');
+
+    var copyBtn = document.getElementById('copy-btn');
+    var retryBtn = document.getElementById('retry-btn');
+    var toastEl = document.getElementById('toast');
+
+    var current = 0;
+    var answers = [];
+    var lastCode = null;
+    var toastTimer = null;
+
+    /* ---------- 화면 전환 ---------- */
+    function showScreen(el) {
+      [screenStart, screenQuiz, screenResult].forEach(function (s) {
+        s.hidden = s !== el;
+        s.classList.remove('is-active');
+      });
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 질문 렌더링 ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      var step = current + 1;
+
+      quizStep.textContent = 'Q' + step + ' / ' + QUESTIONS.length;
+      progressBar.style.width = (step / QUESTIONS.length * 100) + '%';
+      progressEl.setAttribute('aria-valuenow', String(step));
+      progressEl.setAttribute('aria-valuetext', step + ' / ' + QUESTIONS.length + ' 문항');
+      prevBtn.disabled = current === 0;
+
+      questionEl.textContent = q.q;
+      optionsEl.textContent = '';
+
+      q.options.forEach(function (opt, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option' + (answers[current] === i ? ' is-selected' : '');
+        btn.setAttribute('data-index', String(i));
+
+        var badge = document.createElement('span');
+        badge.className = 'option-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = i === 0 ? 'A' : 'B';
+
+        var label = document.createElement('span');
+        label.className = 'option-text';
+        label.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          chooseAnswer(i);
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      quizBody.classList.remove('is-entering');
+      void quizBody.offsetWidth;
+      quizBody.classList.add('is-entering');
+
+      try { questionEl.focus({ preventScroll: true }); } catch (e) { questionEl.focus(); }
+    }
+
+    function chooseAnswer(i) {
+      answers[current] = i;
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        showResult(computeCode(answers), false);
+      }
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (current > 0) {
+        current -= 1;
+        renderQuestion();
+      }
+    });
+
+    /* ---------- 점수 계산 ---------- */
+    function computeCode(list) {
+      var counts = { e: 0, n: 0, j: 0, s: 0, r: 0, f: 0 };
+      var lastC = null;
+
+      for (var idx = 0; idx < QUESTIONS.length; idx++) {
+        var q = QUESTIONS[idx];
+        var choice = list[idx];
+        var opt = q.options[choice];
+        if (!opt) continue;
+        counts[opt.pole] += 1;
+        if (q.axis === 'C') lastC = opt.pole;
+      }
+
+      var a1 = counts.e > counts.n ? 'e' : 'n';
+      var b1 = counts.j > counts.s ? 'j' : 's';
+      var c1;
+      if (counts.r > counts.f) {
+        c1 = 'r';
+      } else if (counts.f > counts.r) {
+        c1 = 'f';
+      } else {
+        /* C축은 2문항이라 동점이면 마지막 C축 선택으로 결정 */
+        c1 = lastC || 'r';
+      }
+      return a1 + b1 + c1;
+    }
+
+    function axesFromCode(code) {
+      var out = [];
+      for (var i = 0; i < AXES.length; i++) {
+        out.push(AXES[i].poles[code.charAt(i)]);
+      }
+      return out;
+    }
+
+    /* ---------- 3축 막대 게이지 ---------- */
+    function renderGauges(code) {
+      resultGauges.textContent = '';
+      for (var i = 0; i < AXES.length; i++) {
+        var ax = AXES[i];
+        var onPole = code.charAt(i);
+        var offPole = null;
+        for (var k in ax.poles) {
+          if (Object.prototype.hasOwnProperty.call(ax.poles, k) && k !== onPole) offPole = k;
+        }
+        var onLabel = ax.poles[onPole];
+        var offLabel = ax.poles[offPole];
+        var pct = ax.strong;
+        var offPct = 100 - pct;
+
+        var li = document.createElement('li');
+        li.className = 'axis-gauge';
+
+        var top = document.createElement('div');
+        top.className = 'axis-gauge-top';
+        var nameEl = document.createElement('span');
+        nameEl.className = 'axis-gauge-name';
+        nameEl.textContent = ax.title;
+        var pickEl = document.createElement('span');
+        pickEl.className = 'axis-gauge-pick';
+        pickEl.textContent = onLabel + ' ' + pct + '%';
+        top.appendChild(nameEl);
+        top.appendChild(pickEl);
+
+        var bar = document.createElement('div');
+        bar.className = 'axis-gauge-bar';
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', ax.title + ': ' + onLabel + ' ' + pct + '%, ' + offLabel + ' ' + offPct + '%');
+        var fill = document.createElement('span');
+        fill.className = 'axis-gauge-fill';
+        fill.style.width = pct + '%';
+        bar.appendChild(fill);
+
+        var ends = document.createElement('div');
+        ends.className = 'axis-gauge-ends';
+        var onEnd = document.createElement('span');
+        onEnd.className = 'is-on';
+        onEnd.textContent = onLabel;
+        var offEnd = document.createElement('span');
+        offEnd.textContent = offLabel + ' ' + offPct + '%';
+        ends.appendChild(onEnd);
+        ends.appendChild(offEnd);
+
+        li.appendChild(top);
+        li.appendChild(bar);
+        li.appendChild(ends);
+        resultGauges.appendChild(li);
+      }
+    }
+
+    /* ---------- 결과 표시 ---------- */
+    function showResult(code, fromShare) {
+      if (!hasType(code)) return;
+      var type = TYPES[code];
+
+      lastCode = code;
+      resultKicker.textContent = fromShare ? '공유된 아침 캐릭터' : '나의 아침 캐릭터는';
+      resultEmoji.textContent = type.emoji;
+      resultName.textContent = type.name;
+      resultRoast.textContent = type.roast;
+      resultDesc.textContent = type.desc;
+
+      renderGauges(code);
+
+      resultTraits.textContent = '';
+      type.traits.forEach(function (trait) {
+        var li = document.createElement('li');
+        li.textContent = trait;
+        resultTraits.appendChild(li);
+      });
+
+      resultTip.textContent = type.tip;
+      resultBuddy.textContent = type.buddy;
+      resultAvoid.textContent = type.avoid;
+
+      retryBtn.textContent = fromShare ? '나도 테스트 해보기' : '다시 해보기';
+
+      showScreen(screenResult);
+      try { resultName.focus({ preventScroll: true }); } catch (e) { resultName.focus(); }
+    }
+
+    /* ---------- 시작 / 다시 해보기 ---------- */
+    function startQuiz() {
+      current = 0;
+      answers = [];
+      showScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    startBtn.addEventListener('click', function () {
+      startQuiz();
+    });
+
+    retryBtn.addEventListener('click', function () {
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) { /* file:// 등에서는 무시 */ }
+      }
+      startQuiz();
+    });
+
+    /* ---------- 복사 / 공유 ---------- */
+    function buildShareText(code) {
+      var type = TYPES[code];
+      var base = window.location.href.split('#')[0].split('?')[0];
+      var link = base + '?type=' + code;
+      return [
+        '🌅 내 수면·아침 루틴 테스트 결과',
+        '나의 아침 캐릭터: ' + type.emoji + ' ' + type.name,
+        '“' + type.roast + '”',
+        axesFromCode(code).join(' · '),
+        '🍯 아침 꿀팁: ' + type.tip,
+        '💞 찰떡 룸메이트: ' + type.buddy,
+        '',
+        '👉 하루놀이터에서 나도 해보기: ' + link
+      ].join('\n');
+    }
+
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!lastCode) return;
+      copyText(buildShareText(lastCode), function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    /* ---------- 공유 링크(?type=code)로 바로 결과 보기 ---------- */
+    (function initFromUrl() {
+      var code = null;
+      try {
+        code = new URLSearchParams(window.location.search).get('type');
+      } catch (e) {
+        code = null;
+      }
+      if (typeof code === 'string') code = code.trim().toLowerCase();
+      if (code && hasType(code)) {
+        showResult(code, true);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
