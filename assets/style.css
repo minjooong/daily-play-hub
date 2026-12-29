@@ -1659,6 +1659,200 @@ img {
   justify-self: center;
 }
 
+/* ---------- 사칙연산 스피드 테스트 게임 ---------- */
+
+.ms-play {
+  display: grid;
+  gap: 10px;
+}
+
+.ms-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ms-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #F4E3CC;
+  border-radius: 14px;
+  background: #FFF6EA;
+}
+
+.ms-stat-label {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ms-value {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ms-time,
+.ms-score,
+.ms-combo {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-combo.is-hot {
+  color: #C2410C;
+  animation: cs-pulse 0.28s ease;
+}
+
+.ms-time.is-penalty {
+  color: #B42318;
+  animation: cs-pulse 0.3s ease;
+}
+
+.ms-timebar {
+  height: 10px;
+  border-radius: 999px;
+  background: #F5E9DA;
+  overflow: hidden;
+}
+
+.ms-timebar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #FFB35C, #FF6B4A);
+  transition: width 0.12s linear;
+}
+
+.ms-question {
+  display: grid;
+  gap: 4px;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(130px, 24vh, 190px);
+  padding: 18px 16px;
+  border-radius: 24px;
+  background: #23262F;
+  color: #FFFFFF;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ms-q-label {
+  color: #9AA3B2;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ms-expr {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ms-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  padding: 12px 8px 10px;
+  border: 2px solid #F0D9B8;
+  border-radius: 18px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: clamp(1.4rem, 7vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.ms-choice::before {
+  content: attr(data-key);
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: #A89680;
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ms-choice:active {
+  transform: scale(0.96);
+}
+
+.ms-choice.is-correct {
+  border-color: #16A34A;
+  background: #DCFCE7;
+  color: #14532D;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  animation: cs-pop 0.16s ease-out;
+}
+
+.ms-choice.is-wrong {
+  border-color: #DC2626;
+  background: #FEE2E2;
+  color: #991B1B;
+  animation: cs-shake 0.26s ease;
+}
+
+.ms-feedback {
+  min-height: 22px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.ms-feedback.is-good {
+  color: #15803D;
+}
+
+.ms-feedback.is-bad {
+  color: #B42318;
+}
+
+.ms-play > .btn {
+  justify-self: center;
+}
+
 /* ---------- 토스트 ---------- */
 
 .toast {
