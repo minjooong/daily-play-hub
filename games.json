@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "items": [
+    {
+      "id": "food-style",
+      "title": "내 음식 취향 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 미식 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "🍜",
+      "path": "tests/food-style/index.html",
+      "minutes": 1,
+      "date": "2026-12-30",
+      "isNew": true,
+      "tags": [
+        "음식",
+        "취향",
+        "맛집",
+        "MBTI"
+      ]
+    },
     {
       "id": "math-speed",
       "title": "사칙연산 스피드 테스트",
@@ -29,7 +47,7 @@
       "path": "tests/morning-routine/index.html",
       "minutes": 1,
       "date": "2026-12-28",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "수면",
         "아침루틴",

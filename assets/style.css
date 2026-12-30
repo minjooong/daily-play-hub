@@ -1009,6 +1009,20 @@ img {
   line-height: 1.58;
 }
 
+.result-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--mint-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.result-box--warn .result-link {
+  color: var(--brand-ink);
+}
+
 .result-actions {
   display: grid;
   gap: 10px;
