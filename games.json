@@ -2,6 +2,24 @@
   "updatedAt": "2027-01-01",
   "items": [
     {
+      "id": "jamo-wordle",
+      "title": "자모 워들 (한글 6자모 퍼즐)",
+      "subtitle": "6개의 한글 자모를 조합해 단어를 맞혀요! 오늘의 단어 & 무한 연습",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🟩",
+      "path": "games/jamo-wordle/index.html",
+      "minutes": 1,
+      "date": "2027-01-01",
+      "isNew": true,
+      "tags": [
+        "워들",
+        "한글",
+        "자모",
+        "퍼즐"
+      ]
+    },
+    {
       "id": "apple-ten",
       "title": "사과게임 10 (드래그 퍼즐)",
       "subtitle": "드래그해서 합이 10이면 팡! 120초 타임어택 중독성 레전드",
@@ -29,7 +47,7 @@
       "path": "tests/stress-style/index.html",
       "minutes": 1,
       "date": "2027-01-01",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "스트레스",
         "멘탈관리",

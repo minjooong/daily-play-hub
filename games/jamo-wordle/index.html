@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>자모 워들 (한글 6자모 퍼즐) — 하루놀이터</title>
+  <meta name="description" content="6개의 한글 자모를 조합해 숨은 단어를 맞혀요! 한국 시간 자정마다 바뀌는 오늘의 단어와 끝없이 이어지는 무한 연습, 🟩🟨⬜ 결과 공유까지. 자모 6개, 6번의 기회!">
+  <meta name="theme-color" content="#FFF3E2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="하루놀이터">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="자모 워들 (한글 6자모 퍼즐) — 하루놀이터">
+  <meta property="og:description" content="자모 6개를 조합해 단어를 맞혀요! 매일 바뀌는 오늘의 단어 & 무한 연습">
+  <meta property="og:image" content="https://daily-play-hub.pages.dev/assets/og-jamo-wordle.png">
+  <meta property="og:url" content="https://daily-play-hub.pages.dev/games/jamo-wordle/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://daily-play-hub.pages.dev/games/jamo-wordle/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-tool page-game page-jamo">
+  <div class="shell tool-shell">
+    <header class="tool-header">
+      <a class="back-link" href="../../index.html">← 하루놀이터</a>
+      <span class="brand-chip brand-chip--game">🟩 미니게임</span>
+    </header>
+
+    <!-- AD_SLOT_TOP -->
+
+    <main id="main">
+      <article class="play-card" id="game-card">
+        <!-- 시작 화면 -->
+        <section class="screen is-active" id="screen-start" aria-labelledby="game-title">
+          <div class="tool-hero">
+            <span class="tool-emoji" aria-hidden="true">🟩</span>
+            <h1 id="game-title">자모 워들 (한글 6자모 퍼즐)</h1>
+            <p class="tool-sub"><b>6개의 자모</b>를 조합해 숨은 한글 단어를 맞혀요! 매일 바뀌는 <b>오늘의 단어</b>와 끝없는 <b>무한 연습</b>.</p>
+            <p class="jw-daily-label" id="daily-label">오늘의 단어 #1 · 2027-01-01</p>
+            <ol class="how-list">
+              <li><span>정답은 자모가 정확히 <b>6개</b>인 한글 단어! 화면의 초성 14자·중성 12자·종성 14자 키보드로 조합해요.</span></li>
+              <li><span>6칸을 자모로 채우고 <b>엔터</b>! 실제 단어가 아니면 사전에 없다고 알려 줘요.</span></li>
+              <li><span><b>초록</b>=정확한 자리, <b>노랑</b>=다른 자리, <b>회색</b>=없는 자모. <b>6번</b> 안에 맞히면 끝!</span></li>
+              <li><span>오늘의 단어는 <b>한국 시간 자정</b>에 바뀌고 연속 기록이 쌓여요. <b>무한 연습</b>으로 감각을 이어 가요.</span></li>
+            </ol>
+            <p class="best-line" id="start-best" hidden>🔥 연속 <b id="start-streak">0</b>일 · 최고 <b id="start-max">0</b>일</p>
+            <div class="jw-mode-actions">
+              <button class="btn btn-primary btn-xl" id="daily-btn" type="button">오늘의 단어 시작 🟩</button>
+              <button class="btn btn-soft btn-xl" id="infinite-btn" type="button">무한 연습 시작 ♾️</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 플레이 화면 -->
+        <section class="screen" id="screen-play" aria-label="자모 워들 플레이" hidden>
+          <div class="jw-play">
+            <div class="jw-topbar">
+              <span class="jw-mode-chip" id="mode-chip">오늘의 단어 #1</span>
+              <span class="jw-attempt" id="attempt-label">1 / 6</span>
+              <div class="jw-top-actions">
+                <button class="btn btn-soft btn-small jw-sound-btn" id="sound-btn" type="button" aria-pressed="true">🔊 소리 ON</button>
+                <button class="btn btn-ghost btn-small" id="quit-btn" type="button">그만하기</button>
+              </div>
+            </div>
+            <div class="jw-preview" aria-live="polite">
+              <span class="jw-preview-label">지금 조합한 글자</span>
+              <b class="jw-preview-word" id="preview-word">–</b>
+              <span class="jw-preview-jamo" id="preview-jamo">· · · · · ·</span>
+            </div>
+            <div class="jw-board-wrap">
+              <div class="jw-board" id="board" role="application" aria-label="6칸 자모 보드, 자모 6개를 채워 단어를 맞히세요"></div>
+            </div>
+            <p class="jw-message" id="jw-message" aria-live="polite"></p>
+            <div class="jw-keys" aria-label="한글 자모 키보드">
+              <div class="jw-key-row jw-key-row--consonants" id="keys-consonants"></div>
+              <div class="jw-key-row jw-key-row--vowels" id="keys-vowels"></div>
+              <div class="jw-key-actions">
+                <button class="jw-key jw-key--wide" id="key-backspace" type="button">⌫ 지우기</button>
+                <button class="jw-key jw-key--wide" id="key-enter" type="button">⏎ 엔터</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section class="screen" id="screen-result" aria-labelledby="result-tier" hidden>
+          <div class="result-card">
+            <div class="jw-fx" id="fx-layer" aria-hidden="true"></div>
+            <p class="result-kicker" id="result-kicker">오늘의 단어 #1</p>
+            <div class="result-emoji" id="result-emoji" aria-hidden="true">👑</div>
+            <h2 class="result-name" id="result-tier" tabindex="-1">한글 신</h2>
+            <p class="result-roast" id="result-desc"></p>
+            <p class="result-summary" id="result-summary"></p>
+            <div class="jw-answer-box">
+              <span class="jw-answer-label">정답</span>
+              <b class="jw-answer-word" id="result-answer">바나나</b>
+              <span class="jw-answer-jamo" id="result-answer-jamo">ㅂ ㅏ ㄴ ㅏ ㄴ ㅏ</span>
+            </div>
+            <span class="new-best" id="new-record" hidden>🏆 최고 연속 기록 갱신!</span>
+            <pre class="jw-share-emoji" id="share-emoji" aria-label="결과 이모지 그리드"></pre>
+
+            <div class="result-section">
+              <h3 class="result-h">내 기록 (오늘의 단어 기준)</h3>
+              <ul class="jw-stats-grid" aria-label="내 기록">
+                <li><span class="jw-stat-label">플레이</span><b class="jw-stat-value" id="stat-played">0</b></li>
+                <li><span class="jw-stat-label">성공률</span><b class="jw-stat-value" id="stat-winrate">0%</b></li>
+                <li><span class="jw-stat-label">현재 연속</span><b class="jw-stat-value" id="stat-streak">0</b></li>
+                <li><span class="jw-stat-label">최고 연속</span><b class="jw-stat-value" id="stat-max">0</b></li>
+              </ul>
+              <h3 class="result-h">시도 분포</h3>
+              <ul class="jw-dist" id="dist-list" aria-label="시도 횟수 분포"></ul>
+              <p class="jw-practice-line" id="stat-practice">♾️ 무한 연습 정답 0판</p>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">결과 공유하기 📋</button>
+              <button class="btn btn-primary" id="next-btn" type="button" hidden>다음 문제 →</button>
+              <button class="btn btn-soft" id="to-infinite-btn" type="button">무한 연습 도전 ♾️</button>
+              <button class="btn btn-soft" id="mode-btn" type="button">모드 선택으로</button>
+              <a class="btn btn-ghost" href="../../index.html">허브로 돌아가기 →</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- AD_SLOT_BOTTOM -->
+
+      <section class="info-section" aria-labelledby="about-game-title">
+        <h2 id="about-game-title">자모 워들 (한글 6자모 퍼즐)은?</h2>
+        <p><b>자모 워들</b>은 한글 단어를 <b>초성·중성·종성 자모 6개</b>로 쪼개 맞히는 한글 워들 스타일 퍼즐 게임이에요. 예를 들어 정답이 <b>바나나</b>라면 <b>ㅂㅏㄴㅏㄴㅏ</b> 여섯 자모가 되고, <b>김밥</b>은 <b>ㄱㅣㅁㅂㅏㅂ</b> 여섯 자모가 돼요. 화면 아래 한글 자모 키보드(초성 14자 · 중성 12자 · 종성 14자)를 눌러 6칸을 채우고 엔터를 누르면, 자리와 포함 여부를 <b>초록(정확한 자리) · 노랑(다른 자리) · 회색(없는 자모)</b>으로 알려 줘요. <b>6번의 기회</b> 안에 단어를 맞히면 성공! 매일 한국 시간 자정에 바뀌는 <b>오늘의 단어</b>와, 끝없이 다음 문제가 이어지는 <b>무한 연습</b> 두 가지 모드가 있어요. 결과는 <b>🟩🟨⬜ 이모지 그리드</b>로 복사해 친구에게 공유할 수 있고, 플레이 기록은 이 기기의 브라우저에만 저장돼요.</p>
+
+        <h3>게임 방법</h3>
+        <ol>
+          <li><b>오늘의 단어 시작</b>을 누르면 오늘의 6자모 단어가 준비돼요. <b>무한 연습</b>은 바로 다음 문제로 계속 이어져요.</li>
+          <li>화면의 자모 키보드(또는 PC 자판의 두벌식 키)로 <b>자모 6개</b>를 차례로 눌러요. 입력하는 동안 위쪽 <b>지금 조합한 글자</b>에 완성형 한글이 미리 보여요.</li>
+          <li><b>엔터</b>를 누르면 판정! 실제 사전에 있는 단어가 아니면 <b>사전에 없는 단어예요</b> 안내가 나오고 기회는 차감되지 않아요.</li>
+          <li>타일이 뒤집히며 <b>초록</b>(정확한 자리) · <b>노랑</b>(다른 자리에 있음) · <b>회색</b>(없음)으로 바뀌어요. 같은 자모가 두 번 들어간 단어는 <b>개수만큼만</b> 정확하게 판정해요.</li>
+          <li>6번 안에 맞히면 <b>5단계 티어</b>가 정해지고, 오늘의 단어는 <b>연속 기록</b>이 쌓여요. 6번을 모두 쓰면 <b>아깝다 다음 판!</b>과 함께 정답이 공개돼요.</li>
+          <li>결과 화면에서 <b>결과 공유하기</b>를 누르면 이모지 그리드와 링크가 복사돼요. <b>시도 분포</b>와 성공률도 함께 확인해 보세요.</li>
+        </ol>
+
+        <h3>자모 규칙 — 이 게임에서 쓰는 자모</h3>
+        <ul>
+          <li><b>초성(14자):</b> ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ (쌍자음 ㄲㄸㅃㅆㅉ 제외)</li>
+          <li><b>중성(12자):</b> ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ ㅐ ㅔ (이중모음 ㅘㅙㅚㅝㅞㅟㅢㅒㅖ 제외)</li>
+          <li><b>종성(14자):</b> 받침 없는 경우 + 위 기본 자음 14자 (겹받침 ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ 제외)</li>
+          <li>예: <b>바나나</b> = ㅂㅏㄴㅏㄴㅏ (6) · <b>김밥</b> = ㄱㅣㅁㅂㅏㅂ (6) · <b>당근</b> = ㄷㅏㅇㄱㅡㄴ (6) · <b>고구마</b> = ㄱㅗㄱㅜㅁㅏ (6)</li>
+          <li>6자모가 아닌 단어는 나오지 않아요. 예: <b>사과</b>는 ㅅㅏㄱㅗ(4), <b>호랑이</b>는 ㅎㅗㄹㅏㅇㅇㅣ(7), <b>라면</b>은 ㄹㅏㅁㅕㄴ(5)이라 제외!</li>
+        </ul>
+
+        <h3>공략 꿀팁</h3>
+        <ul>
+          <li><b>첫 수는 모음이 겹치지 않는 단어로.</b> 노란 타일이 많이 나오는 단어를 넣으면 어떤 자모가 들어 있는지 빨리 드러나요.</li>
+          <li><b>초록이 안 나와도 정상.</b> 노랑 자모의 위치만 바꿔 보는 것만으로도 정답이 금방 좁혀져요.</li>
+          <li><b>같은 자모 개수를 세세요.</b> 정답에 ㅏ가 하나뿐이면 입력에 ㅏ가 두 번 있을 때 하나는 회색으로 처리돼요. 자모 개수가 곧 힌트!</li>
+          <li><b>미리보기를 활용하세요.</b> 입력 중 위쪽에 완성형 한글이 보이니, 내가 어떤 단어를 만들고 있는지 바로 확인할 수 있어요.</li>
+          <li><b>PC에서는 두벌식 자판 그대로.</b> Q=ㅂ, W=ㅈ, E=ㄷ, R=ㄱ … 두벌식 배열로 누르면 자모가 입력되고, Enter·Backspace도 그대로 써요.</li>
+        </ul>
+
+        <h3>자모 워들 티어 기준</h3>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">티어</th>
+                <th scope="col">맞힌 횟수</th>
+                <th scope="col">한 줄 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>👑 한글 신</td>
+                <td>1~2번</td>
+                <td>두 번 안에 척척! 자모 감각이 신의 경지에 올랐어요</td>
+              </tr>
+              <tr>
+                <td>🧠 단어 천재</td>
+                <td>3번</td>
+                <td>세 번 만에 딱! 머릿속 사전이 아주 촘촘하네요</td>
+              </tr>
+              <tr>
+                <td>✨ 센스 장인</td>
+                <td>4번</td>
+                <td>네 번 만에 클리어! 초록·노랑 단서를 기가 막히게 썼어요</td>
+              </tr>
+              <tr>
+                <td>😎 턱걸이 생존</td>
+                <td>5번</td>
+                <td>아슬아슬하게 살아남았어요. 다음 판은 더 빨리 맞힐 수 있어요</td>
+              </tr>
+              <tr>
+                <td>🎉 기적의 클리어</td>
+                <td>6번</td>
+                <td>마지막 기회를 놓치지 않았어요! 이게 바로 반전의 손맛</td>
+              </tr>
+              <tr>
+                <td>💪 아깝다 다음 판!</td>
+                <td>6번 실패</td>
+                <td>정답이 코앞이었어요. 무한 연습으로 감각을 데우고 다시 도전</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>티어는 정답을 맞힌 <b>시도 횟수</b>로 정해져요. 예를 들어 2번 만에 맞히면 한글 신, 4번 만에 맞히면 센스 장인이에요. 오늘의 단어는 하루에 한 번, <b>한국 시간 자정</b>에 새 단어로 바뀌어요.</p>
+
+        <h3>자주 묻는 질문</h3>
+        <details class="jw-faq">
+          <summary>오늘의 단어는 언제 바뀌나요?</summary>
+          <p>한국 시간(KST) <b>자정</b>에 바뀌어요. 같은 날에는 모든 사람이 같은 오늘의 단어로 플레이하게 돼요. 오늘의 단어는 한 번 마치면 결과 화면에서 다시 볼 수 있고, 새로운 단어는 내일 자정에 열려요.</p>
+        </details>
+        <details class="jw-faq">
+          <summary>사전에 없는 단어라고 나와요.</summary>
+          <p>이 게임은 자모 6개로 이루어진 실제 한국어 명사 <b>600여 단어</b>를 사전으로 사용해요. 띄어쓰기 없는 명사만 넣을 수 있고, 6자모가 아닌 단어(예: 사과, 호랑이)나 사전에 없는 조합은 기회를 차감하지 않고 안내만 해요.</p>
+        </details>
+        <details class="jw-faq">
+          <summary>같은 자모가 두 번 들어가면 어떻게 판정되나요?</summary>
+          <p>워들 정석 방식으로 <b>정확한 자리(초록)를 먼저</b> 확정한 뒤, 남은 자모 개수만큼만 노랑으로 판정해요. 예를 들어 정답에 ㅏ가 1개인데 입력에 ㅏ가 2개라면, 자리가 맞는 하나만 초록(또는 먼저 하나만 노랑)이고 나머지는 회색이 돼요.</p>
+        </details>
+        <details class="jw-faq">
+          <summary>연속 기록은 어떻게 쌓이나요?</summary>
+          <p>오늘의 단어를 맞히면 <b>연속 일수</b>가 1 늘어나고, 어제에 이어 오늘도 맞히면 연속이 이어져요. 하루를 건너뛰거나 오늘의 단어를 못 맞히면 연속이 0으로 돌아가요. 무한 연습은 오늘의 단어 기록과 따로 <b>연습 정답 수</b>로 세어요.</p>
+        </details>
+        <details class="jw-faq">
+          <summary>PC에서도 할 수 있나요?</summary>
+          <p>네! PC에서는 두벌식 자판으로 자모를 입력할 수 있어요. <b>Q=ㅂ, W=ㅈ, E=ㄷ, R=ㄱ, T=ㅅ, Y=ㅛ, U=ㅕ, I=ㅑ, O=ㅐ, P=ㅔ, A=ㅁ, S=ㄴ, D=ㅇ, F=ㄹ, G=ㅎ, H=ㅗ, J=ㅓ, K=ㅏ, L=ㅣ, Z=ㅋ, X=ㅌ, C=ㅊ, V=ㅍ, B=ㅠ, N=ㅜ, M=ㅡ</b>이고, Enter로 제출, Backspace로 지워요.</p>
+        </details>
+
+        <h3>주의사항</h3>
+        <ul>
+          <li>이 게임은 재미로 즐기는 미니게임이에요. 티어와 기록은 가볍게 봐 주세요.</li>
+          <li>진행 중인 오늘의 단어, 연속 기록, 시도 분포, 소리 설정은 이 브라우저에만 저장되고 다른 곳으로 전송되지 않아요.</li>
+          <li>브라우저 저장 공간이 막힌 환경(시크릿 모드 등)에서는 기록이 저장되지 않을 수 있지만 게임은 정상 진행돼요.</li>
+          <li>화면을 닫았다가 다시 열어도 오늘의 단어는 이어서 할 수 있어요. 자정이 지나면 새 오늘의 단어가 시작돼요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">하루놀이터</p>
+      <nav class="footer-links" aria-label="사이트 안내">
+        <a href="../../about.html">소개</a>
+        <a href="../../privacy.html">개인정보처리방침</a>
+        <a href="../../contact.html">문의</a>
+      </nav>
+      <p class="footer-note">© 2026 하루놀이터 · 재미로 즐기는 기록이에요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 자모 상수 ---------- */
+    var CHO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+    var JUNG = 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔ';
+    var UNI_CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+    var UNI_JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+    var UNI_JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ',
+      'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+    var CHO_IDX = { 'ㄱ': 0, 'ㄴ': 2, 'ㄷ': 3, 'ㄹ': 5, 'ㅁ': 6, 'ㅂ': 7, 'ㅅ': 9, 'ㅇ': 11, 'ㅈ': 12, 'ㅊ': 14, 'ㅋ': 15, 'ㅌ': 16, 'ㅍ': 17, 'ㅎ': 18 };
+    var VOWEL_IDX = { 'ㅏ': 0, 'ㅐ': 1, 'ㅑ': 2, 'ㅓ': 4, 'ㅔ': 5, 'ㅕ': 6, 'ㅗ': 8, 'ㅛ': 12, 'ㅜ': 13, 'ㅠ': 17, 'ㅡ': 18, 'ㅣ': 20 };
+    var JONG_IDX = { 'ㄱ': 1, 'ㄴ': 4, 'ㄷ': 7, 'ㄹ': 8, 'ㅁ': 16, 'ㅂ': 17, 'ㅅ': 19, 'ㅇ': 21, 'ㅈ': 22, 'ㅊ': 23, 'ㅋ': 24, 'ㅌ': 25, 'ㅍ': 26, 'ㅎ': 27 };
+    var CODE_MAP = {
+      KeyQ: 'ㅂ', KeyW: 'ㅈ', KeyE: 'ㄷ', KeyR: 'ㄱ', KeyT: 'ㅅ', KeyY: 'ㅛ', KeyU: 'ㅕ', KeyI: 'ㅑ', KeyO: 'ㅐ', KeyP: 'ㅔ',
+      KeyA: 'ㅁ', KeyS: 'ㄴ', KeyD: 'ㅇ', KeyF: 'ㄹ', KeyG: 'ㅎ', KeyH: 'ㅗ', KeyJ: 'ㅓ', KeyK: 'ㅏ', KeyL: 'ㅣ',
+      KeyZ: 'ㅋ', KeyX: 'ㅌ', KeyC: 'ㅊ', KeyV: 'ㅍ', KeyB: 'ㅠ', KeyN: 'ㅜ', KeyM: 'ㅡ'
+    };
+    var MAX_TRIES = 6;
+    var SLOT_COUNT = 6;
+
+    /* ---------- 단어 목록 (정답 풀 + 허용 입력 풀) ---------- */
+    var ANSWER_WORDS = ["바나나", "고구마", "토마토", "당근", "설탕", "간장", "달걀", "냉면", "김밥", "족발", "생선", "사이다", "요거트", "토스트", "파스타", "바게트", "소고기", "포도주", "팝콘", "소시지", "바비큐", "코코아", "크래커", "토스터", "생강", "양념", "반찬", "간식", "식탁", "냅킨", "개구리", "너구리", "두더지", "오소리", "기러기", "해파리", "가오리", "코브라", "두루미", "고라니", "재규어", "사파리", "무지개", "소나무", "대나무", "낙엽", "햇빛", "달빛", "별빛", "햇살", "빗물", "천둥", "소나기", "얼음", "동굴", "언덕", "온천", "들판", "단풍", "산맥", "용암", "행성", "식물", "동물", "안경", "신발", "양말", "장갑", "옷장", "책상", "침실", "욕실", "창문", "벽돌", "달력", "카페트", "연필", "공책", "테이프", "스카프", "양복", "정장", "속옷", "잠옷", "칫솔", "배터리", "모니터", "키보드", "마우스", "스피커", "앨범", "포스터", "스티커", "마스크", "급식", "방학", "졸업", "입학", "성적", "정답", "질문", "답변", "반장", "약국", "독감", "은행", "현금", "동전", "용돈", "할인", "볼링", "테니스", "등산", "산책", "캠핑", "운동", "음악", "드라마", "연극", "공연", "코미디", "한글", "피아노", "카메라", "인형", "풍선", "아버지", "어머니", "삼촌", "동생", "남편", "남친", "절친", "경찰", "군인", "탐정", "영웅", "요리사", "얼굴", "심장", "목욕", "입술", "발목", "손목", "손톱", "발톱", "눈물", "눈빛", "웃음", "한숨", "근육", "건강", "행복", "감동", "감정", "생각", "진심", "믿음", "슬픔", "상상", "인생", "행운", "축복", "칭찬", "약속", "결정", "일상", "평생", "순간", "점심", "낮잠", "늦잠", "생일", "명절", "친척", "출근", "만점", "합격", "장난", "농담", "선물", "데이트", "이야기", "비디오", "라디오", "주머니", "시리즈"];
+    var EXTRA_WORDS = ["수제비", "타르트", "소르베", "컵밥", "삼겹", "책장", "타이머", "알람", "밥솥", "바구니", "골목", "촛불", "성냥", "라이터", "볼펜", "전등", "통장", "필름", "전학", "잔돈", "상금", "생신", "연말", "첫날", "당일", "문학", "블록", "복싱", "매니저", "선장", "청년", "인턴", "직장", "직업", "손님", "학생", "선생", "감독", "신랑", "연인", "주니어", "시니어", "운명", "경험", "성공", "목적", "선택", "신경", "걱정", "정신", "불안", "욕심", "감각", "감상", "열정", "결혼", "인간", "종일", "물건", "번역", "음식", "연락", "건물", "별일", "한참", "방법", "안전", "엔진", "출발", "운전", "작업", "발견", "양반", "특별", "훈련", "설명", "실험", "큰일", "행동", "통신", "담당", "방송", "명령", "방향", "집안", "응급", "작동", "일반", "음성", "연결", "현장", "신문", "전문", "연습", "공식", "식당", "능력", "남성", "녹색", "집중", "작년", "본인", "작별", "정상", "갈색", "중간", "출신", "실행", "특정", "작품", "인공", "상담", "승인", "공장", "접속", "진실", "인정", "폭풍", "실력", "분석", "생명", "착륙", "공항", "극장", "공동", "연설", "생존", "충전", "압력", "녹음", "영혼", "금속", "빌딩", "국경", "옆집", "영업", "액션", "승객", "성인", "농장", "장면", "변신", "현실", "책임", "출입", "공간", "협상", "전날", "전송", "검색", "방식", "통증", "반응", "천국", "성질", "독립", "각본", "항공", "짐승", "평균", "법정", "전국", "일정", "방문", "불만", "검정", "중독", "공중", "단독", "입양", "집단", "연속", "역할", "핵심", "궁전", "동작", "증명", "전설", "생물", "장인", "면접", "전통", "샘플", "신입", "음반", "방울", "법률", "절반", "명단", "전달", "인상", "정돈", "현상", "성경", "종족", "정식", "적응", "전용", "등록", "불빛", "변경", "헬멧", "금융", "항복", "물질", "운영", "출장", "목록", "인물", "인식", "연금", "은색", "판단", "언론", "걸음", "장식", "전방", "증상", "복장", "신용", "증인", "신청", "별명", "밤낮", "질병", "전술", "공급", "편집", "국민", "깃발", "집합", "성장", "설정", "성격", "건설", "입력", "신혼", "흥분", "공룡", "반년", "탑승", "잠금", "경력", "각종", "일생", "금색", "영감", "경쟁", "형편", "연장", "변명", "건축", "존경", "영양", "논문", "발음", "훗날", "침묵", "짐작", "상승", "엉망", "입장", "백업", "산업", "만족", "냉동", "캔들", "결론", "탄생", "안정", "법칙", "중심", "명함", "약품", "정글", "목격", "동상", "찬성", "영역", "출연", "참석", "출생", "반복", "등장", "경적", "갑옷", "플랜", "신인", "실망", "옥상", "균형", "점검", "식품", "응답", "연합", "헛간", "물품", "동맹", "순경", "깃털", "경영", "신념", "정면", "영향", "열흘", "간단", "분홍", "만남", "생산", "측면", "승진", "설득", "살림", "답장", "상품", "불길", "출력", "양성", "언급", "성당", "발전", "잡담", "착용", "종합", "출전", "울음", "행진", "정전", "헌신", "출현", "약점", "선율", "용품", "측정", "진동", "간판", "볼륨", "등반", "냉각", "염색", "심판", "성능", "목장", "선반", "통합", "맞춤", "인격", "존중", "천장", "심정", "정문", "풍경", "문장", "명성", "편견", "단골", "청각", "정복", "정책", "결합", "분장", "특종", "남극", "출판", "신분", "합성", "동면", "객실", "한눈", "군중", "얼룩", "참견", "공학", "성별", "평행", "억양", "벨벳", "찬장", "절벽", "풀장", "핸들", "진공", "만찬", "군복", "상인", "탐험", "양심", "직감", "합동", "밥맛", "철학", "앞면", "임금", "클릭", "산악", "금빛", "견학", "숙박", "장작", "복합", "결말", "중년", "육상", "명품", "적용", "올인", "강연", "통역", "일행", "폭죽", "양식", "열혈", "품질", "온실", "옵션", "컴백", "북극", "엔딩", "상징", "학습", "공감", "근심", "인증", "튤립", "칼날", "특급", "전망", "등급", "분실", "상업", "금연", "작용", "일몰", "별장", "작곡", "인심", "양털", "곡물", "항성", "숨결", "골인", "옆방", "육식", "공통", "극단", "백성", "손질", "칼럼", "결심", "입금", "물통", "실습"];
+    var WORDS = ANSWER_WORDS.concat(EXTRA_WORDS);
+
+    var JAMO_SET = {};
+    (function () {
+      var i;
+      for (i = 0; i < CHO.length; i++) JAMO_SET[CHO.charAt(i)] = true;
+      for (i = 0; i < JUNG.length; i++) JAMO_SET[JUNG.charAt(i)] = true;
+    })();
+    var WORD_SET = {};
+
+    /* ---------- 저장 키 ---------- */
+    var DAILY_KEY = 'daily-play-hub:jamo-wordle-daily:v1';
+    var STATS_KEY = 'daily-play-hub:jamo-wordle-stats:v1';
+    var PRACTICE_KEY = 'daily-play-hub:jamo-wordle-practice:v1';
+    var MUTE_KEY = 'daily-play-hub:jamo-wordle-mute:v1';
+
+    /* ---------- 티어 ---------- */
+    var TIERS = [
+      { max: 2, emoji: '👑', name: '한글 신', desc: '두 번 안에 척척! 자모 감각이 신의 경지에 올랐어요.' },
+      { max: 3, emoji: '🧠', name: '단어 천재', desc: '세 번 만에 딱! 머릿속 사전이 아주 촘촘하네요.' },
+      { max: 4, emoji: '✨', name: '센스 장인', desc: '네 번 만에 클리어! 초록·노랑 단서를 기가 막히게 썼어요.' },
+      { max: 5, emoji: '😎', name: '턱걸이 생존', desc: '아슬아슬하게 살아남았어요. 다음 판은 더 빨리 맞힐 수 있어요!' },
+      { max: 6, emoji: '🎉', name: '기적의 클리어', desc: '마지막 기회를 놓치지 않았어요! 이게 바로 반전의 손맛.' }
+    ];
+    var FAIL_TIER = { emoji: '💪', name: '아깝다 다음 판!', desc: '정답이 코앞이었어요. 무한 연습으로 감각을 데우고 다시 도전!' };
+
+    /* ---------- DOM ---------- */
+    var screenStart = document.getElementById('screen-start');
+    var screenPlay = document.getElementById('screen-play');
+    var screenResult = document.getElementById('screen-result');
+
+    var dailyLabel = document.getElementById('daily-label');
+    var dailyBtn = document.getElementById('daily-btn');
+    var infiniteBtn = document.getElementById('infinite-btn');
+    var startBest = document.getElementById('start-best');
+    var startStreak = document.getElementById('start-streak');
+    var startMax = document.getElementById('start-max');
+
+    var modeChip = document.getElementById('mode-chip');
+    var attemptLabel = document.getElementById('attempt-label');
+    var soundBtn = document.getElementById('sound-btn');
+    var quitBtn = document.getElementById('quit-btn');
+    var previewWord = document.getElementById('preview-word');
+    var previewJamo = document.getElementById('preview-jamo');
+    var boardEl = document.getElementById('board');
+    var jwMessage = document.getElementById('jw-message');
+    var keysConsonants = document.getElementById('keys-consonants');
+    var keysVowels = document.getElementById('keys-vowels');
+    var keyBackspace = document.getElementById('key-backspace');
+    var keyEnter = document.getElementById('key-enter');
+
+    var resultKicker = document.getElementById('result-kicker');
+    var resultEmoji = document.getElementById('result-emoji');
+    var resultTier = document.getElementById('result-tier');
+    var resultDesc = document.getElementById('result-desc');
+    var resultSummary = document.getElementById('result-summary');
+    var resultAnswer = document.getElementById('result-answer');
+    var resultAnswerJamo = document.getElementById('result-answer-jamo');
+    var newRecord = document.getElementById('new-record');
+    var shareEmoji = document.getElementById('share-emoji');
+    var statPlayed = document.getElementById('stat-played');
+    var statWinrate = document.getElementById('stat-winrate');
+    var statStreak = document.getElementById('stat-streak');
+    var statMax = document.getElementById('stat-max');
+    var distList = document.getElementById('dist-list');
+    var statPractice = document.getElementById('stat-practice');
+    var copyBtn = document.getElementById('copy-btn');
+    var nextBtn = document.getElementById('next-btn');
+    var toInfiniteBtn = document.getElementById('to-infinite-btn');
+    var modeBtn = document.getElementById('mode-btn');
+    var fxLayer = document.getElementById('fx-layer');
+    var toastEl = document.getElementById('toast');
+
+    /* ---------- 상태 ---------- */
+    var state = 'idle'; /* idle | playing | revealing | over */
+    var mode = ''; /* daily | infinite */
+    var daily = null;
+    var dailyStatus = 'playing';
+    var answerWord = '';
+    var answerJamo = [];
+    var guesses = [];
+    var current = [];
+    var tiles = [];
+    var keyBtns = {};
+    var lastInfiniteIndex = -1;
+    var lastResult = null;
+    var muted = false;
+    var audioCtx = null;
+    var pendingTimers = [];
+    var toastTimer = null;
+    var fxTimer = null;
+
+    function nowMs() {
+      return Date.now();
+    }
+
+    function later(fn, ms) {
+      var id = window.setTimeout(fn, ms);
+      pendingTimers.push(id);
+      return id;
+    }
+
+    function clearPending() {
+      for (var i = 0; i < pendingTimers.length; i++) window.clearTimeout(pendingTimers[i]);
+      pendingTimers = [];
+    }
+
+    /* ---------- 저장 도우미 ---------- */
+    function storeGet(key) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v === undefined ? null : v;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function storeSet(key, value) {
+      try {
+        window.localStorage.setItem(key, String(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function hideToast() {
+      if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+      toastEl.classList.remove('is-show');
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastTimer = null;
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    /* ---------- 자모 분해 · 조합 · 판정 ---------- */
+    function splitJamo(word) {
+      var out = [];
+      for (var i = 0; i < word.length; i++) {
+        var code = word.charCodeAt(i) - 0xAC00;
+        var cho = UNI_CHO.charAt(Math.floor(code / 588));
+        var jung = UNI_JUNG.charAt(Math.floor((code % 588) / 28));
+        var jong = UNI_JONG[code % 28];
+        out.push(cho);
+        out.push(jung);
+        if (jong) out.push(jong);
+      }
+      return out;
+    }
+
+    function isBasicCho(c) { return Object.prototype.hasOwnProperty.call(CHO_IDX, c); }
+    function isBasicVowel(c) { return Object.prototype.hasOwnProperty.call(VOWEL_IDX, c); }
+    function isBasicJong(c) { return Object.prototype.hasOwnProperty.call(JONG_IDX, c); }
+
+    /* 그리디 조합: 자모 배열을 완성형 한글 미리보기로 바꾼다 (받침은 뒤에 모음이 없을 때만) */
+    function composePreview(seq) {
+      var out = '';
+      var i = 0;
+      var n = seq.length;
+      while (i < n) {
+        var c = seq[i];
+        if (isBasicCho(c)) {
+          var next = (i + 1 < n) ? seq[i + 1] : '';
+          if (next && isBasicVowel(next)) {
+            var jong = 0;
+            if (i + 2 < n && isBasicJong(seq[i + 2])) {
+              var after = (i + 3 < n) ? seq[i + 3] : '';
+              if (!after || !isBasicVowel(after)) jong = JONG_IDX[seq[i + 2]];
+            }
+            out += String.fromCharCode(0xAC00 + CHO_IDX[c] * 588 + VOWEL_IDX[next] * 28 + jong);
+            i += 2 + (jong ? 1 : 0);
+          } else {
+            out += c;
+            i += 1;
+          }
+        } else {
+          out += c;
+          i += 1;
+        }
+      }
+      return out;
+    }
+
+    function tileMarkClass(m) {
+      if (m === 'correct') return 'jw-tile is-filled is-correct';
+      if (m === 'present') return 'jw-tile is-filled is-present';
+      return 'jw-tile is-filled is-absent';
+    }
+
+    function tileFlipClass(m) {
+      if (m === 'correct') return 'jw-tile is-filled is-flip is-correct';
+      if (m === 'present') return 'jw-tile is-filled is-flip is-present';
+      return 'jw-tile is-filled is-flip is-absent';
+    }
+
+    function keyMarkClass(m) {
+      if (m === 'correct') return 'jw-key is-correct';
+      if (m === 'present') return 'jw-key is-present';
+      return 'jw-key is-absent';
+    }
+
+    /* 워들 정석 2-pass 판정: 정확한 자리를 먼저 확정하고, 남은 개수만큼만 노랑 처리 */
+    function scoreGuess(guess, answer) {
+      var marks = ['absent', 'absent', 'absent', 'absent', 'absent', 'absent'];
+      var counts = {};
+      var i;
+      for (i = 0; i < SLOT_COUNT; i++) {
+        if (guess[i] === answer[i]) {
+          marks[i] = 'correct';
+        } else {
+          counts[answer[i]] = (counts[answer[i]] || 0) + 1;
+        }
+      }
+      for (i = 0; i < SLOT_COUNT; i++) {
+        if (marks[i] === 'correct') continue;
+        var g = guess[i];
+        if (counts[g] > 0) {
+          marks[i] = 'present';
+          counts[g] -= 1;
+        }
+      }
+      return marks;
+    }
+
+    /* ---------- 날짜 · 오늘의 단어 ---------- */
+    var KST_OFFSET = 9 * 60 * 60 * 1000;
+    var LAUNCH_UTC = Date.UTC(2027, 0, 1);
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function dateKeyOf(y, m, d) {
+      return y + '-' + pad2(m) + '-' + pad2(d);
+    }
+
+    function hashStr(s) {
+      var h = 5381;
+      for (var i = 0; i < s.length; i++) {
+        h = (h * 33 + s.charCodeAt(i)) % 2147483647;
+      }
+      return h;
+    }
+
+    function dailyInfo(ms) {
+      var d = new Date(ms + KST_OFFSET);
+      var y = d.getUTCFullYear();
+      var m = d.getUTCMonth() + 1;
+      var day = d.getUTCDate();
+      var key = dateKeyOf(y, m, day);
+      var puzzleNo = Math.floor((Date.UTC(y, m - 1, day) - LAUNCH_UTC) / 86400000) + 1;
+      if (puzzleNo < 1) puzzleNo = 1;
+      var idx = hashStr(key + '|' + puzzleNo) % ANSWER_WORDS.length;
+      var word = ANSWER_WORDS[idx];
+      return { key: key, puzzleNo: puzzleNo, word: word, jamo: splitJamo(word) };
+    }
+
+    function prevDateKey(key) {
+      var p = key.split('-');
+      var t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) - 86400000;
+      var d = new Date(t);
+      return dateKeyOf(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+    }
+
+    /* ---------- 진행 · 통계 저장 ---------- */
+    function defaultStats() {
+      return { played: 0, wins: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0], lastWinDate: '' };
+    }
+
+    function defaultPractice() {
+      return { played: 0, solved: 0, streak: 0, maxStreak: 0 };
+    }
+
+    function safeCount(v) {
+      return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.floor(v) : 0;
+    }
+
+    function loadStats() {
+      var s = defaultStats();
+      var raw = storeGet(STATS_KEY);
+      if (!raw) return s;
+      var obj;
+      try { obj = JSON.parse(raw); } catch (e) { return s; }
+      if (!obj || typeof obj !== 'object') return s;
+      s.played = safeCount(obj.played);
+      s.wins = Math.min(safeCount(obj.wins), s.played);
+      s.streak = safeCount(obj.streak);
+      s.maxStreak = Math.max(safeCount(obj.maxStreak), s.streak);
+      if (Object.prototype.toString.call(obj.dist) === '[object Array]' && obj.dist.length === 6) {
+        for (var i = 0; i < 6; i++) s.dist[i] = safeCount(obj.dist[i]);
+      }
+      s.lastWinDate = typeof obj.lastWinDate === 'string' ? obj.lastWinDate : '';
+      return s;
+    }
+
+    function saveStats(s) {
+      storeSet(STATS_KEY, JSON.stringify(s));
+    }
+
+    function loadPractice() {
+      var p = defaultPractice();
+      var raw = storeGet(PRACTICE_KEY);
+      if (!raw) return p;
+      var obj;
+      try { obj = JSON.parse(raw); } catch (e) { return p; }
+      if (!obj || typeof obj !== 'object') return p;
+      p.played = safeCount(obj.played);
+      p.solved = Math.min(safeCount(obj.solved), p.played);
+      p.streak = safeCount(obj.streak);
+      p.maxStreak = Math.max(safeCount(obj.maxStreak), p.streak);
+      return p;
+    }
+
+    function savePractice(p) {
+      storeSet(PRACTICE_KEY, JSON.stringify(p));
+    }
+
+    function isGuessString(s) {
+      if (typeof s !== 'string' || s.length !== SLOT_COUNT) return false;
+      for (var i = 0; i < s.length; i++) {
+        if (!JAMO_SET[s.charAt(i)]) return false;
+      }
+      return true;
+    }
+
+    function loadDailyState(key, puzzleNo) {
+      var raw = storeGet(DAILY_KEY);
+      if (!raw) return null;
+      var obj;
+      try { obj = JSON.parse(raw); } catch (e) { return null; }
+      if (!obj || typeof obj !== 'object') return null;
+      if (obj.date !== key || obj.puzzleNo !== puzzleNo) return null;
+      if (obj.status !== 'playing' && obj.status !== 'won' && obj.status !== 'lost') return null;
+      if (Object.prototype.toString.call(obj.guesses) !== '[object Array]') return null;
+      if (obj.guesses.length > MAX_TRIES) return null;
+      for (var i = 0; i < obj.guesses.length; i++) {
+        if (!isGuessString(obj.guesses[i])) return null;
+      }
+      if (obj.status === 'won' && obj.guesses.length === 0) return null;
+      if (obj.status === 'lost' && obj.guesses.length < MAX_TRIES) return null;
+      if (obj.status === 'playing' && obj.guesses.length >= MAX_TRIES) return null;
+      return { date: obj.date, puzzleNo: obj.puzzleNo, guesses: obj.guesses.slice(), status: obj.status };
+    }
+
+    function saveDailyState(status) {
+      if (mode !== 'daily' || !daily) return;
+      var list = [];
+      for (var i = 0; i < guesses.length; i++) list.push(guesses[i].jamo.join(''));
+      dailyStatus = status;
+      var payload = { date: daily.key, puzzleNo: daily.puzzleNo, guesses: list, status: status };
+      storeSet(DAILY_KEY, JSON.stringify(payload));
+    }
+
+    function recordDailyResult(attempts, won) {
+      var stats = loadStats();
+      var rec = { newRecord: false };
+      stats.played += 1;
+      if (won) {
+        stats.wins += 1;
+        if (attempts >= 1 && attempts <= 6) stats.dist[attempts - 1] += 1;
+        var prev = prevDateKey(daily.key);
+        if (stats.lastWinDate === prev) stats.streak += 1;
+        else if (stats.lastWinDate === daily.key) { /* 오늘 이미 반영됨 */ }
+        else stats.streak = 1;
+        stats.lastWinDate = daily.key;
+        if (stats.streak > stats.maxStreak) {
+          stats.maxStreak = stats.streak;
+          rec.newRecord = true;
+        }
+      } else {
+        stats.streak = 0;
+        stats.lastWinDate = '';
+      }
+      saveStats(stats);
+      return rec;
+    }
+
+    function recordPracticeResult(won) {
+      var p = loadPractice();
+      var rec = { newRecord: false };
+      p.played += 1;
+      if (won) {
+        p.solved += 1;
+        p.streak += 1;
+        if (p.streak > p.maxStreak) {
+          p.maxStreak = p.streak;
+          rec.newRecord = true;
+        }
+      } else {
+        p.streak = 0;
+      }
+      savePractice(p);
+      return rec;
+    }
+
+    /* ---------- 화면 · 보드 ---------- */
+    function showScreen(el) {
+      var screens = [screenStart, screenPlay, screenResult];
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].hidden = screens[i] !== el;
+        screens[i].classList.remove('is-active');
+      }
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('is-active');
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        try { document.activeElement.blur(); } catch (e) { /* 무시 */ }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function renderBoard() {
+      boardEl.textContent = '';
+      tiles = [];
+      for (var i = 0; i < MAX_TRIES * SLOT_COUNT; i++) {
+        var t = document.createElement('div');
+        t.className = 'jw-tile';
+        tiles.push(t);
+        boardEl.appendChild(t);
+      }
+    }
+
+    function paintBoard() {
+      for (var r = 0; r < MAX_TRIES; r++) {
+        for (var c = 0; c < SLOT_COUNT; c++) {
+          var el = tiles[r * SLOT_COUNT + c];
+          if (!el) continue;
+          el.style.animationDelay = '';
+          if (r < guesses.length) {
+            el.textContent = guesses[r].jamo[c];
+            el.className = tileMarkClass(guesses[r].marks[c]);
+          } else if (r === guesses.length && state === 'playing') {
+            var ch = current[c] || '';
+            el.textContent = ch;
+            el.className = ch ? 'jw-tile is-filled' : 'jw-tile';
+          } else {
+            el.textContent = '';
+            el.className = 'jw-tile';
+          }
+        }
+      }
+    }
+
+    function updatePreview() {
+      if (current.length === 0) {
+        previewWord.textContent = '–';
+        previewJamo.textContent = '· · · · · ·';
+      } else {
+        previewWord.textContent = composePreview(current);
+        previewJamo.textContent = current.join(' ');
+      }
+    }
+
+    function updateHud() {
+      var n = guesses.length + (state === 'playing' ? 1 : 0);
+      if (n < 1) n = 1;
+      if (n > MAX_TRIES) n = MAX_TRIES;
+      attemptLabel.textContent = n + ' / 6';
+    }
+
+    function messageClass(kind) {
+      if (kind === 'error') return 'jw-message is-error';
+      if (kind === 'ok') return 'jw-message is-ok';
+      return 'jw-message';
+    }
+
+    function setMessage(text, kind) {
+      jwMessage.textContent = text;
+      jwMessage.className = messageClass(kind);
+    }
+
+    function clearMessage() {
+      jwMessage.textContent = '';
+      jwMessage.className = 'jw-message';
+    }
+
+    function updateSoundBtn() {
+      soundBtn.textContent = muted ? '🔇 소리 OFF' : '🔊 소리 ON';
+      soundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+      if (muted) soundBtn.classList.add('is-off');
+      else soundBtn.classList.remove('is-off');
+    }
+
+    function buildKeyboard() {
+      keysConsonants.textContent = '';
+      keysVowels.textContent = '';
+      keyBtns = {};
+      var i, j, btn;
+      for (i = 0; i < CHO.length; i++) {
+        j = CHO.charAt(i);
+        btn = makeKeyBtn(j);
+        keysConsonants.appendChild(btn);
+      }
+      for (i = 0; i < JUNG.length; i++) {
+        j = JUNG.charAt(i);
+        btn = makeKeyBtn(j);
+        keysVowels.appendChild(btn);
+      }
+    }
+
+    function makeKeyBtn(j) {
+      var btn = document.createElement('button');
+      btn.className = 'jw-key';
+      btn.setAttribute('type', 'button');
+      btn.setAttribute('aria-label', j);
+      btn.textContent = j;
+      btn.addEventListener('click', function () {
+        if (typeof btn.blur === 'function') btn.blur();
+        inputJamo(j);
+      });
+      keyBtns[j] = btn;
+      return btn;
+    }
+
+    function updateKeyStates() {
+      var priority = { absent: 1, present: 2, correct: 3 };
+      var best = {};
+      for (var r = 0; r < guesses.length; r++) {
+        for (var c = 0; c < SLOT_COUNT; c++) {
+          var j = guesses[r].jamo[c];
+          var m = guesses[r].marks[c];
+          if (!best[j] || priority[m] > priority[best[j]]) best[j] = m;
+        }
+      }
+      for (var key in keyBtns) {
+        if (!Object.prototype.hasOwnProperty.call(keyBtns, key)) continue;
+        var btn = keyBtns[key];
+        if (best[key]) btn.className = keyMarkClass(best[key]);
+        else btn.className = 'jw-key';
+      }
+    }
+
+    /* ---------- 효과음 (Web Audio 합성) ---------- */
+    function getAudio() {
+      if (muted) return null;
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return null;
+      if (!audioCtx) {
+        try { audioCtx = new Ctor(); } catch (e) { audioCtx = null; }
+      }
+      if (audioCtx && audioCtx.state === 'suspended' && audioCtx.resume) {
+        try { audioCtx.resume(); } catch (e) { /* 무시 */ }
+      }
+      return audioCtx;
+    }
+
+    function tone(freq, start, dur, type, vol) {
+      var ctx = getAudio();
+      if (!ctx || typeof ctx.createOscillator !== 'function') return;
+      try {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.value = freq;
+        var t0 = ctx.currentTime + start;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      } catch (e) { /* 무시 */ }
+    }
+
+    function playKey() { tone(620, 0, 0.05, 'sine', 0.05); }
+    function playBack() { tone(300, 0, 0.05, 'sine', 0.045); }
+    function playSubmit() { tone(440, 0, 0.07, 'triangle', 0.07); tone(560, 0.06, 0.09, 'triangle', 0.07); }
+    function playInvalid() { tone(220, 0, 0.09, 'square', 0.045); tone(190, 0.1, 0.11, 'square', 0.045); }
+    function playWin() {
+      var notes = [523, 659, 784, 1046, 1318];
+      for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.085, 0.17, 'triangle', 0.11);
+    }
+    function playLose() {
+      var notes = [392, 311, 233];
+      for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.14, 0.2, 'sine', 0.08);
+    }
+    function playFlip() { tone(760, 0, 0.035, 'sine', 0.035); }
+
+    /* ---------- 입력 ---------- */
+    function inputJamo(j) {
+      if (state !== 'playing') return;
+      if (current.length >= SLOT_COUNT) {
+        setMessage('6칸이 가득 찼어요! 엔터로 제출하거나 지우기로 고쳐 보세요.', 'error');
+        return;
+      }
+      current.push(j);
+      var el = tiles[guesses.length * SLOT_COUNT + current.length - 1];
+      if (el) {
+        el.textContent = j;
+        el.className = 'jw-tile is-filled is-pop';
+      }
+      playKey();
+      clearMessage();
+      updatePreview();
+    }
+
+    function backspace() {
+      if (state !== 'playing') return;
+      if (current.length === 0) return;
+      current.pop();
+      var el = tiles[guesses.length * SLOT_COUNT + current.length];
+      if (el) {
+        el.textContent = '';
+        el.className = 'jw-tile';
+      }
+      playBack();
+      clearMessage();
+      updatePreview();
+    }
+
+    function invalid(text) {
+      setMessage(text, 'error');
+      playInvalid();
+      boardEl.classList.remove('is-shake');
+      void boardEl.offsetWidth;
+      boardEl.classList.add('is-shake');
+      later(function () { boardEl.classList.remove('is-shake'); }, 460);
+    }
+
+    function submit() {
+      if (state !== 'playing') return;
+      if (current.length < SLOT_COUNT) {
+        invalid('아직 ' + current.length + '칸! 자모 6개를 모두 채워 주세요.');
+        return;
+      }
+      var seq = current.slice();
+      var key = seq.join('');
+      if (!WORD_SET[key]) {
+        invalid('사전에 없는 단어예요. 실제 6자모 단어를 넣어 주세요!');
+        return;
+      }
+      var marks = scoreGuess(seq, answerJamo);
+      guesses.push({ jamo: seq, marks: marks });
+      current = [];
+      state = 'revealing';
+      clearMessage();
+      updatePreview();
+      updateHud();
+      if (mode === 'daily') saveDailyState('playing');
+      playSubmit();
+      var rowIdx = guesses.length - 1;
+      for (var c = 0; c < SLOT_COUNT; c++) {
+        var el = tiles[rowIdx * SLOT_COUNT + c];
+        if (el) {
+          el.textContent = seq[c];
+          el.className = 'jw-tile is-filled is-flip';
+          el.style.animationDelay = (c * 110) + 'ms';
+        }
+      }
+      for (var i = 0; i < SLOT_COUNT; i++) {
+        (function (idx) {
+          later(function () {
+            var t = tiles[rowIdx * SLOT_COUNT + idx];
+            if (t) t.className = tileFlipClass(marks[idx]);
+            playFlip();
+          }, 170 + idx * 110);
+        })(i);
+      }
+      var won = key === answerJamo.join('');
+      later(function () { finalizeGuess(rowIdx, won); }, 170 + 5 * 110 + 300);
+    }
+
+    function findWinningRow(jamo) {
+      var target = jamo.join('');
+      for (var i = 0; i < guesses.length; i++) {
+        if (guesses[i].jamo.join('') === target) return i;
+      }
+      return -1;
+    }
+
+    function finalizeGuess(rowIdx, won) {
+      var attempts = guesses.length;
+      paintBoard();
+      updateKeyStates();
+      if (won) {
+        for (var c = 0; c < SLOT_COUNT; c++) {
+          var t = tiles[rowIdx * SLOT_COUNT + c];
+          if (t) {
+            t.className = 'jw-tile is-filled is-correct is-bounce';
+            t.style.animationDelay = (c * 70) + 'ms';
+          }
+        }
+      }
+      var finished = won || attempts >= MAX_TRIES;
+      if (!finished) {
+        state = 'playing';
+        updateHud();
+        updatePreview();
+        return;
+      }
+      state = 'over';
+      var status = won ? 'won' : 'lost';
+      var rec;
+      if (mode === 'daily') {
+        saveDailyState(status);
+        rec = recordDailyResult(attempts, won);
+      } else {
+        rec = recordPracticeResult(won);
+      }
+      showResult(attempts, won, rec, false);
+    }
+
+    /* ---------- 결과 ---------- */
+    function tierForAttempts(a) {
+      for (var i = 0; i < TIERS.length; i++) {
+        if (a <= TIERS[i].max) return TIERS[i];
+      }
+      return TIERS[TIERS.length - 1];
+    }
+
+    function buildShareEmoji() {
+      var lines = [];
+      for (var i = 0; i < guesses.length; i++) {
+        var line = '';
+        for (var j = 0; j < SLOT_COUNT; j++) {
+          var m = guesses[i].marks[j];
+          line += m === 'correct' ? '🟩' : (m === 'present' ? '🟨' : '⬜');
+        }
+        lines.push(line);
+      }
+      return lines.join('\n');
+    }
+
+    function shareLink() {
+      var base = window.location.href.split('#')[0].split('?')[0];
+      if (base.indexOf('/index.html') >= 0) base = base.slice(0, base.indexOf('/index.html') + 1);
+      return base;
+    }
+
+    function buildShareText() {
+      if (!lastResult) return '';
+      var r = lastResult;
+      var head = r.mode === 'daily'
+        ? ('하루놀이터 자모 워들 #' + r.puzzleNo + ' (' + (r.won ? r.attempts : 'X') + '/6)')
+        : ('하루놀이터 자모 워들 무한 연습 (' + (r.won ? r.attempts : 'X') + '/6)');
+      var tier = r.won ? tierForAttempts(r.attempts) : FAIL_TIER;
+      var tail = '→ ' + tier.emoji + ' ' + tier.name;
+      if (r.mode === 'infinite') tail += ' · 정답: ' + r.answer;
+      return [head, buildShareEmoji(), tail, '', '👉 ' + shareLink()].join('\n');
+    }
+
+    function renderStats() {
+      var s = loadStats();
+      var p = loadPractice();
+      statPlayed.textContent = String(s.played);
+      var rate = s.played > 0 ? Math.round(s.wins / s.played * 100) : 0;
+      statWinrate.textContent = rate + '%';
+      statStreak.textContent = String(s.streak);
+      statMax.textContent = String(s.maxStreak);
+      statPractice.textContent = '♾️ 무한 연습 정답 ' + p.solved + '판' + (p.streak >= 2 ? (' · ' + p.streak + '연승 중') : '');
+      distList.textContent = '';
+      var maxCount = 0;
+      var i;
+      for (i = 0; i < 6; i++) if (s.dist[i] > maxCount) maxCount = s.dist[i];
+      for (i = 0; i < 6; i++) {
+        var li = document.createElement('li');
+        li.className = 'jw-dist-row';
+        var num = document.createElement('span');
+        num.className = 'jw-dist-num';
+        num.textContent = String(i + 1);
+        var bar = document.createElement('span');
+        bar.className = 'jw-dist-bar';
+        var fill = document.createElement('span');
+        fill.className = 'jw-dist-fill';
+        fill.style.width = (maxCount > 0 ? Math.round(s.dist[i] / maxCount * 100) : 0) + '%';
+        bar.appendChild(fill);
+        var count = document.createElement('span');
+        count.className = 'jw-dist-count';
+        count.textContent = String(s.dist[i]);
+        li.appendChild(num);
+        li.appendChild(bar);
+        li.appendChild(count);
+        distList.appendChild(li);
+      }
+    }
+
+    function clearFx() {
+      fxLayer.textContent = '';
+      if (fxTimer) { window.clearTimeout(fxTimer); fxTimer = null; }
+    }
+
+    function spawnConfetti() {
+      clearFx();
+      var colors = ['#2E9E5B', '#E3A81B', '#FF6B4A', '#4C8DFF', '#B267FF', '#FF8FB1'];
+      for (var i = 0; i < 26; i++) {
+        var p = document.createElement('span');
+        p.className = 'jw-confetti';
+        p.style.left = Math.round(Math.random() * 100) + '%';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = (i * 25) + 'ms';
+        fxLayer.appendChild(p);
+      }
+      fxTimer = window.setTimeout(function () {
+        fxTimer = null;
+        fxLayer.textContent = '';
+      }, 2400);
+    }
+
+    function showResult(attempts, won, rec, restore) {
+      lastResult = {
+        mode: mode,
+        attempts: attempts,
+        won: won,
+        puzzleNo: (mode === 'daily' && daily) ? daily.puzzleNo : 0,
+        date: (mode === 'daily' && daily) ? daily.key : '',
+        answer: answerWord
+      };
+      resultKicker.textContent = mode === 'daily'
+        ? ('오늘의 단어 #' + daily.puzzleNo + ' · ' + daily.key)
+        : '무한 연습';
+      var tier = won ? tierForAttempts(attempts) : FAIL_TIER;
+      resultEmoji.textContent = tier.emoji;
+      resultTier.textContent = tier.name;
+      resultDesc.textContent = tier.desc;
+      resultSummary.textContent = won
+        ? (attempts + ' / 6 번 만에 맞혔어요! 🎉')
+        : '아쉽게도 6번 안에 못 맞혔어요. 정답은 아래에!';
+      resultAnswer.textContent = answerWord;
+      resultAnswerJamo.textContent = answerJamo.join(' ');
+      shareEmoji.textContent = buildShareEmoji();
+      newRecord.hidden = !(rec && rec.newRecord);
+      nextBtn.hidden = mode !== 'infinite';
+      toInfiniteBtn.hidden = mode !== 'daily';
+      renderStats();
+      if (won && !restore) {
+        resultEmoji.classList.remove('is-bounce');
+        void resultEmoji.offsetWidth;
+        resultEmoji.classList.add('is-bounce');
+        spawnConfetti();
+        playWin();
+      } else if (!won && !restore) {
+        playLose();
+      }
+      showScreen(screenResult);
+      try { resultTier.focus({ preventScroll: true }); } catch (e) { try { resultTier.focus(); } catch (e2) { /* 무시 */ } }
+    }
+
+    /* ---------- 시작 화면 ---------- */
+    function refreshStart() {
+      var info = dailyInfo(nowMs());
+      dailyLabel.textContent = '오늘의 단어 #' + info.puzzleNo + ' · ' + info.key;
+      var saved = loadDailyState(info.key, info.puzzleNo);
+      if (saved && saved.status === 'won') dailyBtn.textContent = '오늘의 단어 결과 보기 ✅';
+      else if (saved && saved.status === 'lost') dailyBtn.textContent = '오늘의 단어 결과 보기 👀';
+      else if (saved && saved.guesses.length > 0) dailyBtn.textContent = '오늘의 단어 이어하기 ▶ (' + saved.guesses.length + '/6)';
+      else dailyBtn.textContent = '오늘의 단어 시작 🟩';
+      var s = loadStats();
+      if (s.played > 0) {
+        startStreak.textContent = String(s.streak);
+        startMax.textContent = String(s.maxStreak);
+        startBest.hidden = false;
+      } else {
+        startBest.hidden = true;
+      }
+      updateSoundBtn();
+    }
+
+    function restoreGuesses(list) {
+      guesses = [];
+      for (var i = 0; i < list.length; i++) {
+        var jamo = list[i].split('');
+        guesses.push({ jamo: jamo, marks: scoreGuess(jamo, answerJamo) });
+      }
+      current = [];
+    }
+
+    function startDaily() {
+      clearPending();
+      clearFx();
+      resultEmoji.classList.remove('is-bounce');
+      hideToast();
+      var info = dailyInfo(nowMs());
+      daily = info;
+      mode = 'daily';
+      answerWord = info.word;
+      answerJamo = info.jamo;
+      var saved = loadDailyState(info.key, info.puzzleNo);
+      if (saved && saved.status === 'won' && saved.guesses[saved.guesses.length - 1] !== info.jamo.join('')) saved = null;
+      if (saved) {
+        restoreGuesses(saved.guesses);
+        var solvedRow = findWinningRow(info.jamo);
+        if (saved.status === 'playing' && solvedRow >= 0) {
+          guesses = guesses.slice(0, solvedRow + 1);
+          saved.status = 'won';
+          saveDailyState('won');
+          recordDailyResult(guesses.length, true);
+        }
+        state = 'playing';
+        modeChip.textContent = '오늘의 단어 #' + info.puzzleNo;
+        updateSoundBtn();
+        clearMessage();
+        updatePreview();
+        renderBoard();
+        if (saved.status === 'won' || saved.status === 'lost') {
+          paintBoard();
+          updateKeyStates();
+          state = 'over';
+          showResult(guesses.length, saved.status === 'won', { newRecord: false }, true);
+          return;
+        }
+        paintBoard();
+        updateKeyStates();
+        updateHud();
+        showScreen(screenPlay);
+        return;
+      }
+      guesses = [];
+      current = [];
+      lastResult = null;
+      state = 'playing';
+      modeChip.textContent = '오늘의 단어 #' + info.puzzleNo;
+      updateSoundBtn();
+      clearMessage();
+      updatePreview();
+      renderBoard();
+      paintBoard();
+      updateKeyStates();
+      updateHud();
+      showScreen(screenPlay);
+    }
+
+    function startInfinite() {
+      clearPending();
+      clearFx();
+      resultEmoji.classList.remove('is-bounce');
+      hideToast();
+      mode = 'infinite';
+      var idx = Math.floor(Math.random() * ANSWER_WORDS.length);
+      if (ANSWER_WORDS.length > 1 && idx === lastInfiniteIndex) idx = (idx + 1) % ANSWER_WORDS.length;
+      lastInfiniteIndex = idx;
+      answerWord = ANSWER_WORDS[idx];
+      answerJamo = splitJamo(answerWord);
+      guesses = [];
+      current = [];
+      lastResult = null;
+      state = 'playing';
+      modeChip.textContent = '무한 연습';
+      updateSoundBtn();
+      clearMessage();
+      updatePreview();
+      renderBoard();
+      paintBoard();
+      updateKeyStates();
+      updateHud();
+      showScreen(screenPlay);
+    }
+
+    function quitToStart() {
+      if (state === 'revealing') return;
+      clearPending();
+      clearFx();
+      resultEmoji.classList.remove('is-bounce');
+      hideToast();
+      state = 'idle';
+      mode = '';
+      clearMessage();
+      refreshStart();
+      showScreen(screenStart);
+    }
+
+    function toggleSound() {
+      muted = !muted;
+      storeSet(MUTE_KEY, muted ? '1' : '0');
+      updateSoundBtn();
+      if (!muted) playKey();
+    }
+
+    /* ---------- 공유 복사 ---------- */
+    function copyText(text, done) {
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    /* ---------- 물리 키보드 ---------- */
+    function onKeyDown(ev) {
+      if (state !== 'playing') return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var key = ev.key || '';
+      if (key === 'Backspace') {
+        if (ev.preventDefault) ev.preventDefault();
+        backspace();
+        return;
+      }
+      if (key === 'Enter') {
+        if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+        if (ev.preventDefault) ev.preventDefault();
+        submit();
+        return;
+      }
+      if (key.length === 1 && JAMO_SET[key]) {
+        if (ev.preventDefault) ev.preventDefault();
+        inputJamo(key);
+        return;
+      }
+      var code = ev.code || '';
+      var mapped = CODE_MAP[code];
+      if (!mapped && key.length === 1) mapped = CODE_MAP['Key' + key.toUpperCase()];
+      if (mapped) {
+        if (ev.preventDefault) ev.preventDefault();
+        inputJamo(mapped);
+      }
+    }
+
+    /* ---------- 이벤트 연결 ---------- */
+    dailyBtn.addEventListener('click', startDaily);
+    infiniteBtn.addEventListener('click', startInfinite);
+    soundBtn.addEventListener('click', function () {
+      if (typeof soundBtn.blur === 'function') soundBtn.blur();
+      toggleSound();
+    });
+    quitBtn.addEventListener('click', quitToStart);
+    keyBackspace.addEventListener('click', function () {
+      if (typeof keyBackspace.blur === 'function') keyBackspace.blur();
+      backspace();
+    });
+    keyEnter.addEventListener('click', function () {
+      if (typeof keyEnter.blur === 'function') keyEnter.blur();
+      submit();
+    });
+    copyBtn.addEventListener('click', function () {
+      if (!lastResult) return;
+      var text = buildShareText();
+      copyText(text, function (ok) {
+        showToast(ok
+          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
+          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+    nextBtn.addEventListener('click', startInfinite);
+    toInfiniteBtn.addEventListener('click', startInfinite);
+    modeBtn.addEventListener('click', quitToStart);
+    document.addEventListener('keydown', onKeyDown);
+
+    /* ---------- 초기화 ---------- */
+    (function init() {
+      for (var i = 0; i < WORDS.length; i++) {
+        var jamo = splitJamo(WORDS[i]).join('');
+        WORD_SET[jamo] = WORDS[i];
+      }
+      muted = storeGet(MUTE_KEY) === '1';
+      infiniteBtn.textContent = '무한 연습 시작 ♾️';
+      buildKeyboard();
+      renderBoard();
+      clearMessage();
+      updatePreview();
+      updateHud();
+      refreshStart();
+    })();
+  })();
+  </script>
+</body>
+</html>
