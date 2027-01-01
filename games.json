@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "items": [
+    {
+      "id": "stress-style",
+      "title": "내 스트레스 대처 유형 테스트",
+      "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 멘탈 충전 캐릭터",
+      "category": "test",
+      "categoryLabel": "테스트",
+      "emoji": "🧘",
+      "path": "tests/stress-style/index.html",
+      "minutes": 1,
+      "date": "2027-01-01",
+      "isNew": true,
+      "tags": [
+        "스트레스",
+        "멘탈관리",
+        "성향",
+        "MBTI"
+      ]
+    },
     {
       "id": "choseong-quiz",
       "title": "초성 퀴즈 스피드 테스트",
@@ -29,7 +47,7 @@
       "path": "tests/food-style/index.html",
       "minutes": 1,
       "date": "2026-12-30",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "음식",
         "취향",
