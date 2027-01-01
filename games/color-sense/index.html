@@ -183,6 +183,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../../assets/share.js"></script>
   <script>
   (function () {
     'use strict';
@@ -666,11 +667,21 @@
 
     copyBtn.addEventListener('click', function () {
       if (!lastResult) return;
-      copyText(buildRecordText(lastResult), function (ok) {
-        showToast(ok
-          ? '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.'
-          : '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.');
-      });
+      var shareText = buildRecordText(lastResult);
+      var shareOpts = {
+        title: document.title,
+        text: shareText,
+        onToast: showToast,
+        copySuccessText: '결과를 복사했어요! 친구에게 붙여넣어 공유해 보세요.',
+        copyFailText: '복사에 실패했어요. 결과 화면을 길게 눌러 직접 복사해 주세요.'
+      };
+      if (window.DailyPlayShare && typeof window.DailyPlayShare.share === 'function') {
+        window.DailyPlayShare.share(shareOpts);
+      } else {
+        copyText(shareText, function (ok) {
+          showToast(ok ? shareOpts.copySuccessText : shareOpts.copyFailText);
+        });
+      }
     });
 
     /* ---------- 초기화 ---------- */
