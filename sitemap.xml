@@ -2,7 +2,7 @@
 <!--
   하루놀이터 sitemap.xml
   기본 주소(https://daily-play-hub.pages.dev)는 Cloudflare Pages 연결 시 쓰는 주소입니다.
-  커스텀 도메인을 연결할 경우 아래 19개 <loc> 주소를 실제 주소로 바꿔 주세요. (새 놀이를 추가하면 <url> 항목도 하나 추가)
+  커스텀 도메인을 연결할 경우 아래 20개 <loc> 주소를 실제 주소로 바꿔 주세요. (새 놀이를 추가하면 <url> 항목도 하나 추가)
   비공개 관리자 페이지(/admin/)는 검색에 노출하지 않도록 이 목록에 넣지 않습니다.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -11,6 +11,12 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://daily-play-hub.pages.dev/games/one-to-fifty/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://daily-play-hub.pages.dev/games/fruit-merge/</loc>

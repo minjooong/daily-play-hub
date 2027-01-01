@@ -2,6 +2,24 @@
   "updatedAt": "2027-01-01",
   "items": [
     {
+      "id": "one-to-fifty",
+      "title": "1 to 50 스피드 터치",
+      "subtitle": "1부터 50까지 최대한 빨리! 0.001초 스피드 터치 기록",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "⏱️",
+      "path": "games/one-to-fifty/index.html",
+      "minutes": 1,
+      "date": "2027-01-01",
+      "isNew": true,
+      "tags": [
+        "1to50",
+        "스피드터치",
+        "순발력",
+        "기록"
+      ]
+    },
+    {
       "id": "fruit-merge",
       "title": "과일 합치기 (수박게임 스타일)",
       "subtitle": "같은 과일을 합쳐 수박까지! 11단계 과일 합치기 퍼즐",
@@ -29,7 +47,7 @@
       "path": "games/jamo-wordle/index.html",
       "minutes": 1,
       "date": "2027-01-01",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "워들",
         "한글",
