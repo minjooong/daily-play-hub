@@ -2,6 +2,24 @@
   "updatedAt": "2027-01-01",
   "items": [
     {
+      "id": "fruit-merge",
+      "title": "과일 합치기 (수박게임 스타일)",
+      "subtitle": "같은 과일을 합쳐 수박까지! 11단계 과일 합치기 퍼즐",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🍉",
+      "path": "games/fruit-merge/index.html",
+      "minutes": 1,
+      "date": "2027-01-01",
+      "isNew": true,
+      "tags": [
+        "수박게임",
+        "과일합치기",
+        "퍼즐",
+        "물리"
+      ]
+    },
+    {
       "id": "jamo-wordle",
       "title": "자모 워들 (한글 6자모 퍼즐)",
       "subtitle": "6개의 한글 자모를 조합해 단어를 맞혀요! 오늘의 단어 & 무한 연습",
@@ -29,7 +47,7 @@
       "path": "games/apple-ten/index.html",
       "minutes": 1,
       "date": "2027-01-01",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "사과게임",
         "퍼즐",
