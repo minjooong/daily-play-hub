@@ -2,6 +2,24 @@
   "updatedAt": "2027-01-01",
   "items": [
     {
+      "id": "apple-ten",
+      "title": "사과게임 10 (드래그 퍼즐)",
+      "subtitle": "드래그해서 합이 10이면 팡! 120초 타임어택 중독성 레전드",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🍎",
+      "path": "games/apple-ten/index.html",
+      "minutes": 1,
+      "date": "2027-01-01",
+      "isNew": true,
+      "tags": [
+        "사과게임",
+        "퍼즐",
+        "타임어택",
+        "킬링타임"
+      ]
+    },
+    {
       "id": "stress-style",
       "title": "내 스트레스 대처 유형 테스트",
       "subtitle": "8문항 1분 컷! 3개 축으로 알아보는 나의 멘탈 충전 캐릭터",
@@ -29,7 +47,7 @@
       "path": "games/choseong-quiz/index.html",
       "minutes": 1,
       "date": "2026-12-31",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "초성퀴즈",
         "어휘력",
