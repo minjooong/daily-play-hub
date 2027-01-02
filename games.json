@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "items": [
+    {
+      "id": "merge-2048",
+      "title": "2048 퍼즐 (숫자 합치기)",
+      "subtitle": "같은 숫자를 합쳐 2048까지! 스와이프 숫자 합치기 퍼즐",
+      "category": "game",
+      "categoryLabel": "미니게임",
+      "emoji": "🔢",
+      "path": "games/merge-2048/index.html",
+      "minutes": 1,
+      "date": "2027-01-02",
+      "isNew": true,
+      "tags": [
+        "2048",
+        "숫자합치기",
+        "퍼즐",
+        "두뇌"
+      ]
+    },
     {
       "id": "one-to-fifty",
       "title": "1 to 50 스피드 터치",
@@ -29,7 +47,7 @@
       "path": "games/fruit-merge/index.html",
       "minutes": 1,
       "date": "2027-01-01",
-      "isNew": true,
+      "isNew": false,
       "tags": [
         "수박게임",
         "과일합치기",

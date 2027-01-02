@@ -3939,6 +3939,455 @@ img {
   100% { transform: translate(-50%, -50%) scale(1); }
 }
 
+/* ---------- 2048 퍼즐 (숫자 합치기) ---------- */
+
+.page-merge .play-card {
+  padding: 16px 12px;
+}
+
+.mg-play {
+  display: grid;
+  gap: 10px;
+}
+
+.mg-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mg-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #F4E3CC;
+  border-radius: 14px;
+  background: #FFF6EA;
+}
+
+.mg-stat-label {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.mg-value {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mg-score,
+.mg-best,
+.mg-tilemax {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mg-tool b {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-tool.is-off {
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+
+.mg-board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 2px auto 0;
+}
+
+.mg-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 22px;
+  background: #2F2A25;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.mg-board.mg-punch {
+  animation: mg-punch 0.16s ease;
+}
+
+.mg-cell {
+  display: grid;
+  place-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mg-tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #EFE6DA;
+  color: #5C4A36;
+  font-family: var(--font-num);
+  font-size: clamp(1.1rem, 6vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.mg-tile.mg-empty {
+  background: transparent;
+  color: transparent;
+}
+
+.mg-tile.mg-d3 {
+  font-size: clamp(0.96rem, 5vw, 1.62rem);
+}
+
+.mg-tile.mg-d4 {
+  font-size: clamp(0.8rem, 4.2vw, 1.34rem);
+}
+
+.mg-tile.mg-d5 {
+  font-size: clamp(0.64rem, 3.4vw, 1.06rem);
+}
+
+.mg-v2 {
+  background: #F6EEE4;
+  color: #6B5A45;
+}
+
+.mg-v4 {
+  background: #F3E2C7;
+  color: #6B532E;
+}
+
+.mg-v8 {
+  background: linear-gradient(180deg, #F9BC7A, #F39C4F);
+  color: #FFFFFF;
+}
+
+.mg-v16 {
+  background: linear-gradient(180deg, #F79470, #EE6F4B);
+  color: #FFFFFF;
+}
+
+.mg-v32 {
+  background: linear-gradient(180deg, #F27B7B, #E4572E);
+  color: #FFFFFF;
+}
+
+.mg-v64 {
+  background: linear-gradient(180deg, #E8623A, #C9431F);
+  color: #FFFFFF;
+}
+
+.mg-v128 {
+  background: linear-gradient(180deg, #F7CF68, #EBB43A);
+  color: #5A3D00;
+}
+
+.mg-v256 {
+  background: linear-gradient(180deg, #F9C23C, #E8A600);
+  color: #4A2F00;
+}
+
+.mg-v512 {
+  background: linear-gradient(180deg, #F2AE1C, #D18E00);
+  color: #FFFFFF;
+}
+
+.mg-v1024 {
+  background: linear-gradient(180deg, #58BDEB, #2E8FC4);
+  color: #FFFFFF;
+}
+
+.mg-v2048 {
+  background: linear-gradient(180deg, #FFE27A, #FFC233);
+  color: #5A3D00;
+  box-shadow: 0 0 0 2px #FFF3C4 inset, 0 0 14px rgba(255, 208, 84, 0.75);
+}
+
+.mg-v4096 {
+  background: linear-gradient(180deg, #B98BF2, #8E4FD8);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35) inset;
+}
+
+.mg-vbig {
+  background: linear-gradient(180deg, #2F3542, #161A22);
+  color: #7CF5D5;
+  box-shadow: 0 0 0 2px #7CF5D5 inset;
+}
+
+.mg-tile.mg-new {
+  animation: mg-appear 0.19s ease-out;
+}
+
+.mg-tile.mg-merged {
+  animation: mg-merge 0.21s ease-out;
+}
+
+.mg-score-pop {
+  position: absolute;
+  right: 12px;
+  top: -4px;
+  z-index: 5;
+  margin: 0;
+  color: #FFD166;
+  font-family: var(--font-num);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mg-score-pop.is-show {
+  opacity: 1;
+  animation: mg-float-up 0.6s ease-out;
+}
+
+.mg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(28, 24, 20, 0.74);
+}
+
+.mg-overlay[hidden] {
+  display: none;
+}
+
+.mg-overlay-card {
+  width: 100%;
+  padding: 18px 14px;
+  border-radius: 18px;
+  background: #FFF8EE;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.mg-overlay.is-show .mg-overlay-card {
+  animation: mg-overlay-in 0.28s ease-out;
+}
+
+.mg-overlay-title {
+  margin: 0 0 6px;
+  color: var(--brand-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.mg-overlay-sub {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.mg-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mg-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.mg-confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: mg-confetti-fall 1.5s ease-in forwards;
+}
+
+.mg-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(2, 38px);
+  justify-content: center;
+  gap: 6px;
+}
+
+.mg-dpad-btn {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #EBD3B4;
+  border-radius: 12px;
+  background: #FFF6EA;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mg-dpad-btn:active {
+  background: #FFE9BF;
+}
+
+.mg-dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mg-dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.mg-dpad-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.mg-dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.mg-status {
+  height: 1.6rem;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.6rem;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mg-challenge {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.mg-faq {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #FFFDF9;
+}
+
+.mg-faq summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mg-faq p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+@keyframes mg-appear {
+  0% { transform: scale(0.35); opacity: 0.25; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mg-merge {
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.17); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mg-punch {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.985); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mg-float-up {
+  0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+  20% { opacity: 1; transform: translateY(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-26px) scale(1); }
+}
+
+@keyframes mg-overlay-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mg-confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(440px) rotate(540deg); opacity: 0; }
+}
+
 /* ---------- 넓은 화면 ---------- */
 
 @media (min-width: 560px) {
